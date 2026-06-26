@@ -1,0 +1,203 @@
+schema: oag_decomposition.v1
+ip: pl330_mem2mem_channel
+profile:
+  mode: greenfield_modular
+  rationale: 'Full PL330 controller: pl330_top (manager+csr+event+flowctl+fault inline, instantiates submodules)
+    + pl330_channel (ISA/FSM thread, x8 via generate) + pl330_axi_master (multi-outstanding AXI + MFIFO). Each module
+    has a unique RTL file.'
+  source: ontology/decision_matrix.yaml#DEC_PL330_FULL_CONFIG
+modules:
+- id: pl330_top
+  name: pl330_top
+  role: top
+  ownership: current_ip
+  file: rtl/pl330_top.v
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_FS_001
+  - OBL_PL330_FS_002
+  - OBL_PL330_FS_003
+  - OBL_PL330_FS_004
+  - OBL_PL330_FS_005
+  - OBL_PL330_FS_006
+  - OBL_PL330_FS_007
+  - OBL_PL330_FLOW_DR_CHANNEL
+  - OBL_PL330_FLOW_DR_PROTOCOL
+  - OBL_PL330_FLOW_DA_CHANNEL
+  - OBL_PL330_FLOW_WFP
+  - OBL_PL330_FLOW_LDP_STP
+  - OBL_PL330_FLOW_FLUSH
+  - OBL_PL330_FLOW_BINDING
+  - OBL_PL330_FLOW_SECURITY
+  - OBL_PL330_FLOW_NEGATIVE
+  - OBL_PL330_FSM_STRUCTURE
+  - OBL_PL330_FSM_ENCODING
+  - OBL_PL330_FSM_RESET
+  - OBL_PL330_FSM_EXECHUB
+  - OBL_PL330_FSM_TRANSIENT
+  - OBL_PL330_FSM_GO
+  - OBL_PL330_FSM_DRAIN
+  - OBL_PL330_FSM_FAULT
+  - OBL_PL330_FSM_ARB
+  - OBL_PL330_FSM_DEBUG
+  - OBL_PL330_IRQ_SUBSYS_CONFIG
+  - OBL_PL330_IRQ_SEV_MODE
+  - OBL_PL330_IRQ_EVENT_WAIT
+  - OBL_PL330_IRQ_EVENT_RANGE
+  - OBL_PL330_IRQ_REGS
+  - OBL_PL330_IRQ_STATUS_CLEAR
+  - OBL_PL330_IRQ_OUTPUT_LEVEL
+  - OBL_PL330_IRQ_ABORT
+  - OBL_PL330_IRQ_FAULT_REGS
+  - OBL_PL330_IRQ_EVENT_SECURITY
+  - OBL_PL330_REG_DSR_STATUS
+  - OBL_PL330_REG_INT
+  - OBL_PL330_REG_FAULT
+  - OBL_PL330_REG_CHAN_CTX
+  - OBL_PL330_REG_APB_PROTOCOL
+  - OBL_PL330_REG_DEBUG
+  - OBL_PL330_REG_DEBUG_SECURITY
+  - OBL_PL330_REG_CONFIG
+  - OBL_PL330_REG_SECURITY_PERM
+  - OBL_PL330_REG_RESET_BOOT
+  owned_contracts:
+  - CONTRACT_PL330_FS_001
+  - CONTRACT_PL330_FS_002
+  - CONTRACT_PL330_FS_003
+  - CONTRACT_PL330_FS_004
+  - CONTRACT_PL330_FS_005
+  - CONTRACT_PL330_FS_006
+  - CONTRACT_PL330_FS_007
+  - CONTRACT_PL330_FLOW_DR_CHANNEL
+  - CONTRACT_PL330_FLOW_DR_PROTOCOL
+  - CONTRACT_PL330_FLOW_DA_CHANNEL
+  - CONTRACT_PL330_FLOW_WFP
+  - CONTRACT_PL330_FLOW_LDP_STP
+  - CONTRACT_PL330_FLOW_FLUSH
+  - CONTRACT_PL330_FLOW_BINDING
+  - CONTRACT_PL330_FLOW_SECURITY
+  - CONTRACT_PL330_FLOW_NEGATIVE
+  - CONTRACT_PL330_FSM_STRUCTURE
+  - CONTRACT_PL330_FSM_ENCODING
+  - CONTRACT_PL330_FSM_RESET
+  - CONTRACT_PL330_FSM_EXECHUB
+  - CONTRACT_PL330_FSM_TRANSIENT
+  - CONTRACT_PL330_FSM_GO
+  - CONTRACT_PL330_FSM_DRAIN
+  - CONTRACT_PL330_FSM_FAULT
+  - CONTRACT_PL330_FSM_ARB
+  - CONTRACT_PL330_FSM_DEBUG
+  - CONTRACT_PL330_IRQ_SUBSYS_CONFIG
+  - CONTRACT_PL330_IRQ_SEV_MODE
+  - CONTRACT_PL330_IRQ_EVENT_WAIT
+  - CONTRACT_PL330_IRQ_EVENT_RANGE
+  - CONTRACT_PL330_IRQ_REGS
+  - CONTRACT_PL330_IRQ_STATUS_CLEAR
+  - CONTRACT_PL330_IRQ_OUTPUT_LEVEL
+  - CONTRACT_PL330_IRQ_ABORT
+  - CONTRACT_PL330_IRQ_FAULT_REGS
+  - CONTRACT_PL330_IRQ_EVENT_SECURITY
+  - CONTRACT_PL330_REG_MGR_STATUS
+  - CONTRACT_PL330_REG_INT
+  - CONTRACT_PL330_REG_FAULT
+  - CONTRACT_PL330_REG_CHAN_CTX
+  - CONTRACT_PL330_REG_APB_PROTOCOL
+  - CONTRACT_PL330_REG_DEBUG
+  - CONTRACT_PL330_REG_DEBUG_SECURITY
+  - CONTRACT_PL330_REG_CONFIG
+  - CONTRACT_PL330_REG_SECURITY_PERM
+  - CONTRACT_PL330_REG_RESET_BOOT
+  structure_refs: []
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  edit_policy: editable
+  notes: 'Top: APB secure/non-secure slave, AXI master ports, irq[], peripheral ports; DMA manager thread (DMAGO
+    dispatch/boot/security), CSR register file (all regs incl DBG), event/irq block, peripheral flow-control, fault/security;
+    instantiates pl330_channel x8 (generate) + pl330_axi_master.'
+- id: pl330_channel
+  name: pl330_channel
+  role: thread
+  ownership: current_ip
+  file: rtl/pl330_channel.v
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_ISA_DECODE
+  - OBL_PL330_ISA_REGMOVE
+  - OBL_PL330_ISA_XFER
+  - OBL_PL330_ISA_LOOP
+  - OBL_PL330_ISA_THREADCTRL
+  - OBL_PL330_ISA_BARRIER
+  - OBL_PL330_ISA_PERIPH
+  - OBL_PL330_ISA_EVENT
+  - OBL_PL330_ISA_MEM2MEM
+  - OBL_PL330_ISA_ILLEGAL
+  owned_contracts:
+  - CONTRACT_PL330_ISA_DECODE
+  - CONTRACT_PL330_ISA_REGMOVE
+  - CONTRACT_PL330_ISA_XFER
+  - CONTRACT_PL330_ISA_LOOP
+  - CONTRACT_PL330_ISA_THREADCTRL
+  - CONTRACT_PL330_ISA_BARRIER
+  - CONTRACT_PL330_ISA_PERIPH
+  - CONTRACT_PL330_ISA_EVENT
+  - CONTRACT_PL330_ISA_MEM2MEM
+  - CONTRACT_PL330_ISA_ILLEGAL
+  structure_refs: []
+  source_refs:
+  - ontology/contracts.yaml
+  edit_policy: editable
+  notes: 'One DMA channel thread: program fetch + full ISA decode + channel FSM + SAR/DAR/CCR/LC0/LC1 context +
+    conditional exec; drives the shared AXI master request port; raises events/periph-waits/faults. Instantiated
+    x8 via generate in pl330_top.'
+- id: pl330_axi_master
+  name: pl330_axi_master
+  role: bus_master
+  ownership: current_ip
+  file: rtl/pl330_axi_master.v
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_AXI_PORT
+  - OBL_PL330_AXI_TIEOFFS
+  - OBL_PL330_AXI_ADDR_REGS
+  - OBL_PL330_AXI_CCR_SHAPING
+  - OBL_PL330_AXI_ID_IFETCH
+  - OBL_PL330_AXI_WSTRB_4KB
+  - OBL_PL330_AXI_OUTSTANDING_BUFFERS
+  - OBL_PL330_AXI_ARBITRATION
+  - OBL_PL330_AXI_ORDERING
+  - OBL_PL330_AXI_BARRIERS
+  - OBL_PL330_AXI_ERROR_RESPONSE
+  - OBL_PL330_AXI_ENDIAN_SWAP
+  - OBL_PL330_AXI_FIXED_ALIGN
+  - OBL_PL330_AXI_CACHE_GUARD
+  - OBL_PL330_AXI_LENGTH_CONSERVATION
+  - OBL_PL330_AXI_CONFIG_REGS
+  - OBL_PL330_AXI_CCR_RESET
+  owned_contracts:
+  - CONTRACT_PL330_AXI_PORT
+  - CONTRACT_PL330_AXI_TIEOFFS
+  - CONTRACT_PL330_AXI_ADDR_REGS
+  - CONTRACT_PL330_AXI_CCR_SHAPING
+  - CONTRACT_PL330_AXI_ID_IFETCH
+  - CONTRACT_PL330_AXI_WSTRB_4KB
+  - CONTRACT_PL330_AXI_OUTSTANDING_BUFFERS
+  - CONTRACT_PL330_AXI_ARBITRATION
+  - CONTRACT_PL330_AXI_ORDERING
+  - CONTRACT_PL330_AXI_BARRIERS
+  - CONTRACT_PL330_AXI_ERROR_RESPONSE
+  - CONTRACT_PL330_AXI_ENDIAN_SWAP
+  - CONTRACT_PL330_AXI_FIXED_ALIGN
+  - CONTRACT_PL330_AXI_CACHE_GUARD
+  - CONTRACT_PL330_AXI_LENGTH_CONSERVATION
+  - CONTRACT_PL330_AXI_CONFIG_REGS
+  - CONTRACT_PL330_AXI_CCR_RESET
+  structure_refs: []
+  source_refs:
+  - ontology/contracts.yaml
+  edit_policy: editable
+  notes: Multi-outstanding AXI master with per-channel arbitrated request ports + MFIFO; INCR/FIXED bursts, 4KB
+    split, AxCACHE/AxPROT from CCR, read/write queues, barrier support.
+interfaces: []
+legacy_sources: []

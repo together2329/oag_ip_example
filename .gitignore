@@ -1,0 +1,22 @@
+# simulation / build artifacts
+sim_build/
+sim_build_*/
+**/sim_build*/
+waves/
+*.vcd
+*.fst
+*.vvp
+*.o
+results.xml
+
+# python
+__pycache__/
+*.pyc
+
+# OMC / OAG runtime state
+.omc/
+.omo/
+.codex/.cache/
+
+# OS
+.DS_Store

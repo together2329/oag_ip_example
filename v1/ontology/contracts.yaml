@@ -1,0 +1,2789 @@
+schema: ontology_contracts.v1
+ip: pl330_mem2mem_channel
+contracts:
+- id: CONTRACT_PL330_FS_001
+  obligation: OBL_PL330_FS_001
+  obligation_refs:
+  - OBL_PL330_FS_001
+  contract_type: interface_protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Manager and channel threads each hold an independent Secure/Non-secure state; APB read targets DSR (OpBase+0x000),
+      CSRn (OpBase+0x100+n*0x08), or CR0 (CfgBase+0xE00); build configuration is locked.
+  guarantee:
+    dut: DSR returns DMA_STATUS[3:0] with encodings {Stopped=0x0,Executing=0x1,Cache-miss=0x2,Updating-PC=0x3,WFE=0x4,Completing=0x9,Faulting=0xF},
+      WAKEUP_EVENT[8:4], DNS[9]=manager NS; CSRn returns CHANNEL_STATUS[3:0] {Stopped=0x0..At-barrier=0x5,Queue-busy=0x6,WFP=0x7,Killing=0x8,Completing=0x9,Faulting-completing=0xE,Faulting=0xF},
+      WAKEUP_NUMBER[8:4], WFP[15:14], CNS[21]=channel NS; CR0 returns PERIPH_REQ[0],BOOT_EN[1],MGR_NS_AT_RST[2],NUM_CHNLS[6:4],NUM_PERIPH_REQ[16:12],NUM_EVENTS[21:17];
+      all fields read-only and writes ignored.
+  scenario_refs:
+  - SCN_PL330_FS_001
+  scoreboard_row_refs:
+  - EVT_PL330_FS_001
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.fs_status_security_regs (independent
+    ISS-lite oracle) for every SCN_PL330_FS_001 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fs_status_security_regs
+  cycle_rule_refs:
+  - cycle_rules.pl330.fs_001_timing
+- id: CONTRACT_PL330_FS_002
+  obligation: OBL_PL330_FS_002
+  obligation_refs:
+  - OBL_PL330_FS_002
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Threads transition through Faulting/Faulting-completing; FSRD/FSRC/FTRD/FTRn are read-only status/cause
+      registers; DMAKILL is the only clearing event.
+  guarantee:
+    dut: FSRD[0]=1 iff manager Faulting else 0 (other bits reserved 0); FSRC[n]=1 iff channel n Faulting or Faulting-completing,
+      bits above NUM_CHNLS read 0; FTRD latches {undef_instr[0],operand_invalid[1],dmago_err[4],mgr_evnt_err[5],instr_fetch_err[16],dbg_instr[30]};
+      FTRn latches {undef_instr[0],operand_invalid[1],ch_evnt_err[5],ch_periph_err[6],ch_rdwr_err[7],mfifo_err[12],st_data_unavailable[13],instr_fetch_err[16],data_write_err[17],data_read_err[18],dbg_instr[30],lockup_err[31]};
+      all reset 0x0, held until DMAKILL; any latched FTRD bit implies FSRD[0]=1 and DSR=Faulting, any latched FTRn
+      bit implies FSRC[n]=1 and CSRn in {Faulting,Faulting-completing} in the same observation.
+  scenario_refs:
+  - SCN_PL330_FS_002
+  scoreboard_row_refs:
+  - EVT_PL330_FS_002
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.fs_fault_status_cause_regs (independent
+    ISS-lite oracle) for every SCN_PL330_FS_002 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fs_fault_status_cause_regs
+- id: CONTRACT_PL330_FS_003
+  obligation: OBL_PL330_FS_003
+  obligation_refs:
+  - OBL_PL330_FS_003
+  contract_type: error_negative
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: AXI master interface may return SLVERR/DECERR; manager/channel may execute undefined or invalid-operand
+      instructions; channel MFIFO/store/lockup conditions may occur.
+  guarantee:
+    dut: 'AXI ERROR (any response other than OKAY/EXOKAY) faults the owning thread: instruction-fetch error sets
+      instr_fetch_err[16], DMALD read-data error sets FTRn.data_read_err[18], DMAST write-data error sets FTRn.data_write_err[17];
+      undefined/invalid instruction sets undef_instr[0], invalid operand sets operand_invalid[1], debug-issued fault
+      additionally sets dbg_instr[30]; MFIFO data error sets mfifo_err[12], DMAST with no available MFIFO data sets
+      st_data_unavailable/mfifo_empty[13], resource lockup/watchdog sets lockup_err[31].'
+  scenario_refs:
+  - SCN_PL330_FS_003
+  - SCN_PL330_FS_003_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_FS_003
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.fs_fault_sources (independent
+    ISS-lite oracle) for every SCN_PL330_FS_003 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fs_fault_sources
+  negative_scenario_refs:
+  - SCN_PL330_FS_003_NEG
+- id: CONTRACT_PL330_FS_004
+  obligation: OBL_PL330_FS_004
+  obligation_refs:
+  - OBL_PL330_FS_004
+  contract_type: protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: DMAGO carries an ns operand and targets a channel; manager and channel hold security states; peripheral
+      request lines and events may be Secure-only; target channel may or may not be Stopped.
+  guarantee:
+    dut: Started channel security = Non-secure when ns=1 else issuing manager's state; Non-secure manager issuing
+      DMAGO with ns=0 (Secure channel request) does not start the channel and faults manager with FTRD.dmago_err[4];
+      Secure manager may start Secure or Non-secure channel; DMAGO to a non-Stopped target channel faults manager
+      with operand/state error and does not (re)start it; Non-secure channel accessing Secure-only/invalid peripheral
+      via DMAWFP/DMALDP/DMASTP/DMAFLUSHP faults FTRn.ch_periph_err[6]; Non-secure thread accessing Secure-only event/interrupt
+      via DMASEV/DMAWFE faults FTRD.mgr_evnt_err[5] or FTRn.ch_evnt_err[5].
+  scenario_refs:
+  - SCN_PL330_FS_004
+  - SCN_PL330_FS_004_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_FS_004
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.fs_dmago_periph_event_security
+    (independent ISS-lite oracle) for every SCN_PL330_FS_004 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fs_dmago_periph_event_security
+  cycle_rule_refs:
+  - cycle_rules.pl330.fs_dmago_periph_event_security
+  negative_scenario_refs:
+  - SCN_PL330_FS_004_NEG
+- id: CONTRACT_PL330_FS_005
+  obligation: OBL_PL330_FS_005
+  obligation_refs:
+  - OBL_PL330_FS_005
+  contract_type: interrupt_event
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A thread may enter Faulting/Faulting-completing; irq_abort is the dedicated fault interrupt output; DMAKILL
+      may be directed at a thread with a given security privilege.
+  guarantee:
+    dut: On entering Faulting/Faulting-completing the PL330 asserts irq_abort, sets the FSRD/FSRC bit, and latches
+      FTRD/FTRn; irq_abort remains asserted while one or more threads are faulting and deasserts only when none
+      remain; a faulting thread stops executing; a Non-secure DMAKILL directed at a Secure thread itself faults
+      and does not clear the target; a DMAKILL of equal-or-higher security privilege clears the target's Faulting
+      state, FSRD/FSRC bit, and latched FTRD/FTRn cause, returning the thread to Stopped.
+  scenario_refs:
+  - SCN_PL330_FS_005
+  - SCN_PL330_FS_005_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_FS_005
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.fs_fault_irq_recovery (independent
+    ISS-lite oracle) for every SCN_PL330_FS_005 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.fs_fault_irq_recovery
+  negative_scenario_refs:
+  - SCN_PL330_FS_005_NEG
+  behavior_refs:
+  - behavior_model.pl330.fs_005_behavior
+- id: CONTRACT_PL330_FS_006
+  obligation: OBL_PL330_FS_006
+  obligation_refs:
+  - OBL_PL330_FS_006
+  contract_type: interface_protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: PL330 presents Secure and Non-secure APB ports; each thread has a security state; AXI master drives AxPROT[1]
+      (ARPROT[1]/AWPROT[1]).
+  guarantee:
+    dut: Secure-only resources (Secure manager/channel registers, Secure-only configuration) are accessible only
+      via the Secure APB port; a Non-secure port access to a Secure-only resource is denied with no state change
+      and a read returns the defined non-privileged value without leaking Secure state; Non-secure resources are
+      accessible from either port per the PL330 security matrix; AXI transactions drive AxPROT[1]=0 for Secure threads
+      and AxPROT[1]=1 for Non-secure threads on both read and write channels including instruction fetches.
+  scenario_refs:
+  - SCN_PL330_FS_006
+  - SCN_PL330_FS_006_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_FS_006
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.fs_apb_axi_security_boundary
+    (independent ISS-lite oracle) for every SCN_PL330_FS_006 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fs_apb_axi_security_boundary
+  cycle_rule_refs:
+  - cycle_rules.pl330.fs_006_timing
+  negative_scenario_refs:
+  - SCN_PL330_FS_006_NEG
+- id: CONTRACT_PL330_FS_007
+  obligation: OBL_PL330_FS_007
+  obligation_refs:
+  - OBL_PL330_FS_007
+  contract_type: reset
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Reset is asserted; CR0.MGR_NS_AT_RST and CR0.BOOT_EN are boot-configured.
+  guarantee:
+    dut: At/after reset the manager and all channels are Stopped, FSRD=0, FSRC=0, FTRD=0, all FTRn=0, irq_abort
+      deasserted, and DSR.DNS equals CR0.MGR_NS_AT_RST; the manager begins execution only via a DBGCMD/DMAGO on
+      the debug interface, or autonomously fetches from the configured boot address when CR0.BOOT_EN=1; no transfer
+      occurs before such a start event.
+  scenario_refs:
+  - SCN_PL330_FS_007
+  scoreboard_row_refs:
+  - EVT_PL330_FS_007
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.fs_reset_state (independent ISS-lite
+    oracle) for every SCN_PL330_FS_007 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.fs_reset_state
+  behavior_refs:
+  - behavior_model.pl330.fs_007_behavior
+- id: CONTRACT_PL330_ISA_DECODE
+  obligation: OBL_PL330_ISA_DECODE
+  obligation_refs:
+  - OBL_PL330_ISA_DECODE
+  contract_type: protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A program byte stream is presented to a channel or manager thread; bytes are fetched in increasing address
+      order; opcode/opmask table is the locked PL330 table.
+  guarantee:
+    dut: opcode = byte0 & opmask matches exactly one defined entry; multi-byte immediates are reassembled little-endian;
+      the thread consumes exactly the per-instruction size and advances PC by that size; channel-thread vs manager-thread
+      class is honored.
+  scenario_refs:
+  - SCN_PL330_ISA_DECODE
+  scoreboard_row_refs:
+  - EVT_PL330_ISA_DECODE
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.isa_decode_stream (independent
+    ISS-lite oracle) for every SCN_PL330_ISA_DECODE row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.isa_decode_stream
+  cycle_rule_refs:
+  - cycle_rules.pl330.isa_decode_stream
+- id: CONTRACT_PL330_ISA_REGMOVE
+  obligation: OBL_PL330_ISA_REGMOVE
+  obligation_refs:
+  - OBL_PL330_ISA_REGMOVE
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A DMAMOV/DMAADDH/DMAADNH instruction with a valid (non-reserved) rd/ra selector executes on a channel with
+      defined prior register state.
+  guarantee:
+    dut: DMAMOV writes imm32 LE to register rd; CCR decode yields src/dst inc, burst_size=1<<field bytes, burst_len=field+1
+      beats, prot/cache/ns/ia/swap fields; DMAADDH adds zero-extended imm16, DMAADNH adds sign-extended imm16, both
+      with 32-bit wrap on overflow.
+  scenario_refs:
+  - SCN_PL330_ISA_REGMOVE
+  scoreboard_row_refs:
+  - EVT_PL330_ISA_REGMOVE
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.isa_register_move (independent
+    ISS-lite oracle) for every SCN_PL330_ISA_REGMOVE row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.isa_register_move
+- id: CONTRACT_PL330_ISA_XFER
+  obligation: OBL_PL330_ISA_XFER
+  obligation_refs:
+  - OBL_PL330_ISA_XFER
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A DMALD/DMAST/DMASTZ instruction executes on a channel whose most-recent DMAWFP request type (if any) is
+      recorded; SAR/DAR/CCR are configured; MFIFO has capacity.
+  guarantee:
+    dut: DMALD loads CCR-shaped beats from SAR into MFIFO; DMAST drains MFIFO to DAR; DMASTZ writes zeros to DAR;
+      bs/cond=opcode&0x3 selects ALWAYS (always executes) vs S/B (executes only if matching recorded request type,
+      else no-op); recorded type persists until DMAWFP/DMAFLUSHP/reset.
+  scenario_refs:
+  - SCN_PL330_ISA_XFER
+  scoreboard_row_refs:
+  - EVT_PL330_ISA_XFER
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.isa_transfer (independent ISS-lite
+    oracle) for every SCN_PL330_ISA_XFER row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.isa_transfer
+- id: CONTRACT_PL330_ISA_LOOP
+  obligation: OBL_PL330_ISA_LOOP
+  obligation_refs:
+  - OBL_PL330_ISA_LOOP
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A DMALP/DMALPEND pair executes with lc selecting LC0 or LC1; backward_jump operand points to the loop body
+      start; nf selects finite vs forever.
+  guarantee:
+    dut: DMALP loads LC[lc] = byte1+1 (range 1..256); DMALPEND nf=0 decrements LC[lc] and jumps back byte1 bytes
+      while LC[lc] != 0, falling through at 0; nf=1 jumps back unconditionally subject to bs/cond no-op; LC0/LC1
+      are independent enabling nesting.
+  scenario_refs:
+  - SCN_PL330_ISA_LOOP
+  scoreboard_row_refs:
+  - EVT_PL330_ISA_LOOP
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.isa_loop (independent ISS-lite
+    oracle) for every SCN_PL330_ISA_LOOP row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.isa_loop
+  cycle_rule_refs:
+  - cycle_rules.pl330.isa_loop
+- id: CONTRACT_PL330_ISA_THREADCTRL
+  obligation: OBL_PL330_ISA_THREADCTRL
+  obligation_refs:
+  - OBL_PL330_ISA_THREADCTRL
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: DMAGO is issued by the manager thread; DMAEND/DMAKILL/DMANOP execute in the relevant thread context; channel
+      count is configured.
+  guarantee:
+    dut: DMAGO sets channel[cn].PC=imm32 LE and state=Executing with ns flag, requiring cn < configured channel
+      count; DMAEND sets channel state=Stopped and releases MFIFO/resources; DMAKILL immediately aborts the current
+      thread; DMANOP only advances PC.
+  scenario_refs:
+  - SCN_PL330_ISA_THREADCTRL
+  scoreboard_row_refs:
+  - EVT_PL330_ISA_THREADCTRL
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.isa_thread_control (independent
+    ISS-lite oracle) for every SCN_PL330_ISA_THREADCTRL row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.isa_thread_control
+  cycle_rule_refs:
+  - cycle_rules.pl330.isa_thread_control
+- id: CONTRACT_PL330_ISA_BARRIER
+  obligation: OBL_PL330_ISA_BARRIER
+  obligation_refs:
+  - OBL_PL330_ISA_BARRIER
+  contract_type: temporal
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A DMARMB or DMAWMB instruction is reached on a channel that may have outstanding read or write transactions
+      in flight.
+  guarantee:
+    dut: DMARMB stalls the channel (no PC advance, no subsequent dependent issue) until all prior reads/loads have
+      completed; DMAWMB stalls until all prior writes/stores have completed; ordering after the barrier observes
+      completion of pre-barrier accesses.
+  scenario_refs:
+  - SCN_PL330_ISA_BARRIER
+  scoreboard_row_refs:
+  - EVT_PL330_ISA_BARRIER
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.isa_barrier (independent ISS-lite
+    oracle) for every SCN_PL330_ISA_BARRIER row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.isa_barrier
+- id: CONTRACT_PL330_ISA_PERIPH
+  obligation: OBL_PL330_ISA_PERIPH
+  obligation_refs:
+  - OBL_PL330_ISA_PERIPH
+  contract_type: protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A DMAWFP/DMALDP/DMASTP/DMAFLUSHP executes against a peripheral whose id is within the configured peripheral-request
+      count; peripheral request/handshake signals are connected.
+  guarantee:
+    dut: DMAWFP stalls until peripheral periph=byte1>>3 asserts a request matching bs (S/B/P) and records that request
+      type; DMALDP/DMASTP perform the load/store with form matching the recorded type and assert the peripheral
+      notify/ack; DMAFLUSHP clears the peripheral request state and re-synchronizes the handshake; out-of-range
+      ids are illegal.
+  scenario_refs:
+  - SCN_PL330_ISA_PERIPH
+  scoreboard_row_refs:
+  - EVT_PL330_ISA_PERIPH
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.isa_peripheral (independent ISS-lite
+    oracle) for every SCN_PL330_ISA_PERIPH row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.isa_peripheral
+- id: CONTRACT_PL330_ISA_EVENT
+  obligation: OBL_PL330_ISA_EVENT
+  obligation_refs:
+  - OBL_PL330_ISA_EVENT
+  contract_type: interrupt_event
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A DMAWFE or DMASEV executes with event_num within the configured event/interrupt count; INTEN configuration
+      is known.
+  guarantee:
+    dut: DMAWFE stalls the channel until event event_num=byte1>>3 is signalled, honoring invalidate flag i; DMASEV
+      signals event byte1>>3 and, if that event bit is set in INTEN, asserts the corresponding irq output; ids beyond
+      configured count are illegal.
+  scenario_refs:
+  - SCN_PL330_ISA_EVENT
+  scoreboard_row_refs:
+  - EVT_PL330_ISA_EVENT
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.isa_event (independent ISS-lite
+    oracle) for every SCN_PL330_ISA_EVENT row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.isa_event
+  behavior_refs:
+  - behavior_model.pl330.isa_event_behavior
+- id: CONTRACT_PL330_ISA_MEM2MEM
+  obligation: OBL_PL330_ISA_MEM2MEM
+  obligation_refs:
+  - OBL_PL330_ISA_MEM2MEM
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A mem2mem program built solely from DMAMOV/DMALP/DMALD/DMAST/DMALPEND/DMAWMB/DMAEND/DMAGO with matched
+      src/dst burst size and length and src_inc/dst_inc set executes to completion over a memory region of the implied
+      size.
+  guarantee:
+    dut: Per loop body the channel transfers burst_size_bytes*burst_len bytes; over the loop it transfers burst_size_bytes*burst_len*loop_count
+      bytes; destination region equals source region for the transferred extent; no peripheral-handshake instruction
+      is required.
+  scenario_refs:
+  - SCN_PL330_ISA_MEM2MEM
+  scoreboard_row_refs:
+  - EVT_PL330_ISA_MEM2MEM
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.isa_mem2mem (independent ISS-lite
+    oracle) for every SCN_PL330_ISA_MEM2MEM row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.isa_mem2mem
+- id: CONTRACT_PL330_ISA_ILLEGAL
+  obligation: OBL_PL330_ISA_ILLEGAL
+  obligation_refs:
+  - OBL_PL330_ISA_ILLEGAL
+  contract_type: error_negative
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A byte stream encodes an opcode not matching any defined opcode/opmask entry, or a defined instruction
+      with a reserved/out-of-range operand field.
+  guarantee:
+    dut: The decoder classifies the instruction as undefined/illegal and applies the instance's deterministic illegal-instruction
+      policy (abort, fault/event, or ignore); it never silently executes an unrelated defined operation; the response
+      is deterministic for a given encoding and instance policy.
+  scenario_refs:
+  - SCN_PL330_ISA_ILLEGAL
+  - SCN_PL330_ISA_ILLEGAL_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_ISA_ILLEGAL
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.isa_illegal (independent ISS-lite
+    oracle) for every SCN_PL330_ISA_ILLEGAL row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.isa_illegal
+  cycle_rule_refs:
+  - cycle_rules.pl330.isa_illegal
+  negative_scenario_refs:
+  - SCN_PL330_ISA_ILLEGAL_NEG
+- id: CONTRACT_PL330_FLOW_DR_CHANNEL
+  obligation: OBL_PL330_FLOW_DR_CHANNEL
+  obligation_refs:
+  - OBL_PL330_FLOW_DR_CHANNEL
+  contract_type: interface_protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: aclk running and aresetn deasserted; CR0 configured for 32 peripheral request interfaces; peripheral drives
+      drvalid_x, drtype_x[1:0], drlast_x per interface x in 0..31; bound channel thread is active (not Stopped).
+  guarantee:
+    dut: 'For each interface x: CR0.periph_req[0]=1 and CR0.num_periph_req[16:12]=b11111 (=31); on every aclk edge
+      with drvalid_x=1 the DMAC samples drtype_x[1:0] and drlast_x atomically; drtype is decoded as a level request
+      {b00=single, b01=burst, b10=flush-ack, b11=reserved}; drlast_x is consumed only when drtype_x in {b00,b01}
+      and ignored for {b10,b11}.'
+  scenario_refs:
+  - SCN_PL330_FLOW_1
+  scoreboard_row_refs:
+  - EVT_PL330_FLOW_DR_CHANNEL
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.flow_dr_channel (independent
+    ISS-lite oracle) for every SCN_PL330_FLOW_1 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.flow_dr_channel
+  cycle_rule_refs:
+  - cycle_rules.pl330.flow_dr_sample
+- id: CONTRACT_PL330_FLOW_DR_PROTOCOL
+  obligation: OBL_PL330_FLOW_DR_PROTOCOL
+  obligation_refs:
+  - OBL_PL330_FLOW_DR_PROTOCOL
+  contract_type: protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: aclk/aresetn valid; bound channel thread active; peripheral and DMAC drive the dr valid/ready handshake
+      on interface x.
+  guarantee:
+    dut: A dr request transfer completes iff drvalid_x=1 AND drready_x=1 on an aclk rising edge; drvalid_x changes
+      HIGH->LOW only in a cycle where drready_x=1 (LOW->HIGH allowed any cycle); drtype_x[1:0] and drlast_x change
+      only when drready_x=1 or drvalid_x=0; all dr-channel transitions occur only on aclk edges.
+  scenario_refs:
+  - SCN_PL330_FLOW_2
+  scoreboard_row_refs:
+  - EVT_PL330_FLOW_DR_PROTOCOL
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.flow_dr_handshake (independent
+    ISS-lite oracle) for every SCN_PL330_FLOW_2 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.flow_dr_handshake
+  - cycle_rules.pl330.flow_dr_stability
+- id: CONTRACT_PL330_FLOW_DA_CHANNEL
+  obligation: OBL_PL330_FLOW_DA_CHANNEL
+  obligation_refs:
+  - OBL_PL330_FLOW_DA_CHANNEL
+  contract_type: protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: aclk/aresetn valid; DMAC drives davalid_x/datype_x[1:0]; peripheral drives daready_x on interface x; datype
+      source events (DMALDP/DMASTP completion, DMAFLUSHP, burst-to-single fallback) are well-defined.
+  guarantee:
+    dut: A da acknowledge transfer completes iff davalid_x=1 AND daready_x=1 on an aclk rising edge; datype_x is
+      driven only with {b00=single complete, b01=burst complete, b10=flush request} and never b11; davalid_x changes
+      HIGH->LOW only when daready_x=1; datype_x changes only when daready_x=1 or davalid_x=0; transitions occur
+      only on aclk edges; datype b00/b01 are produced by DMALDP/DMASTP completion and b10 by DMAFLUSHP or burst-to-single
+      fallback.
+  scenario_refs:
+  - SCN_PL330_FLOW_3
+  scoreboard_row_refs:
+  - EVT_PL330_FLOW_DA_CHANNEL
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.flow_da_handshake (independent
+    ISS-lite oracle) for every SCN_PL330_FLOW_3 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.flow_da_decode
+  cycle_rule_refs:
+  - cycle_rules.pl330.flow_da_handshake
+  - cycle_rules.pl330.flow_da_stability
+- id: CONTRACT_PL330_FLOW_WFP
+  obligation: OBL_PL330_FLOW_WFP
+  obligation_refs:
+  - OBL_PL330_FLOW_WFP
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: channel thread executing program containing DMAWFP<S|B|P> with peripheral[4:0]=x; interface x configured/accessible;
+      dr requests may arrive as single (drtype b00) or burst (drtype b01).
+  guarantee:
+    dut: 'DMAWFP halts the thread PC until a qualifying dr request arrives: WFPS (bs=0,p=0) resumes on single OR
+      burst and sets request_flag=Single; WFPB (bs=1,p=0) resumes only on burst (ignores singles) and sets request_flag=Burst;
+      WFPP (bs=0,p=1) resumes on the actual drtype and sets request_flag=Single on single / Burst on burst. request_flag
+      is per-channel and set ONLY by DMAWFP. DMALDS/DMALDPS/DMASTPS commit only when request_flag=Single (else DMANOP);
+      DMALDB/DMALDPB/DMASTPB commit only when request_flag=Burst (else DMANOP); plain DMALD/DMAST always commit.'
+  scenario_refs:
+  - SCN_PL330_FLOW_4
+  scoreboard_row_refs:
+  - EVT_PL330_FLOW_WFP
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.flow_wfp_request_flag (independent
+    ISS-lite oracle) for every SCN_PL330_FLOW_4 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.flow_wfp_request_flag
+- id: CONTRACT_PL330_FLOW_LDP_STP
+  obligation: OBL_PL330_FLOW_LDP_STP
+  obligation_refs:
+  - OBL_PL330_FLOW_LDP_STP
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: request_flag established by a prior DMAWFP; MFIFO and AXI master available; DMALDP<S|B>/DMASTP<S|B> with
+      peripheral[4:0]=x; CCRn programmed with src/dst burst len and size.
+  guarantee:
+    dut: DMALDPS loads via single transfer and DMALDPB via burst transfer, each only when request_flag matches its
+      form (else DMANOP), and after the last data item drives datype_x = b00 (single) / b01 (burst) on the da channel
+      to the addressed interface. DMASTPS performs a single store forcing AXI AWLEN=0 regardless of CCRn dst_burst_len;
+      DMASTPB performs the burst store and commences the burst only when the MFIFO holds all data for the burst;
+      each only when request_flag matches (else DMANOP). DMASTP drives the datype acknowledge only after the store
+      completes and the buffered write response is received.
+  scenario_refs:
+  - SCN_PL330_FLOW_5
+  scoreboard_row_refs:
+  - EVT_PL330_FLOW_LDP_STP
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.flow_ldp_stp_ack (independent
+    ISS-lite oracle) for every SCN_PL330_FLOW_5 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.flow_ldp_stp_ack
+  cycle_rule_refs:
+  - cycle_rules.pl330.flow_stp_ack_after_wresp
+- id: CONTRACT_PL330_FLOW_FLUSH
+  obligation: OBL_PL330_FLOW_FLUSH
+  obligation_refs:
+  - OBL_PL330_FLOW_FLUSH
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: channel thread (not manager) executing DMAFLUSHP peripheral[4:0]=x, or DMAC servicing a burst-level request
+      (drtype b01) with insufficient MFIFO data; peripheral honors flush handshake.
+  guarantee:
+    dut: DMAFLUSHP clears the DMAC's tracked request/level state for interface x and drives datype_x=b10 with davalid_x;
+      the model expects a drtype_x=b10 (drvalid_x) acknowledge that re-sends the peripheral's current level status;
+      DMAFLUSHP executed on the manager thread is illegal. On burst-to-single fallback the DMAC completes the request
+      using single transfers, issuing one datype b00 per executed single transfer (count governed by CCRn and MFIFO
+      occupancy, not the handshake), then issues a datype b10 flush request acknowledged by drtype b10 to realign
+      peripheral request state.
+  scenario_refs:
+  - SCN_PL330_FLOW_6
+  scoreboard_row_refs:
+  - EVT_PL330_FLOW_FLUSH
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.flow_flush_realign (independent
+    ISS-lite oracle) for every SCN_PL330_FLOW_6 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.flow_flush_realign
+  cycle_rule_refs:
+  - cycle_rules.pl330.flow_flush_handshake
+- id: CONTRACT_PL330_FLOW_BINDING
+  obligation: OBL_PL330_FLOW_BINDING
+  obligation_refs:
+  - OBL_PL330_FLOW_BINDING
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: DMAWFP programs peripheral[4:0]=x on an executing channel; CCRn programmed with src/dst burst len and size;
+      per-interface request FIFO has a configured outstanding-request depth.
+  guarantee:
+    dut: After DMAWFP the addressed interface x is dynamically bound to the executing DMA channel; per-accepted-request
+      data volume is determined solely by CCRn (src_burst_len/dst_burst_len and burst size), independent of the
+      dr/da handshake which only paces WHEN a transfer occurs. The per-interface request FIFO accepts and tracks
+      up to its configured number of outstanding distinct level requests without losing or coalescing them; it only
+      back-pressures (drready_x=0) or rejects when full.
+  scenario_refs:
+  - SCN_PL330_FLOW_7
+  scoreboard_row_refs:
+  - EVT_PL330_FLOW_BINDING
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.flow_binding_fifo (independent
+    ISS-lite oracle) for every SCN_PL330_FLOW_7 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.flow_binding_fifo
+  cycle_rule_refs:
+  - cycle_rules.pl330.flow_request_fifo
+- id: CONTRACT_PL330_FLOW_SECURITY
+  obligation: OBL_PL330_FLOW_SECURITY
+  obligation_refs:
+  - OBL_PL330_FLOW_SECURITY
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: boot_periph_ns[x] tied off at boot and fixed until aresetn deassertion; a channel thread runs in a known
+      security state (secure/non-secure); it executes DMAWFP/DMALDP/DMASTP/DMAFLUSHP addressing interface x.
+  guarantee:
+    dut: CR4.PNS[x] reports the Non-secure status of interface x consistent with boot_periph_ns[x] and is stable
+      between resets; a channel thread in the Non-secure state that executes DMAWFP/DMALDP/DMASTP/DMAFLUSHP addressing
+      an interface configured as Secure causes the DMAC to abort that channel thread (raise abort, undefined-instruction/security
+      fault) and perform no dr/da activity for the instruction.
+  scenario_refs:
+  - SCN_PL330_FLOW_8
+  - SCN_PL330_FLOW_8_NS_SECURE_ABORT
+  scoreboard_row_refs:
+  - EVT_PL330_FLOW_SECURITY
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.flow_security_abort (independent
+    ISS-lite oracle) for every SCN_PL330_FLOW_8 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.flow_security_abort
+  negative_scenario_refs:
+  - SCN_PL330_FLOW_8_NS_SECURE_ABORT
+- id: CONTRACT_PL330_FLOW_NEGATIVE
+  obligation: OBL_PL330_FLOW_NEGATIVE
+  obligation_refs:
+  - OBL_PL330_FLOW_NEGATIVE
+  contract_type: error_negative
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: DMAC configured with a fixed number of peripheral request interfaces (32); programs may present out-of-range
+      peripheral[4:0] immediates; peripherals may drive reserved codes drtype_x=b11; reserved datype_x=b11 must
+      never be produced.
+  guarantee:
+    dut: A DMAWFP/DMALDP/DMASTP/DMAFLUSHP with peripheral[4:0] addressing an interface index outside the configured
+      range (>=32 when 32 configured) is treated as an instruction abort and initiates NO dr/da handshake activity;
+      a peripheral asserting drvalid_x with drtype_x=b11 is NOT treated as a single, burst, or flush-acknowledge
+      request; the DMAC NEVER drives datype_x=b11 on any interface.
+  scenario_refs:
+  - SCN_PL330_FLOW_9
+  - SCN_PL330_FLOW_9_OOR_RESERVED
+  scoreboard_row_refs:
+  - EVT_PL330_FLOW_NEGATIVE
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.flow_negative_reject (independent
+    ISS-lite oracle) for every SCN_PL330_FLOW_9 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.flow_negative_reject
+  cycle_rule_refs:
+  - cycle_rules.pl330.flow_no_handshake_on_abort
+  negative_scenario_refs:
+  - SCN_PL330_FLOW_9_OOR_RESERVED
+- id: CONTRACT_PL330_FSM_STRUCTURE
+  obligation: OBL_PL330_FSM_STRUCTURE
+  obligation_refs:
+  - OBL_PL330_FSM_STRUCTURE
+  contract_type: structural
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: 8-channel full-feature configuration (DEC_FSM_CHANNEL_COUNT=8); APB access to CSn/DSR/CPCn/DPC; valid clock
+      and reset.
+  guarantee:
+    dut: Exactly one manager FSM and 8 channel FSMs exist as distinct FSM kinds with distinct legal-state sets;
+      each thread has one PC (DPC for manager, CPCn at 0x104+0x8n for channel n); CPCn reads invalid while the channel
+      is Stopped, is loaded by DMAGO, and advances with fetch/execute.
+  scenario_refs:
+  - SCN_PL330_FSM_STRUCTURE
+  scoreboard_row_refs:
+  - EVT_PL330_FSM_STRUCTURE
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.fsm_structure (independent ISS-lite
+    oracle) for every SCN_PL330_FSM_STRUCTURE row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fsm_structure
+- id: CONTRACT_PL330_FSM_ENCODING
+  obligation: OBL_PL330_FSM_ENCODING
+  obligation_refs:
+  - OBL_PL330_FSM_ENCODING
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Thread sequenced through legal operations; CSn/DSR read over APB; DMAGO ns operand and boot_manager_ns/boot
+      tie-offs as configured.
+  guarantee:
+    dut: CSn[3:0] read-back equals the active channel-state encoding from the full 12-code set and never returns
+      reserved b1010..b1101; DSR[3:0] read-back is confined to the manager-legal subset and never a channel-only
+      encoding; CSn[21] CNS equals the DMAGO ns operand and is meaningful only when channel != Stopped; DSR[9] DNS
+      equals boot_manager_ns; CSn[15] dmawfp_periph and CSn[14] dmawfp_b_ns equal the last DMAWFP operand form.
+  scenario_refs:
+  - SCN_PL330_FSM_ENCODING
+  scoreboard_row_refs:
+  - EVT_PL330_FSM_ENCODING
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.fsm_state_encoding (independent
+    ISS-lite oracle) for every SCN_PL330_FSM_ENCODING row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fsm_state_encoding
+- id: CONTRACT_PL330_FSM_RESET
+  obligation: OBL_PL330_FSM_RESET
+  obligation_refs:
+  - OBL_PL330_FSM_RESET
+  contract_type: reset
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Reset asserted then deasserted; boot_from_pc (DEC_FSM_BOOT_FROM_PC) tie-off fixed; boot PC tied off when
+      boot_from_pc=HIGH.
+  guarantee:
+    dut: At reset deassertion every configured channel FSM is Stopped with CSn=0x0 and CNS=Secure; the manager FSM
+      is Stopped (DSR=0x0) when boot_from_pc=LOW and Executing from the tied-off boot PC when boot_from_pc=HIGH;
+      this is observed on the first post-reset cycle.
+  scenario_refs:
+  - SCN_PL330_FSM_RESET
+  scoreboard_row_refs:
+  - EVT_PL330_FSM_RESET
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.fsm_reset_timing (independent ISS-lite
+    oracle) for every SCN_PL330_FSM_RESET row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fsm_reset_state
+  cycle_rule_refs:
+  - cycle_rules.pl330.fsm_reset_timing
+- id: CONTRACT_PL330_FSM_EXECHUB
+  obligation: OBL_PL330_FSM_EXECHUB
+  obligation_refs:
+  - OBL_PL330_FSM_EXECHUB
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Thread in Stopped or Executing; instruction/event/AXI-error stimuli applied; for channel, manager may issue
+      DMAGO; for manager, debug instruction path available.
+  guarantee:
+    dut: In Stopped the PC is invalid and no instruction fetch occurs; Stopped is left only by debug-issued instruction
+      (manager) or manager DMAGO targeting the channel while Stopped; in Executing the PC is valid and the thread
+      is arbitration-eligible, and every outgoing transition taken belongs to the documented Executing edge set
+      for the thread kind with no undocumented edge.
+  scenario_refs:
+  - SCN_PL330_FSM_EXECHUB
+  scoreboard_row_refs:
+  - EVT_PL330_FSM_EXECHUB
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.fsm_exec_hub (independent ISS-lite
+    oracle) for every SCN_PL330_FSM_EXECHUB row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fsm_exec_hub
+- id: CONTRACT_PL330_FSM_TRANSIENT
+  obligation: OBL_PL330_FSM_TRANSIENT
+  obligation_refs:
+  - OBL_PL330_FSM_TRANSIENT
+  contract_type: temporal
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Thread has entered Cache miss, Updating PC, Waiting for event, At barrier, or Waiting for peripheral; the
+      architected release event (cache fill done, PC computed, matching DMASEV/event Wakeup[8:4], awaited AXI complete,
+      peripheral data) eventually arrives; At barrier and Waiting for peripheral exercised on a channel only.
+  guarantee:
+    dut: Cache miss and Updating PC return to Executing on completion of the in-progress access with no exit other
+      than that return or a fault on the in-progress access; Waiting for event / At barrier / Waiting for peripheral
+      return to Executing exactly on their architected release condition and on no other event; no autonomous or
+      alternate exit is taken.
+  scenario_refs:
+  - SCN_PL330_FSM_TRANSIENT
+  scoreboard_row_refs:
+  - EVT_PL330_FSM_TRANSIENT
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.fsm_transient_release (independent
+    ISS-lite oracle) for every SCN_PL330_FSM_TRANSIENT row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.fsm_transient_release
+- id: CONTRACT_PL330_FSM_GO
+  obligation: OBL_PL330_FSM_GO
+  obligation_refs:
+  - OBL_PL330_FSM_GO
+  contract_type: protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Manager executes DMAGO targeting channel n with a 32-bit immediate program address and ns operand; channel
+      n may or may not be Stopped / present.
+  guarantee:
+    dut: When channel n is Stopped and present, DMAGO loads CPCn from the immediate address, sets CSn.CNS from the
+      ns operand per the security rule, then transitions channel n Stopped->Executing in that order; when channel
+      n is not Stopped or not present, the channel is left unchanged and the manager takes a precise abort to Faulting.
+  scenario_refs:
+  - SCN_PL330_FSM_GO
+  - SCN_PL330_FSM_GO_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_FSM_GO
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.fsm_dmago_sequence (independent
+    ISS-lite oracle) for every SCN_PL330_FSM_GO row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fsm_dmago
+  cycle_rule_refs:
+  - cycle_rules.pl330.fsm_dmago_sequence
+  negative_scenario_refs:
+  - SCN_PL330_FSM_GO_NEG
+- id: CONTRACT_PL330_FSM_DRAIN
+  obligation: OBL_PL330_FSM_DRAIN
+  obligation_refs:
+  - OBL_PL330_FSM_DRAIN
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: DMAEND or DMAKILL is issued to a thread (DMAKILL only via debug/host DBGINST0+DBGCMD); outstanding AXI
+      load/store transactions may exist; AXI interface signals outstanding-completion; for DMAKILL on a channel,
+      AXI transaction IDs equal to the channel number identify the channel's transactions.
+  guarantee:
+    dut: DMAEND on a channel drains outstanding transfers through Completing to Stopped (or directly to Stopped
+      if previously Faulting) and on the manager goes Executing->Stopped, flushing the MFIFO and invalidating that
+      thread's cache; DMAKILL on a channel enters Killing, waits for AXI ID=channel transactions to complete, invalidates
+      channel cache, purges MFIFO/read-buffer/write-buffer queues, then Stopped, and on the manager invalidates
+      manager cache then Stopped with no Killing intermediate; Killing/Completing terminate to Stopped and Faulting
+      completing terminates to Faulting, each only after AXI signals outstanding-completion; DMAKILL is never accepted
+      as part of a channel program.
+  scenario_refs:
+  - SCN_PL330_FSM_DRAIN
+  scoreboard_row_refs:
+  - EVT_PL330_FSM_DRAIN
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.fsm_drain_terminate (independent
+    ISS-lite oracle) for every SCN_PL330_FSM_DRAIN row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fsm_drain_terminate
+- id: CONTRACT_PL330_FSM_FAULT
+  obligation: OBL_PL330_FSM_FAULT
+  obligation_refs:
+  - OBL_PL330_FSM_FAULT
+  contract_type: error_negative
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: 'A fault stimulus occurs: transfer-time AXI bus error, fetch-time AXI bus error, undefined/invalid-operand
+      instruction, or a security-rule-violating manager instruction (Non-secure manager DMAGO ns=0, DMAWFE on a
+      secure event, or DMASEV creating a secure event); debug DMAEND/DMAKILL may later be issued.'
+  guarantee:
+    dut: A transfer-time AXI error drives the channel Faulting completing->Faulting; a fetch-time AXI error or undefined/invalid-operand
+      instruction drives the thread directly to Faulting; the cause is recorded in FSM/FSC and FTM/FTCn (undef_instr[0],
+      operand_invalid[1], dmago_err[4], mgr_evnt_err[5]) and irq_abort is asserted; Faulting persists indefinitely
+      until a debug DMAEND/DMAKILL moves the thread to Stopped (no autonomous exit); a Non-secure manager DMAGO
+      ns=0 does not start the channel, executes a NOP, sets FSM and FTM.dmago_err[4], and Faults the manager; a
+      Non-secure manager DMAWFE on a secure event or DMASEV creating a secure event sets FTM.mgr_evnt_err[5] and
+      Faults the manager.
+  scenario_refs:
+  - SCN_PL330_FSM_FAULT
+  - SCN_PL330_FSM_FAULT_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_FSM_FAULT
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.fsm_fault (independent ISS-lite
+    oracle) for every SCN_PL330_FSM_FAULT row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.fsm_fault
+  negative_scenario_refs:
+  - SCN_PL330_FSM_FAULT_NEG
+- id: CONTRACT_PL330_FSM_ARB
+  obligation: OBL_PL330_FSM_ARB
+  obligation_refs:
+  - OBL_PL330_FSM_ARB
+  contract_type: temporal
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Two or more threads (channels and/or manager) are simultaneously Executing-eligible and contend for instruction
+      issue; DEC_FSM_ARBITRATION=round_robin; stall/wait/drain states are not eligible.
+  guarantee:
+    dut: Instruction-issue grants among the currently-Executing eligible threads follow round-robin order, only
+      Executing threads are eligible (stall/wait/drain consume no slot), and over any window every continuously-eligible
+      thread is eventually granted, so no active thread is starved indefinitely.
+  scenario_refs:
+  - SCN_PL330_FSM_ARB
+  scoreboard_row_refs:
+  - EVT_PL330_FSM_ARB
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.fsm_arbitration (independent ISS-lite
+    oracle) for every SCN_PL330_FSM_ARB row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.fsm_arbitration
+- id: CONTRACT_PL330_FSM_DEBUG
+  obligation: OBL_PL330_FSM_DEBUG
+  obligation_refs:
+  - OBL_PL330_FSM_DEBUG
+  contract_type: interface_protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: 'Host drives the debug interface: DBGINST0 (thread bit + opcode bytes), DBGINST1 (32-bit address for DMAGO),
+      DBGSTATUS, DBGCMD; APB real-time instruction issues; secure vs non-secure APB interface per the security configuration.'
+  guarantee:
+    dut: FSM control occurs only through the architected sequence write-DBGINST0 -> write-DBGINST1 -> poll DBGSTATUS.dbgstatus==0
+      -> write 0 to DBGCMD; dbgstatus is set to 1 while executing and cleared to 0 on completion; the APB-issuable
+      real-time instruction set is exactly {DMAGO,DMASEV,DMAKILL}; an instruction issued through the security-incorrect
+      APB interface is ignored.
+  scenario_refs:
+  - SCN_PL330_FSM_DEBUG
+  - SCN_PL330_FSM_DEBUG_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_FSM_DEBUG
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.fsm_debug_path (independent ISS-lite
+    oracle) for every SCN_PL330_FSM_DEBUG row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.fsm_debug_path
+  negative_scenario_refs:
+  - SCN_PL330_FSM_DEBUG_NEG
+- id: CONTRACT_PL330_AXI_PORT
+  obligation: OBL_PL330_AXI_PORT
+  obligation_refs:
+  - OBL_PL330_AXI_PORT
+  contract_type: interface_protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: The DMAC is configured as a single-master AXI3-class DMAC; the integration provides one AXI3 master slave
+      (no separate read/write fabric ports forced by the IP); data_width and ID width are configured per CRDn and
+      channel count.
+  guarantee:
+    dut: Exactly one AXI master port exists and presents the AXI3-class signal set (ARADDR/AWADDR[31:0], ARLEN/AWLEN[3:0],
+      ARSIZE/AWSIZE[2:0], ARBURST/AWBURST[1:0], ARPROT/AWPROT[2:0], ARCACHE/AWCACHE[3:0], ARID/AWID/WID/RID/BID[ID_MSB:0],
+      WSTRB[STRB_MSB:0], WLAST/RLAST, 2-bit RRESP/BRESP) with WID present; payload reads, payload writes, and instruction
+      fetches all share this port; AxLEN width is 4 bits (max 16 beats) and no AXI4 8-bit AxLEN or WID removal is
+      applied.
+  scenario_refs:
+  - SCN_PL330_AXI_PORT
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_PORT
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.axi_port_structure (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_PORT row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.axi_port_structure
+  cycle_rule_refs:
+  - cycle_rules.pl330.axi_port_timing
+- id: CONTRACT_PL330_AXI_TIEOFFS
+  obligation: OBL_PL330_AXI_TIEOFFS
+  obligation_refs:
+  - OBL_PL330_AXI_TIEOFFS
+  contract_type: protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: The master is issuing any AR or AW transaction on the shared AXI port.
+  guarantee:
+    dut: For every transaction ARBURST[1]=0 and AWBURST[1]=0 (no WRAP; only FIXED b00 or INCR b01) and ARLOCK[1:0]=0
+      and AWLOCK[1:0]=0 (no locked/exclusive access).
+  scenario_refs:
+  - SCN_PL330_AXI_TIEOFFS
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_TIEOFFS
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.axi_tieoff_burst_lock (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_TIEOFFS row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.axi_tieoff_burst_lock
+  cycle_rule_refs:
+  - cycle_rules.pl330.axi_tieoff_burst_lock
+- id: CONTRACT_PL330_AXI_ADDR_REGS
+  obligation: OBL_PL330_AXI_ADDR_REGS
+  obligation_refs:
+  - OBL_PL330_AXI_ADDR_REGS
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: SA_n loaded by DMAMOV SAR and DA_n loaded by DMAMOV DAR on channel n; CCR.src_inc and CCR.dst_inc programmed;
+      APB reads target offsets 0x400/0x404 + n*0x20.
+  guarantee:
+    dut: ARADDR for a channel-n read equals current SA_n and AWADDR for a channel-n write equals current DA_n; after
+      each DMALD SA_n += source-burst-bytes when src_inc=1 else unchanged; after each DMAST DA_n += destination-burst-bytes
+      when dst_inc=1 else unchanged; SA_n/DA_n are APB read-only and reset to 0x0.
+  scenario_refs:
+  - SCN_PL330_AXI_ADDR_REGS
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_ADDR_REGS
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.axi_addr_reg_increment (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_ADDR_REGS row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.axi_addr_reg_increment
+- id: CONTRACT_PL330_AXI_CCR_SHAPING
+  obligation: OBL_PL330_AXI_CCR_SHAPING
+  obligation_refs:
+  - OBL_PL330_AXI_CCR_SHAPING
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: CC_n written by DMAMOV CCR on channel n; AXI data bus width configured per CRDn; channel Secure/Non-secure
+      state defined by manager DNS / channel CNS; a source read burst or destination write burst is being emitted
+      on channel n.
+  guarantee:
+    dut: Source read burst drives ARSIZE=CCR.src_burst_size, ARLEN=CCR.src_burst_len, ARBURST[0]=CCR.src_inc, ARCACHE[2:0]=CCR.src_cache_ctrl[13:11]
+      with ARCACHE[3]=0, ARPROT=CCR.src_prot_ctrl[10:8]; destination write burst drives AWSIZE=CCR.dst_burst_size,
+      AWLEN=CCR.dst_burst_len, AWBURST[0]=CCR.dst_inc, AWCACHE[3,1:0]=CCR.dst_cache_ctrl[27:25] with AWCACHE[2]=0,
+      AWPROT=CCR.dst_prot_ctrl[24:22]; AxSIZE byte count (1..128) never exceeds configured data bus width; a Non-secure
+      channel programming AxPROT[1]=0 aborts the channel; CC_n is the sole per-channel source of these attributes.
+  scenario_refs:
+  - SCN_PL330_AXI_CCR_SHAPING
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_CCR_SHAPING
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.axi_ccr_burst_shaping (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_CCR_SHAPING row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.axi_ccr_burst_shaping
+- id: CONTRACT_PL330_AXI_ID_IFETCH
+  obligation: OBL_PL330_AXI_ID_IFETCH
+  obligation_refs:
+  - OBL_PL330_AXI_ID_IFETCH
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Configured channel count N and i-cache line length and AXI data bus width are known; manager DNS / channel
+      CNS define the Secure bit; an access is either a DMA-channel payload access or a manager instruction fetch.
+  guarantee:
+    dut: A channel-n payload access drives ARID/AWID/WID=n; a manager instruction fetch drives ARID=N; ID_MSB sized
+      from N; for instruction fetch, if line<=data width then ARLEN=0 and ARSIZE=line bytes else ARLEN=(line bytes/data
+      bytes -1) and ARSIZE=data bus width; instruction-fetch ARCACHE=Cacheable write-through read-allocate, ARPROT=Privileged+Instruction
+      with Secure bit from DNS/CNS; these instruction-fetch attributes are not taken from CCR.
+  scenario_refs:
+  - SCN_PL330_AXI_ID_IFETCH
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_ID_IFETCH
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.axi_id_and_ifetch (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_ID_IFETCH row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.axi_id_and_ifetch
+- id: CONTRACT_PL330_AXI_WSTRB_4KB
+  obligation: OBL_PL330_AXI_WSTRB_4KB
+  obligation_refs:
+  - OBL_PL330_AXI_WSTRB_4KB
+  contract_type: protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Write bursts may use burst_size narrower than the data bus width; transfers may be programmed to span a
+      4KB boundary; AWADDR, AWSIZE, AWLEN and per-beat index are known.
+  guarantee:
+    dut: Each write beat's WSTRB asserts exactly the active byte lanes determined by AWADDR, AWSIZE and beat index
+      (narrow-transfer and residue lanes deasserted); no emitted read or write burst crosses a 4KB address boundary;
+      crossing transfers are split into multiple legal bursts whose concatenation preserves byte content and order.
+  scenario_refs:
+  - SCN_PL330_AXI_WSTRB_4KB
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_WSTRB_4KB
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.axi_wstrb_and_4kb (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_WSTRB_4KB row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.axi_wstrb_and_4kb
+  cycle_rule_refs:
+  - cycle_rules.pl330.axi_wstrb_and_4kb
+- id: CONTRACT_PL330_AXI_OUTSTANDING_BUFFERS
+  obligation: OBL_PL330_AXI_OUTSTANDING_BUFFERS
+  obligation_refs:
+  - OBL_PL330_AXI_OUTSTANDING_BUFFERS
+  contract_type: structural
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: rd_cap, wr_cap, read/write instruction queue depths, and MFIFO data_buffer_dep are configured per CRDn;
+      multiple channels may be active concurrently.
+  guarantee:
+    dut: Outstanding AXI reads in flight <= rd_cap and outstanding AXI writes in flight <= wr_cap at all times;
+      DMALD instructions are buffered in a read instruction queue of the configured read depth and DMAST in a write
+      instruction queue of the configured write depth, decoupling issue from completion; payload is staged in a
+      per-channel MFIFO of configured depth between read and write sides with no cross-channel data corruption.
+  scenario_refs:
+  - SCN_PL330_AXI_OUTSTANDING_BUFFERS
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_OUTSTANDING_BUFFERS
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.axi_outstanding_and_buffers
+    (independent ISS-lite oracle) for every SCN_PL330_AXI_OUTSTANDING_BUFFERS row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.axi_outstanding_and_buffers
+- id: CONTRACT_PL330_AXI_ARBITRATION
+  obligation: OBL_PL330_AXI_ARBITRATION
+  obligation_refs:
+  - OBL_PL330_AXI_ARBITRATION
+  contract_type: temporal
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Multiple channel threads plus the manager thread may be ready to issue on the single AXI master; aclk is
+      the AXI clock; a thread may have outstanding AXI reads/writes pending.
+  guarantee:
+    dut: The engine issues at most one instruction per aclk cycle, selecting among ready threads in round-robin
+      order; a thread waiting on its outstanding AXI read/write completions stalls (issues no AXI-dependent instruction)
+      until those complete.
+  scenario_refs:
+  - SCN_PL330_AXI_ARBITRATION
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_ARBITRATION
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.axi_round_robin_issue (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_ARBITRATION row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.axi_round_robin_issue
+- id: CONTRACT_PL330_AXI_ORDERING
+  obligation: OBL_PL330_AXI_ORDERING
+  obligation_refs:
+  - OBL_PL330_AXI_ORDERING
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Multiple outstanding reads and writes may be in flight; AXI may reorder responses across different IDs
+      (channels); each channel uses its own AXI ID.
+  guarantee:
+    dut: For each channel the ordered byte stream written to the destination equals the ordered byte stream read
+      from the source; AXI reordering by ID across channels never alters a channel's intra-channel read-to-write
+      data correspondence, ordering, or content.
+  scenario_refs:
+  - SCN_PL330_AXI_ORDERING
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_ORDERING
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.axi_per_channel_ordering (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_ORDERING row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.axi_per_channel_ordering
+- id: CONTRACT_PL330_AXI_BARRIERS
+  obligation: OBL_PL330_AXI_BARRIERS
+  obligation_refs:
+  - OBL_PL330_AXI_BARRIERS
+  contract_type: temporal
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A channel program contains DMARMB and/or DMAWMB; reads complete on RLAST and writes complete on B-channel
+      response (BVALID/BRESP); pre-barrier transactions may still be outstanding when the barrier is reached.
+  guarantee:
+    dut: After DMARMB the channel issues no dependent read / use of read data until every read issued before the
+      DMARMB has received RLAST; after DMAWMB the channel does not proceed past the barrier (completion signaling
+      or dependent writes) until every write issued before the DMAWMB has received its AXI write response; neither
+      barrier releases early.
+  scenario_refs:
+  - SCN_PL330_AXI_BARRIERS
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_BARRIERS
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.axi_memory_barriers (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_BARRIERS row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.axi_memory_barriers
+- id: CONTRACT_PL330_AXI_ERROR_RESPONSE
+  obligation: OBL_PL330_AXI_ERROR_RESPONSE
+  obligation_refs:
+  - OBL_PL330_AXI_ERROR_RESPONSE
+  contract_type: error_negative
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A channel read or write may receive an AXI error response on RRESP or BRESP (SLVERR b10 or DECERR b11).
+  guarantee:
+    dut: On observing RRESP or BRESP = SLVERR or DECERR for a channel transaction, the DMAC aborts the affected
+      channel via the abort/interrupt mechanism and never silently retries the failed access.
+  scenario_refs:
+  - SCN_PL330_AXI_ERROR_RESPONSE
+  - SCN_PL330_AXI_ERROR_RESPONSE_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_ERROR_RESPONSE
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.axi_error_abort (independent ISS-lite
+    oracle) for every SCN_PL330_AXI_ERROR_RESPONSE row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.axi_error_abort
+  negative_scenario_refs:
+  - SCN_PL330_AXI_ERROR_RESPONSE_NEG
+  behavior_refs:
+  - behavior_model.pl330.axi_error_response_behavior
+- id: CONTRACT_PL330_AXI_ENDIAN_SWAP
+  obligation: OBL_PL330_AXI_ENDIAN_SWAP
+  obligation_refs:
+  - OBL_PL330_AXI_ENDIAN_SWAP
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: CCR.endian_swap_size[31:28] programmed; read data flows through the read-to-write datapath; bursts may
+      be fixed-address (src_inc=0 or dst_inc=0).
+  guarantee:
+    dut: The datapath byte-swaps read data into write data within the window selected by endian_swap_size (none
+      for b000; 16/32/64/128-bit for b001..b100); b101/b110/b111 are treated as reserved/illegal; for any fixed-address
+      burst the corresponding burst_size is >= endian_swap_size, otherwise the configuration is rejected as a programming
+      restriction.
+  scenario_refs:
+  - SCN_PL330_AXI_ENDIAN_SWAP
+  - SCN_PL330_AXI_ENDIAN_SWAP_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_ENDIAN_SWAP
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.axi_endian_swap (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_ENDIAN_SWAP row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.axi_endian_swap
+  negative_scenario_refs:
+  - SCN_PL330_AXI_ENDIAN_SWAP_NEG
+- id: CONTRACT_PL330_AXI_FIXED_ALIGN
+  obligation: OBL_PL330_AXI_FIXED_ALIGN
+  obligation_refs:
+  - OBL_PL330_AXI_FIXED_ALIGN
+  contract_type: error_negative
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A burst is programmed with a fixed (non-incrementing) address (src_inc=0 or dst_inc=0) and a programmed
+      burst_size; SA_n/DA_n may or may not be aligned to burst_size.
+  guarantee:
+    dut: When the fixed-burst address is aligned to the programmed burst_size the burst is emitted normally; when
+      the address is not aligned to burst_size the channel is aborted as a programming restriction and the misaligned
+      fixed burst is not emitted.
+  scenario_refs:
+  - SCN_PL330_AXI_FIXED_ALIGN
+  - SCN_PL330_AXI_FIXED_ALIGN_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_FIXED_ALIGN
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.axi_fixed_align_abort (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_FIXED_ALIGN row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.axi_fixed_align_abort
+  negative_scenario_refs:
+  - SCN_PL330_AXI_FIXED_ALIGN_NEG
+  behavior_refs:
+  - behavior_model.pl330.axi_fixed_align_behavior
+- id: CONTRACT_PL330_AXI_CACHE_GUARD
+  obligation: OBL_PL330_AXI_CACHE_GUARD
+  obligation_refs:
+  - OBL_PL330_AXI_CACHE_GUARD
+  contract_type: error_negative
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: ARCACHE[3] is tied 0 and AWCACHE[2] is tied 0 per the cache-bit mapping; CCR cache-control fields may request
+      ARCACHE[2:1]=b10 or {AWCACHE[3],AWCACHE[1]}=b10.
+  guarantee:
+    dut: The master never drives ARCACHE with ARCACHE[2:1]=b10 while ARCACHE[3]=0, and never drives AWCACHE with
+      {AWCACHE[3],AWCACHE[1]}=b10 while AWCACHE[2]=0; such CCR-derived illegal combinations are guarded (corrected
+      or rejected) so no protocol-violating AxCACHE is emitted.
+  scenario_refs:
+  - SCN_PL330_AXI_CACHE_GUARD
+  - SCN_PL330_AXI_CACHE_GUARD_NEG
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_CACHE_GUARD
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.axi_cache_illegal_guard (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_CACHE_GUARD row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.axi_cache_illegal_guard
+  negative_scenario_refs:
+  - SCN_PL330_AXI_CACHE_GUARD_NEG
+  behavior_refs:
+  - behavior_model.pl330.axi_cache_guard_behavior
+- id: CONTRACT_PL330_AXI_LENGTH_CONSERVATION
+  obligation: OBL_PL330_AXI_LENGTH_CONSERVATION
+  obligation_refs:
+  - OBL_PL330_AXI_LENGTH_CONSERVATION
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: CCR has no transfer-length field; per-burst bytes = burst_size(bytes) x burst_len(beats) (max 2048 B);
+      channel microcode (DMALD/DMAST counts, DMALP loops) defines aggregate length; source and destination per-burst
+      byte counts may be asymmetric.
+  guarantee:
+    dut: Each emitted burst transfers exactly burst_size_bytes x burst_len_beats bytes (<=2048 B); aggregate transferred
+      bytes equal the sum implied by the channel microcode; asymmetric source/destination per-burst byte counts
+      are reconciled through the MFIFO such that net bytes read from source equal net bytes written to destination
+      for the channel program.
+  scenario_refs:
+  - SCN_PL330_AXI_LENGTH_CONSERVATION
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_LENGTH_CONSERVATION
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.axi_length_conservation (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_LENGTH_CONSERVATION row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.axi_length_conservation
+- id: CONTRACT_PL330_AXI_CONFIG_REGS
+  obligation: OBL_PL330_AXI_CONFIG_REGS
+  obligation_refs:
+  - OBL_PL330_AXI_CONFIG_REGS
+  contract_type: interface_protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: CR0-CR4 and CRDn are implemented as APB read-only configuration registers; the implemented configuration
+      (data_width, wr_cap, wr_q_dep, rd_cap, rd_q_dep, data_buffer_dep) is fixed at build time.
+  guarantee:
+    dut: APB reads of CR0-CR4 and CRDn return the configured values with documented encodings (CRDn.data_width[2:0]
+      b010/b011/b100 = 32/64/128 bit, wr_cap[6:4]=1..8, wr_q_dep[11:8]=1..16, rd_cap[14:12]=1..8, rd_q_dep[19:16]=1..16,
+      data_buffer_dep = MFIFO lines); writes have no effect; reported values match the actual capability bounds
+      enforced by the engine.
+  scenario_refs:
+  - SCN_PL330_AXI_CONFIG_REGS
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_CONFIG_REGS
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.axi_config_registers (independent
+    ISS-lite oracle) for every SCN_PL330_AXI_CONFIG_REGS row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.axi_config_registers
+  cycle_rule_refs:
+  - cycle_rules.pl330.axi_config_regs_timing
+- id: CONTRACT_PL330_AXI_CCR_RESET
+  obligation: OBL_PL330_AXI_CCR_RESET
+  obligation_refs:
+  - OBL_PL330_AXI_CCR_RESET
+  contract_type: reset
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: The DMAC has just exited reset (reset deasserted) and no DMAMOV CCR has yet been executed on channel n.
+  guarantee:
+    dut: CC_n reads 0x0 at reset, decoding to burst_size=1 byte, burst_len=1 beat, endian_swap=none, src_inc=0,
+      dst_inc=0, prot=0, cache=0; the silicon reset state is independent of any assembler DMAMOV CCR default.
+  scenario_refs:
+  - SCN_PL330_AXI_CCR_RESET
+  scoreboard_row_refs:
+  - EVT_PL330_AXI_CCR_RESET
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.axi_ccr_reset (independent ISS-lite
+    oracle) for every SCN_PL330_AXI_CCR_RESET row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.axi_ccr_reset
+  behavior_refs:
+  - behavior_model.pl330.axi_ccr_reset_behavior
+- id: CONTRACT_PL330_IRQ_SUBSYS_CONFIG
+  obligation: OBL_PL330_IRQ_SUBSYS_CONFIG
+  obligation_refs:
+  - OBL_PL330_IRQ_SUBSYS_CONFIG
+  contract_type: structural
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: The DMAC is configured full-feature with CR0.num_events=b11111 and the manager thread is secure; APB access
+      path to CR0 and event/interrupt registers is functional.
+  guarantee:
+    dut: event[31:0]/irq[31:0] are present (32 slots/outputs); CR0.num_events is RO and reads b11111 encoding 32
+      outputs as (field+1); INTEN/ES/INTSTATUS/INTCLR are each 32 bits wide; CR0 is RO and RAZ to non-secure accesses
+      while the manager is secure.
+  scenario_refs:
+  - SCN_PL330_IRQ_SUBSYS_CONFIG
+  scoreboard_row_refs:
+  - EVT_PL330_IRQ_SUBSYS_CONFIG
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.irq_subsys_config (independent
+    ISS-lite oracle) for every SCN_PL330_IRQ_SUBSYS_CONFIG row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.irq_subsys_config
+- id: CONTRACT_PL330_IRQ_SEV_MODE
+  obligation: OBL_PL330_IRQ_SEV_MODE
+  obligation_refs:
+  - OBL_PL330_IRQ_SEV_MODE
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: DMASEV <event_num> is issued by a manager or channel thread with event_num in 0..31; INTEN[N] holds the
+      intended mode at the cycle DMASEV N executes.
+  guarantee:
+    dut: If INTEN[N]=0 at DMASEV N execution, event N is broadcast to all threads and irq[N] remains LOW; if INTEN[N]=1,
+      irq[N] is asserted HIGH and no broadcast occurs; the action is determined by the mode sampled at execution
+      time and a subsequent INTEN[N] change to event mode does not deassert an already-pending irq[N].
+  scenario_refs:
+  - SCN_PL330_IRQ_SEV_MODE
+  scoreboard_row_refs:
+  - EVT_PL330_IRQ_SEV_MODE
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.irq_sev_mode (independent ISS-lite
+    oracle) for every SCN_PL330_IRQ_SEV_MODE row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.irq_sev_mode
+- id: CONTRACT_PL330_IRQ_EVENT_WAIT
+  obligation: OBL_PL330_IRQ_EVENT_WAIT
+  obligation_refs:
+  - OBL_PL330_IRQ_EVENT_WAIT
+  contract_type: temporal
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: One or more threads execute DMAWFE N while INTEN[N]=0 (event mode); DMASEV N events occur in the DMAC clock
+      domain; thread arming order relative to the DMASEV cycle is observable.
+  guarantee:
+    dut: A thread executing DMAWFE N stalls until a DMASEV N occurs then unstalls in a bounded cycle; all threads
+      pre-armed on N before the DMASEV cycle unstall together on that single DMASEV N; the event-mode pulse self-clears
+      one clock after DMASEV when no thread is pre-armed, so a DMAWFE N issued after the one-cycle window misses
+      the event and continues to stall until the next DMASEV N.
+  scenario_refs:
+  - SCN_PL330_IRQ_EVENT_WAIT
+  scoreboard_row_refs:
+  - EVT_PL330_IRQ_EVENT_WAIT
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.irq_event_pulse (independent ISS-lite
+    oracle) for every SCN_PL330_IRQ_EVENT_WAIT row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.irq_event_pulse
+- id: CONTRACT_PL330_IRQ_EVENT_RANGE
+  obligation: OBL_PL330_IRQ_EVENT_RANGE
+  obligation_refs:
+  - OBL_PL330_IRQ_EVENT_RANGE
+  contract_type: error_negative
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: DMASEV or DMAWFE names an event_num; the configured num_events bound is known (32 in full feature).
+  guarantee:
+    dut: For event_num >= num_events the executing thread is moved to Faulting completing then Faulting and no broadcast
+      or irq[N] assertion occurs for that event_num; for the full-feature 32-event configuration every event_num
+      0..31 is in-range and is never treated as a fault.
+  scenario_refs:
+  - SCN_PL330_IRQ_EVENT_RANGE
+  - SCN_PL330_IRQ_EVENT_RANGE_OOR
+  scoreboard_row_refs:
+  - EVT_PL330_IRQ_EVENT_RANGE
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.irq_event_range (independent
+    ISS-lite oracle) for every SCN_PL330_IRQ_EVENT_RANGE row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.irq_event_range
+  negative_scenario_refs:
+  - SCN_PL330_IRQ_EVENT_RANGE_OOR
+- id: CONTRACT_PL330_IRQ_REGS
+  obligation: OBL_PL330_IRQ_REGS
+  obligation_refs:
+  - OBL_PL330_IRQ_REGS
+  contract_type: interface_protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Secure manager thread; APB read/write transactions target INTEN(0x020)/ES(0x024)/INTSTATUS(0x028)/INTCLR(0x02C);
+      reset has completed.
+  guarantee:
+    dut: INTEN resets to 0x0 (all event mode), is R/W, and bit N selects event(0)/interrupt(1) mode; ES is RO reset
+      0 with bit N=1 iff event N active (event mode) or irq[N] HIGH (interrupt mode); INTSTATUS is RO reset 0 with
+      bit N=1 iff INTEN[N]=1 and irq[N] HIGH and 0 whenever INTEN[N]=0; INTCLR is WO reset 0 write-1-to-clear that
+      drives irq[N] LOW only when INTEN[N]=1, with write-0 leaving irq[N] unchanged.
+  scenario_refs:
+  - SCN_PL330_IRQ_REGS
+  scoreboard_row_refs:
+  - EVT_PL330_IRQ_REGS
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.irq_reg_map (independent ISS-lite
+    oracle) for every SCN_PL330_IRQ_REGS row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.irq_reg_map
+  cycle_rule_refs:
+  - cycle_rules.pl330.irq_apb_access
+- id: CONTRACT_PL330_IRQ_STATUS_CLEAR
+  obligation: OBL_PL330_IRQ_STATUS_CLEAR
+  obligation_refs:
+  - OBL_PL330_IRQ_STATUS_CLEAR
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: event N is active or irq[N] is pending; the INTEN[N] mode bit is known; DMAWFE N and INTCLR writes are
+      observable.
+  guarantee:
+    dut: When INTEN[N]=1, only an INTCLR write to bit N deasserts irq[N] and a DMAWFE N has no clearing effect;
+      when INTEN[N]=0, a consuming DMAWFE N (or the one-cycle auto-clear if no waiter) clears the event-N status
+      and INTCLR does not clear it; ES bit N at all times equals the OR of active event-mode status and active irq
+      status for N.
+  scenario_refs:
+  - SCN_PL330_IRQ_STATUS_CLEAR
+  scoreboard_row_refs:
+  - EVT_PL330_IRQ_STATUS_CLEAR
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.irq_status_clear (independent
+    ISS-lite oracle) for every SCN_PL330_IRQ_STATUS_CLEAR row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.irq_status_clear
+- id: CONTRACT_PL330_IRQ_OUTPUT_LEVEL
+  obligation: OBL_PL330_IRQ_OUTPUT_LEVEL
+  obligation_refs:
+  - OBL_PL330_IRQ_OUTPUT_LEVEL
+  contract_type: temporal
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: irq[31:0] and irq_abort are observed in the single DMAC (APB/core) clock domain; DMASEV N with INTEN[N]=1
+      and INTCLR writes occur in that domain.
+  guarantee:
+    dut: 'irq[N] is active-HIGH and level-held: it is set HIGH by DMASEV N when INTEN[N]=1 and remains HIGH every
+      cycle until an INTCLR write to bit N clears it; irq[31:0] and irq_abort transition only as glitch-free single-domain
+      level changes and the DMAC performs no internal CDC synchronization of these outputs.'
+  scenario_refs:
+  - SCN_PL330_IRQ_OUTPUT_LEVEL
+  scoreboard_row_refs:
+  - EVT_PL330_IRQ_OUTPUT_LEVEL
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.irq_output_level (independent ISS-lite
+    oracle) for every SCN_PL330_IRQ_OUTPUT_LEVEL row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.irq_output_level
+- id: CONTRACT_PL330_IRQ_ABORT
+  obligation: OBL_PL330_IRQ_ABORT
+  obligation_refs:
+  - OBL_PL330_IRQ_ABORT
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Any DMA manager or channel thread can enter Faulting/Faulting completing; FSM/FSC track faulting state;
+      DMAKILL is issued via DBGINST0/DBGCMD.
+  guarantee:
+    dut: 'irq_abort is active-HIGH and equals the OR of all thread faulting states: HIGH while any manager/channel
+      thread is in Faulting or Faulting completing and LOW only when no thread is faulting; a channel abort moves
+      the channel Faulting completing then Faulting and sets its FSC bit, a manager abort moves the manager to Faulting
+      and sets FSM[0], and the faulting state and irq_abort are cleared only by a DMAKILL to the offending thread.'
+  scenario_refs:
+  - SCN_PL330_IRQ_ABORT
+  scoreboard_row_refs:
+  - EVT_PL330_IRQ_ABORT
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.irq_abort (independent ISS-lite
+    oracle) for every SCN_PL330_IRQ_ABORT row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.irq_abort
+- id: CONTRACT_PL330_IRQ_FAULT_REGS
+  obligation: OBL_PL330_IRQ_FAULT_REGS
+  obligation_refs:
+  - OBL_PL330_IRQ_FAULT_REGS
+  contract_type: interface_protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Secure manager thread; APB reads target FSM(0x030)/FSC(0x034)/FTM(0x038)/FTC0..FTC7(0x040..0x05C); full-feature
+      8-channel configuration; reset complete.
+  guarantee:
+    dut: FSM is RO reset 0 with fs_mgr[0] reflecting manager Faulting and [31:1] reserved 0; FSC is RO reset 0 with
+      bit N reflecting channel N Faulting/Faulting completing for N in 0..7 and [31:8] reserved 0; FTM is RO reset
+      0 encoding manager fault cause at bits 0/1/4/5/16/30; FTC0..FTC7 are RO reset 0 each encoding the per-channel
+      fault cause, all 8 implemented.
+  scenario_refs:
+  - SCN_PL330_IRQ_FAULT_REGS
+  scoreboard_row_refs:
+  - EVT_PL330_IRQ_FAULT_REGS
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.irq_fault_regs (independent
+    ISS-lite oracle) for every SCN_PL330_IRQ_FAULT_REGS row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.irq_fault_regs
+  cycle_rule_refs:
+  - cycle_rules.pl330.irq_apb_access
+- id: CONTRACT_PL330_IRQ_EVENT_SECURITY
+  obligation: OBL_PL330_IRQ_EVENT_SECURITY
+  obligation_refs:
+  - OBL_PL330_IRQ_EVENT_SECURITY
+  contract_type: error_negative
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Manager thread security state and the locked event-security partition (DEC_IRQ_005) are defined; non-secure
+      APB accesses can target the event/interrupt/fault registers while the manager is secure.
+  guarantee:
+    dut: A non-secure manager DMAWFE on a secure event or DMASEV creating a secure event/interrupt sets FTM bit[5]
+      (mgr_evnt_err), aborts the manager, and asserts irq_abort; INTEN/ES/INTSTATUS/INTCLR/FSM/FSC/FTM/FTC0..FTC7
+      all read 0 (RAZ) on non-secure APB accesses while the manager is secure, preserving the TrustZone event partition.
+  scenario_refs:
+  - SCN_PL330_IRQ_EVENT_SECURITY
+  - SCN_PL330_IRQ_EVENT_SECURITY_VIOL
+  scoreboard_row_refs:
+  - EVT_PL330_IRQ_EVENT_SECURITY
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.irq_event_security (independent
+    ISS-lite oracle) for every SCN_PL330_IRQ_EVENT_SECURITY row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.irq_event_security
+  cycle_rule_refs:
+  - cycle_rules.pl330.irq_apb_access
+  negative_scenario_refs:
+  - SCN_PL330_IRQ_EVENT_SECURITY_VIOL
+- id: CONTRACT_PL330_REG_MGR_STATUS
+  obligation: OBL_PL330_REG_DSR_STATUS
+  obligation_refs:
+  - OBL_PL330_REG_DSR_STATUS
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: APB clock running and out of reset; an APB read transaction is presented to a mapped manager-status offset
+      (0x000/0x004/0x030) on either port; the manager thread's live dma_status, executing PC, faulting flag, wakeup_event
+      and dns are well-defined.
+  guarantee:
+    dut: DSR returns dma_status[3:0] in {0,1,2,3,4,15}, wakeup_event[8:4], dns[9]; DPC returns the executing instruction
+      address; FSRD[0] reflects manager Faulting; at reset dma_status=0, DPC=0, FSRD=0, dns=boot_manager_ns; all
+      three are RO and ignore APB writes.
+  scenario_refs:
+  - SCN_PL330_REG_1
+  scoreboard_row_refs:
+  - EVT_PL330_REG_MGR_STATUS
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.reg_mgr_status (independent
+    ISS-lite oracle) for every SCN_PL330_REG_1 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.reg_mgr_status
+- id: CONTRACT_PL330_REG_INT
+  obligation: OBL_PL330_REG_INT
+  obligation_refs:
+  - OBL_PL330_REG_INT
+  contract_type: interrupt_event
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: num_events valid event indices; INTEN routing bits and raw event status are defined; APB performs RW on
+      INTEN, RO on RIS/INTMIS, WO on INTCLR.
+  guarantee:
+    dut: INT_EVENT_RIS[n] tracks raw pre-mask event status; INTMIS[n]=RIS[n] AND INTEN[n]; irq[n] asserts iff INTMIS[n]=1;
+      writing 1 to INTCLR[n] de-asserts latched INTMIS[n] and irq[n] while writing 0 is a no-op; bits >= num_events
+      read 0; reset all 0.
+  scenario_refs:
+  - SCN_PL330_REG_2
+  scoreboard_row_refs:
+  - EVT_PL330_REG_INT
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.reg_int_mask_clear (independent
+    ISS-lite oracle) for every SCN_PL330_REG_2 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.reg_int_mask_clear
+  behavior_refs:
+  - behavior_model.pl330.reg_int_behavior
+- id: CONTRACT_PL330_REG_FAULT
+  obligation: OBL_PL330_REG_FAULT
+  obligation_refs:
+  - OBL_PL330_REG_FAULT
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Manager/channel fault state machine produces well-defined faulting status and fault-type causes; APB read
+      presented to FSRC/FTRD/FTRn mapped offsets.
+  guarantee:
+    dut: FSRC[n]=1 iff channel n is Faulting or Faulting-completing over num_chnls bits; FTRD encodes the manager
+      fault type cause set; FTRn (0x040+n*4) encodes channel n fault type; addresses for n>=num_chnls are unmapped;
+      reset value 0 for all; all RO.
+  scenario_refs:
+  - SCN_PL330_REG_3
+  scoreboard_row_refs:
+  - EVT_PL330_REG_FAULT
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.reg_fault_status (independent
+    ISS-lite oracle) for every SCN_PL330_REG_3 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.reg_fault_status
+- id: CONTRACT_PL330_REG_CHAN_CTX
+  obligation: OBL_PL330_REG_CHAN_CTX
+  obligation_refs:
+  - OBL_PL330_REG_CHAN_CTX
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Channel threads update their state/PC/SAR/DAR/CCR/loop counters via DMAMOV/loop execution; APB read presented
+      to channel-indexed offsets; num_chnls channels populated.
+  guarantee:
+    dut: CSRn (0x100+n*8) reports channel_status[3:0] enum, wakeup_number[8:4], DMAWFP burst[14]/periph[15], dns[21],
+      status reset Stopped; CPCn (0x104+n*8) holds channel PC reset 0; context block (0x400+n*0x20) decodes SARn/DARn/CCRn/LC0n/LC1n
+      with SAR/DAR/CCR no reset value and LC0/LC1 reset 0; all RO via APB; arrays populated for n in [0,num_chnls-1]
+      and indices >= num_chnls treated as unmapped.
+  scenario_refs:
+  - SCN_PL330_REG_4
+  scoreboard_row_refs:
+  - EVT_PL330_REG_CHAN_CTX
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.reg_chan_context (independent
+    ISS-lite oracle) for every SCN_PL330_REG_4 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.reg_chan_context
+- id: CONTRACT_PL330_REG_APB_PROTOCOL
+  obligation: OBL_PL330_REG_APB_PROTOCOL
+  obligation_refs:
+  - OBL_PL330_REG_APB_PROTOCOL
+  contract_type: protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: An APB master drives valid setup/access phase transactions on the Secure or Non-secure port within the
+      0x1000 space; the locked APB error-response policy is defined for unmapped/out-of-range offsets.
+  guarantee:
+    dut: Both ports expose an identical 0x1000 offset map; a read at a mapped offset returns the register's current
+      value; a write to a writable register applies; RO registers ignore writes; WO registers (INTCLR/DBGCMD/DBGINST0/DBGINST1)
+      ignore reads; unmapped/out-of-range accesses follow the locked APB error-response policy.
+  scenario_refs:
+  - SCN_PL330_REG_5
+  - 'SCN_PL330_REG_5_NEG: read/write to an unmapped or out-of-range offset, write to an RO register, and read of
+    a WO register; expect no side effect and locked error-response/ignore behavior.'
+  scoreboard_row_refs:
+  - EVT_PL330_REG_APB_PROTOCOL
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.reg_apb_protocol (independent ISS-lite
+    oracle) for every SCN_PL330_REG_5 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.reg_apb_protocol
+  negative_scenario_refs:
+  - 'SCN_PL330_REG_5_NEG: read/write to an unmapped or out-of-range offset, write to an RO register, and read of
+    a WO register; expect no side effect and locked error-response/ignore behavior.'
+- id: CONTRACT_PL330_REG_DEBUG
+  obligation: OBL_PL330_REG_DEBUG
+  obligation_refs:
+  - OBL_PL330_REG_DEBUG
+  contract_type: protocol
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: DBGINST0/DBGINST1 written with a well-formed composed instruction before DBGCMD=0b00 is written; debug
+      interface starts Idle.
+  guarantee:
+    dut: On DBGCMD=0b00 write the assembled instruction (from DBGINST0 thread-select[0]/channel[10:8]/instr[23:16]/instr[31:24]
+      and DBGINST1[31:0]=instr[47:16]) is issued into the selected manager or channel thread; DBGSTATUS[0] asserts
+      Busy during issue then returns to Idle (reset Idle).
+  scenario_refs:
+  - SCN_PL330_REG_6
+  scoreboard_row_refs:
+  - EVT_PL330_REG_DEBUG
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.reg_debug_issue (independent ISS-lite
+    oracle) for every SCN_PL330_REG_6 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.reg_debug_issue
+- id: CONTRACT_PL330_REG_DEBUG_SECURITY
+  obligation: OBL_PL330_REG_DEBUG_SECURITY
+  obligation_refs:
+  - OBL_PL330_REG_DEBUG_SECURITY
+  contract_type: error_negative
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A debug instruction is issued via DBGCMD whose security context (issuing port ns vs target channel/manager
+      ownership) is not permitted, e.g. Non-secure-issued DMAGO targeting a Secure channel.
+  guarantee:
+    dut: 'The security-violating debug instruction is rejected: its architectural effect is NOT applied, and the
+      corresponding manager fault (FSRD/FTRD) or channel fault (FSRC/FTRn) is raised.'
+  scenario_refs:
+  - SCN_PL330_REG_7
+  - 'SCN_PL330_REG_7_NEG: Non-secure-issued DMAGO targets a Secure channel (and a debug instruction the issuing
+    port may not run); expect no effect applied and FSRD/FTRD or FSRC/FTRn fault asserted.'
+  scoreboard_row_refs:
+  - EVT_PL330_REG_DEBUG_SECURITY
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.reg_debug_security_reject (independent
+    ISS-lite oracle) for every SCN_PL330_REG_7 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.reg_debug_security_reject
+  negative_scenario_refs:
+  - 'SCN_PL330_REG_7_NEG: Non-secure-issued DMAGO targets a Secure channel (and a debug instruction the issuing
+    port may not run); expect no effect applied and FSRD/FTRD or FSRC/FTRn fault asserted.'
+  behavior_refs:
+  - behavior_model.pl330.reg_debug_security_behavior
+- id: CONTRACT_PL330_REG_CONFIG
+  obligation: OBL_PL330_REG_CONFIG
+  obligation_refs:
+  - OBL_PL330_REG_CONFIG
+  contract_type: behavioral
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: The instance is the locked full-feature build; CR/ID registers are tied to as-built configuration constants
+      and tie-offs; APB read presented to CR0..CR4/CRD/pcell_id/periph_id offsets.
+  guarantee:
+    dut: CR0..CR4/CRD decode to the locked full-feature values (num_chnls=8, num_events=32, num_periph_req=32, periph_req=1,
+      num_i-cache_lines=16, i-cache_len=32B, data_buffer_dep=1024, rd_q_dep=16, wr_q_dep=16, rd_cap=8, wr_cap=8,
+      data_width=128b, CR3 INS/CR4 PNS per tie-offs with out-of-range bits 0); count-type fields use N-1 encoding
+      while data_width and i-cache_len use explicit enums; pcell_id assembles 0xB105F00D and periph_id returns locked
+      DDI0424A r0p0 part/revision bytes; all RO.
+  scenario_refs:
+  - SCN_PL330_REG_8
+  scoreboard_row_refs:
+  - EVT_PL330_REG_CONFIG
+  pass_condition: scoreboard_rows.v1 rows show observed equals behavior_model.pl330.reg_config_id (independent ISS-lite
+    oracle) for every SCN_PL330_REG_8 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  behavior_refs:
+  - behavior_model.pl330.reg_config_id
+- id: CONTRACT_PL330_REG_SECURITY_PERM
+  obligation: OBL_PL330_REG_SECURITY_PERM
+  obligation_refs:
+  - OBL_PL330_REG_SECURITY_PERM
+  contract_type: error_negative
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: A Non-secure APB access targets a register/resource owned Secure per CR3 (IRQ ns), CR4 (peripheral ns),
+      or per-channel/manager DNS.
+  guarantee:
+    dut: Effective write/modify permission is the conjunction of accessing-port security state and CR3/CR4/DNS ownership;
+      a Non-secure access shall NOT modify a Secure-owned channel, IRQ, peripheral resource, or the Secure manager
+      (no state change occurs on a disallowed write).
+  scenario_refs:
+  - SCN_PL330_REG_9
+  - 'SCN_PL330_REG_9_NEG: Non-secure APB write attempts to modify a Secure-owned channel/IRQ/peripheral/manager;
+    expect the write to have no effect on Secure-owned state.'
+  scoreboard_row_refs:
+  - EVT_PL330_REG_SECURITY_PERM
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.reg_security_perm (independent
+    ISS-lite oracle) for every SCN_PL330_REG_9 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.reg_security_perm
+  negative_scenario_refs:
+  - 'SCN_PL330_REG_9_NEG: Non-secure APB write attempts to modify a Secure-owned channel/IRQ/peripheral/manager;
+    expect the write to have no effect on Secure-owned state.'
+  behavior_refs:
+  - behavior_model.pl330.reg_security_perm_behavior
+- id: CONTRACT_PL330_REG_RESET_BOOT
+  obligation: OBL_PL330_REG_RESET_BOOT
+  obligation_refs:
+  - OBL_PL330_REG_RESET_BOOT
+  contract_type: reset
+  status: draft
+  variables:
+    program: channel/manager microcode
+    SARn: src addr
+    DARn: dst addr
+    CCRn: channel control
+    channel_state: thread FSM state
+    axi: AXI master transactions
+    irq: interrupt outputs
+    fault: FTR fault state
+  assume:
+    env: Reset is asserted then deasserted with given boot_from_pc and boot_manager_ns tie-offs; CR2 holds boot_addr.
+  guarantee:
+    dut: 'At reset exit: boot_en(CR0[1])=0 -> manager Stopped (DSR[3:0]=0) awaiting DMAGO; boot_en=1 -> manager
+      Executing from CR2 boot_addr (DSR[3:0]=Executing); both modes implemented, default boot_from_pc=0. Manager
+      security follows boot_manager_ns -> CR0[2] mgr_ns_at_rst and DSR[9] dns; both Secure and Non-secure boot supported,
+      default Secure.'
+  scenario_refs:
+  - SCN_PL330_REG_10
+  scoreboard_row_refs:
+  - EVT_PL330_REG_RESET_BOOT
+  pass_condition: scoreboard_rows.v1 rows show observed equals cycle_rules.pl330.reg_reset_boot (independent ISS-lite
+    oracle) for every SCN_PL330_REG_10 row, zero failed rows
+  evidence_kinds:
+  - scoreboard
+  - assertion
+  evidence_schemas:
+  - scoreboard_rows.v1
+  implementation_policy: TB language and simulator are not fixed by this contract
+  cycle_rule_refs:
+  - cycle_rules.pl330.reg_reset_boot
+  behavior_refs:
+  - behavior_model.pl330.reg_reset_boot_behavior

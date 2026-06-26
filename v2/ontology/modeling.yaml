@@ -1,0 +1,1852 @@
+schema_version: oag_modeling.v1
+ip: pl330
+modeling_policy:
+  profile: full_axi_dma_controller
+  full_fl_model_required: true
+  full_cl_model_required: true
+  behavior_model_required_for_behavioral_closure: true
+  cycle_rules_required_for_temporal_closure: true
+  scoreboard_trace_required_for_closure: true
+behavior_model:
+  requirements:
+    product_ddi0424d_r1p2_a4d5c9:
+      requirement: REQ_PL330_PRODUCT_DDI0424D_R1P2
+      obligation: OBL_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+      module: pl330_top
+      rule: The IP shall implement the CoreLink DMA-330 DMA Controller behavior described by ARM DDI0424D r1p2, treating PL330 as the r0p0 designator
+        and DMA-330 as the r1p0-or-later designator.
+      source_refs: &id001
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L243-L263
+      observable_phenomena:
+      - DDI0424D r1p2 product target
+    amba_axi3_apb3_compliance_5a7490:
+      requirement: REQ_PL330_AMBA_AXI3_APB3_COMPLIANCE
+      obligation: OBL_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+      module: pl330_top
+      rule: The IP shall comply with AMBA AXI3 on the DMA master interface and AMBA APB3 on the programming interfaces.
+      source_refs: &id002
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L50-L50
+      observable_phenomena:
+      - AMBA AXI3/APB3 compliance
+    instruction_programmed_dma_engine_329a4d:
+      requirement: REQ_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE
+      obligation: OBL_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+      module: pl330_manager_thread
+      rule: The IP shall execute a compact variable-length DMA instruction stream to define transfer behavior instead of relying on fixed linked-list
+        descriptors.
+      source_refs: &id006
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L49-L49
+      observable_phenomena:
+      - Instruction-programmed DMA engine
+    transfer_classes_754c0a:
+      requirement: REQ_PL330_TRANSFER_CLASSES
+      obligation: OBL_PL330_TRANSFER_CLASSES_754C0A
+      module: pl330_manager_thread
+      rule: The IP shall support memory-to-memory, memory-to-peripheral, peripheral-to-memory, and scatter-gather style DMA programs.
+      source_refs: &id007
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L51-L51
+      observable_phenomena:
+      - DMA transfer classes
+    trustzone_model_ebe87d:
+      requirement: REQ_PL330_TRUSTZONE_MODEL
+      obligation: OBL_PL330_TRUSTZONE_MODEL_EBE87D
+      module: pl330_security
+      rule: The IP shall implement secure and non-secure APB access views and programmable security state for DMA channels and event/peripheral
+        resources as specified by the TRM.
+      source_refs: &id009
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L51-L51
+      observable_phenomena:
+      - TrustZone-aware operation
+    configurable_rtl_options_8a8eaa:
+      requirement: REQ_PL330_CONFIGURABLE_RTL_OPTIONS
+      obligation: OBL_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+      module: pl330_top
+      rule: The IP shall expose configuration parameters for AXI data width, active read/write transactions, DMA channel count, MFIFO depth, instruction
+        cache geometry, instruction queues, peripheral request interfaces, request acceptance capability, and interrupt output count.
+      source_refs: &id003
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L53-L53
+      observable_phenomena:
+      - Configurable RTL options
+    external_interfaces_0e941a:
+      requirement: REQ_PL330_EXTERNAL_INTERFACES
+      obligation: OBL_PL330_EXTERNAL_INTERFACES_0E941A
+      module: pl330_top
+      rule: The IP shall provide the TRM-defined AXI master, secure APB slave, non-secure APB slave, peripheral request, interrupt/event, reset
+        initialization, clock/reset, and tie-off interfaces.
+      source_refs: &id004
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L52-L52
+      observable_phenomena:
+      - External interface families
+    test_features_5ac5e3:
+      requirement: REQ_PL330_TEST_FEATURES
+      obligation: OBL_PL330_TEST_FEATURES_5AC5E3
+      module: pl330_top
+      rule: The IP shall preserve TRM-described test and product-identification observability needed by system firmware and verification.
+      source_refs: &id005
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L54-L54
+      observable_phenomena:
+      - TRM test features
+    dmac_block_overview_b14f56:
+      requirement: REQ_PL330_DMAC_BLOCK_OVERVIEW
+      obligation: OBL_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+      module: pl330_manager_thread
+      rule: The IP shall implement the manager, channel, instruction fetch/decode, MFIFO/data path, bus interface, interrupt/event, peripheral
+        request, security, and debug/control responsibilities described in the functional overview.
+      source_refs: &id008
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L59-L59
+      observable_phenomena:
+      - DMAC block behavior
+    apb_secure_nonsecure_access_7f1914:
+      requirement: REQ_PL330_APB_SECURE_NONSECURE_ACCESS
+      obligation: OBL_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+      module: pl330_apb_regblock
+      rule: The APB register interfaces shall apply the TRM secure and non-secure visibility rules, including RAZ behavior where the non-secure
+        view is not permitted to observe secure state.
+      source_refs: &id012
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L601-L623
+      observable_phenomena:
+      - Secure and non-secure APB access
+    axi_master_transfer_control_6073cd:
+      requirement: REQ_PL330_AXI_MASTER_TRANSFER_CONTROL
+      obligation: OBL_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+      module: pl330_axi_master
+      rule: The AXI master interface shall issue instruction fetches and data transfers with TRM-defined address, burst, size, cache, protection,
+        ID, response, and ordering behavior.
+      source_refs: &id043
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L624-L695
+      observable_phenomena:
+      - AXI master transfer control
+    peripheral_request_interfaces_26c4ac:
+      requirement: REQ_PL330_PERIPHERAL_REQUEST_INTERFACES
+      obligation: OBL_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+      module: pl330_periph_req
+      rule: Configured peripheral request interfaces shall implement request, acknowledge, flush, valid/ready, request-type, and last-transfer
+        behavior as defined by the TRM.
+      source_refs: &id053
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L727-L746
+      observable_phenomena:
+      - Peripheral request interfaces
+    interrupt_interface_366e85:
+      requirement: REQ_PL330_INTERRUPT_INTERFACE
+      obligation: OBL_PL330_INTERRUPT_INTERFACE_366E85
+      module: pl330_event_irq
+      rule: Interrupt outputs shall assert and clear according to DMASEV, INTEN, INT_EVENT_RIS, INTMIS, INTCLR, abort, and security-state rules.
+      source_refs: &id060
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L747-L754
+      observable_phenomena:
+      - Interrupt outputs
+    reset_initialization_interface_5182c3:
+      requirement: REQ_PL330_RESET_INITIALIZATION_INTERFACE
+      obligation: OBL_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+      module: pl330_reset_boot
+      rule: On reset exit the IP shall use boot_from_pc, boot_addr, boot_manager_ns, boot_irq_ns, and boot_periph_ns tie-offs to determine manager
+        start behavior and resource security states.
+      source_refs: &id064
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L755-L769
+      observable_phenomena:
+      - Reset initialization
+    manager_channel_states_1e515f:
+      requirement: REQ_PL330_MANAGER_CHANNEL_STATES
+      obligation: OBL_PL330_MANAGER_CHANNEL_STATES_1E515F
+      module: pl330_channel_thread
+      rule: Manager and DMA channel threads shall enter, report, and transition among the TRM operating states including stopped, executing, cache
+        miss, updating PC, waiting states, barrier, killing, completing, and faulting states.
+      source_refs: &id068
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L61-L61
+      observable_phenomena:
+      - Manager and channel operating states
+    initialization_sequence_716cfc:
+      requirement: REQ_PL330_INITIALIZATION_SEQUENCE
+      obligation: OBL_PL330_INITIALIZATION_SEQUENCE_716CFC
+      module: pl330_reset_boot
+      rule: Software-visible initialization shall support setting manager security, first instruction location, interrupt security, and peripheral
+        security using the TRM-defined tie-offs and APB/debug flow.
+      source_refs: &id065
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L62-L62
+      observable_phenomena:
+      - Initialization sequence
+    apb_debug_instruction_issue_64ce94:
+      requirement: REQ_PL330_APB_DEBUG_INSTRUCTION_ISSUE
+      obligation: OBL_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+      module: pl330_apb_regblock
+      rule: The APB debug registers shall allow firmware to issue TRM-defined instructions to the manager or channel threads only when debug status
+        and security rules permit.
+      source_refs: &id013
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L63-L63
+      observable_phenomena:
+      - APB debug instruction issue
+    peripheral_channel_mapping_c9476f:
+      requirement: REQ_PL330_PERIPHERAL_CHANNEL_MAPPING
+      obligation: OBL_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+      module: pl330_periph_req
+      rule: Peripheral request servicing shall map requests to DMA channels according to the executing DMAWFP/DMALDP/DMASTP/DMAFLUSHP instruction
+        context and TRM security checks.
+      source_refs: &id054
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1066-L1069
+      observable_phenomena:
+      - Peripheral-to-channel mapping
+    peripheral_handshake_rules_f8f5d6:
+      requirement: REQ_PL330_PERIPHERAL_HANDSHAKE_RULES
+      obligation: OBL_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+      module: pl330_periph_req
+      rule: The peripheral valid/ready handshakes shall obey the TRM request/acknowledge rules for single, burst, and flush transfers.
+      source_refs: &id055
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1070-L1073
+      observable_phenomena:
+      - Peripheral handshake rules
+    request_acceptance_capability_3265e3:
+      requirement: REQ_PL330_REQUEST_ACCEPTANCE_CAPABILITY
+      obligation: OBL_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+      module: pl330_periph_req
+      rule: Each peripheral request interface shall observe the configured request acceptance capability and backpressure behavior.
+      source_refs: &id056
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1090-L1106
+      observable_phenomena:
+      - Request acceptance capability
+    peripheral_length_management_47aa47:
+      requirement: REQ_PL330_PERIPHERAL_LENGTH_MANAGEMENT
+      obligation: OBL_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+      module: pl330_periph_req
+      rule: For peripheral length management, the IP shall respond to single/burst requests and drlast indication according to the TRM loop and
+        acknowledgement behavior.
+      source_refs: &id057
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1107-L1197
+      observable_phenomena:
+      - Peripheral length management
+    dmac_length_management_e6d879:
+      requirement: REQ_PL330_DMAC_LENGTH_MANAGEMENT
+      obligation: OBL_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+      module: pl330_periph_req
+      rule: For DMAC length management, the IP shall use DMA program structure and request handshakes to complete the programmed transfer length
+        and flush as required.
+      source_refs: &id058
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1198-L1285
+      observable_phenomena:
+      - DMAC length management
+    event_restart_0592ac:
+      requirement: REQ_PL330_EVENT_RESTART
+      obligation: OBL_PL330_EVENT_RESTART_0592AC
+      module: pl330_event_irq
+      rule: DMASEV and DMAWFE shall set, observe, clear, and consume events so waiting manager/channel threads restart exactly as defined by the
+        TRM.
+      source_refs: &id061
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1400-L1432
+      observable_phenomena:
+      - Events restart waiting channels
+    interrupt_event_selection_43ddf6:
+      requirement: REQ_PL330_INTERRUPT_EVENT_SELECTION
+      obligation: OBL_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+      module: pl330_event_irq
+      rule: INTEN shall select whether DMASEV produces an internal event or an irq output for each event-interrupt resource.
+      source_refs: &id062
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2397-L2419
+      observable_phenomena:
+      - Event versus interrupt selection
+    abort_types_sources_25eb4c:
+      requirement: REQ_PL330_ABORT_TYPES_SOURCES
+      obligation: OBL_PL330_ABORT_TYPES_SOURCES_25EB4C
+      module: pl330_fault_abort
+      rule: The IP shall classify and report manager/channel aborts from instruction fetch, data response, undefined instruction, invalid operand,
+        security violation, MFIFO/resource, watchdog, and debug causes as specified.
+      source_refs: &id069
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L66-L66
+      observable_phenomena:
+      - Abort types and sources
+    watchdog_abort_011c9b:
+      requirement: REQ_PL330_WATCHDOG_ABORT
+      obligation: OBL_PL330_WATCHDOG_ABORT_011C9B
+      module: pl330_fault_abort
+      rule: The watchdog mechanism shall detect TRM-defined lockup/resource starvation conditions and move affected threads into the proper faulting
+        state with visible fault status.
+      source_refs: &id070
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1511-L1529
+      observable_phenomena:
+      - Watchdog abort
+    abort_handling_8b8d7f:
+      requirement: REQ_PL330_ABORT_HANDLING
+      obligation: OBL_PL330_ABORT_HANDLING_8B8D7F
+      module: pl330_fault_abort
+      rule: Abort handling shall complete or drain TRM-required outstanding activity, invalidate relevant cache state, update fault status/type
+        registers, and drive irq_abort according to thread states.
+      source_refs: &id071
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1530-L1601
+      observable_phenomena:
+      - Abort handling
+    manager_security_usage_7d5dad:
+      requirement: REQ_PL330_MANAGER_SECURITY_USAGE
+      obligation: OBL_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+      module: pl330_security
+      rule: Manager-thread secure and non-secure execution shall restrict access to secure event, interrupt, peripheral, and channel creation
+        operations as specified.
+      source_refs: &id010
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L67-L67
+      observable_phenomena:
+      - Manager security usage
+    channel_security_usage_a69731:
+      requirement: REQ_PL330_CHANNEL_SECURITY_USAGE
+      obligation: OBL_PL330_CHANNEL_SECURITY_USAGE_A69731
+      module: pl330_security
+      rule: DMA channel secure and non-secure execution shall restrict secure data accesses, peripheral operations, and event/interrupt operations
+        as specified.
+      source_refs: &id011
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L67-L67
+      observable_phenomena:
+      - Channel security usage
+    channel_arbitration_priority_dd82b2:
+      requirement: REQ_PL330_CHANNEL_ARBITRATION_PRIORITY
+      obligation: OBL_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+      module: pl330_arbiter
+      rule: Concurrent channel execution shall follow the TRM arbitration and prioritization constraints for shared instruction/data resources.
+      source_refs: &id073
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L68-L68
+      observable_phenomena:
+      - Channel arbitration and priority
+    instruction_cache_latency_5e8d2a:
+      requirement: REQ_PL330_INSTRUCTION_CACHE_LATENCY
+      obligation: OBL_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+      module: pl330_instr_frontend
+      rule: Instruction fetch and cache miss behavior shall respect TRM latency/visibility constraints and state reporting.
+      source_refs: &id074
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1792-L1794
+      observable_phenomena:
+      - Instruction cache latency
+    axi_transfer_size_limits_dee51c:
+      requirement: REQ_PL330_AXI_TRANSFER_SIZE_LIMITS
+      obligation: OBL_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+      module: pl330_axi_master
+      rule: AXI data transfers shall obey TRM sizing limits, configured data width, burst size encodings, and MFIFO byte-lane behavior.
+      source_refs: &id044
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1795-L1799
+      observable_phenomena:
+      - AXI data transfer sizing
+    axi_4k_boundary_1c0985:
+      requirement: REQ_PL330_AXI_4K_BOUNDARY
+      obligation: OBL_PL330_AXI_4K_BOUNDARY_1C0985
+      module: pl330_axi_master
+      rule: AXI bursts shall not cross 4KB boundaries and shall split or sequence transfers according to the TRM constraints.
+      source_refs: &id045
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1800-L1806
+      observable_phenomena:
+      - AXI 4KB boundary rule
+    axi_burst_types_41605b:
+      requirement: REQ_PL330_AXI_BURST_TYPES
+      obligation: OBL_PL330_AXI_BURST_TYPES_41605B
+      module: pl330_axi_master
+      rule: The AXI master shall generate only TRM-supported burst types and shall not generate locked, exclusive, or WRAP accesses.
+      source_refs: &id046
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1807-L1810
+      observable_phenomena:
+      - AXI burst type support
+    axi_write_address_data_order_fe0712:
+      requirement: REQ_PL330_AXI_WRITE_ADDRESS_DATA_ORDER
+      obligation: OBL_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+      module: pl330_axi_master
+      rule: AXI write address and data channels shall follow TRM constraints, including write address behavior and write data interleaving limitations.
+      source_refs: &id047
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1811-L1818
+      observable_phenomena:
+      - AXI write address/data behavior
+    fixed_unaligned_restrictions_41ed98:
+      requirement: REQ_PL330_FIXED_UNALIGNED_RESTRICTIONS
+      obligation: OBL_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+      module: pl330_fault_abort
+      rule: Programs using fixed and unaligned transfers shall obey the TRM restrictions and produce the defined fault or data behavior when violated.
+      source_refs: &id072
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1832-L1846
+      observable_phenomena:
+      - Fixed unaligned burst restrictions
+    endian_swap_restrictions_36843b:
+      requirement: REQ_PL330_ENDIAN_SWAP_RESTRICTIONS
+      obligation: OBL_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+      module: pl330_mfifo_datapath
+      rule: Endian swap size settings shall obey the TRM restrictions and transform data only for supported natural widths.
+      source_refs: &id101
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1847-L1872
+      observable_phenomena:
+      - Endian swap restrictions
+    mid_cycle_register_update_c98848:
+      requirement: REQ_PL330_MID_CYCLE_REGISTER_UPDATE
+      obligation: OBL_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+      module: pl330_apb_regblock
+      rule: DMAMOV updates to SARn, DARn, or CCRn during a DMA cycle shall preserve, drain, discard, or continue data exactly as the TRM describes
+        for changed fields.
+      source_refs: &id014
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1873-L1915
+      observable_phenomena:
+      - Mid-cycle register update behavior
+    mfifo_resource_sharing_ae83e1:
+      requirement: REQ_PL330_MFIFO_RESOURCE_SHARING
+      obligation: OBL_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+      module: pl330_mfifo_datapath
+      rule: The MFIFO and load-lock mechanism shall prevent illegal shared-resource use across channels and report watchdog/resource failures
+        for overcommit conditions.
+      source_refs: &id102
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1916-L1952
+      observable_phenomena:
+      - MFIFO resource sharing
+    programmer_model_general_ba0aba:
+      requirement: REQ_PL330_PROGRAMMER_MODEL_GENERAL
+      obligation: OBL_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+      module: pl330_apb_regblock
+      rule: The APB programmer model shall implement a 4KB register map, fixed offsets, reserved/unused-location restrictions, undefined-bit handling,
+        and reset defaults as stated by the TRM.
+      source_refs: &id015
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L75-L75
+      observable_phenomena:
+      - Programmer model general rules
+    register_map_sections_db7287:
+      requirement: REQ_PL330_REGISTER_MAP_SECTIONS
+      obligation: OBL_PL330_REGISTER_MAP_SECTIONS_DB7287
+      module: pl330_apb_regblock
+      rule: The register map shall partition control, channel status, AXI/loop status, debug, configuration, and identification registers at the
+        TRM-defined offsets.
+      source_refs: &id016
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1977-L2028
+      observable_phenomena:
+      - Register map sections
+    mfifo_aligned_transfers_6c42c3:
+      requirement: REQ_PL330_MFIFO_ALIGNED_TRANSFERS
+      obligation: OBL_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+      module: pl330_mfifo_datapath
+      rule: The data path shall support the aligned MFIFO transfer patterns described by the TRM examples for simple and asymmetric aligned programs.
+      source_refs: &id103
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L92-L92
+      observable_phenomena:
+      - MFIFO aligned transfer examples
+    mfifo_unaligned_transfers_9cadd2:
+      requirement: REQ_PL330_MFIFO_UNALIGNED_TRANSFERS
+      obligation: OBL_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+      module: pl330_mfifo_datapath
+      rule: The data path shall support the unaligned MFIFO transfer patterns described by the TRM examples, including source/destination alignment
+        and excess initial load cases.
+      source_refs: &id104
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L93-L93
+      observable_phenomena:
+      - MFIFO unaligned transfer examples
+    mfifo_fixed_transfers_cde6f5:
+      requirement: REQ_PL330_MFIFO_FIXED_TRANSFERS
+      obligation: OBL_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+      module: pl330_mfifo_datapath
+      rule: The data path shall support the fixed-destination MFIFO transfer pattern with aligned address handling as described by the TRM.
+      source_refs: &id105
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L94-L242
+      observable_phenomena:
+      - MFIFO fixed destination examples
+    register_dma_manager_status_register_34297b:
+      requirement: REQ_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER
+      obligation: OBL_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+      module: pl330_apb_regblock
+      rule: The programmer-visible DMA Manager Status Register shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.1.
+      source_refs: &id017
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2334-L2346
+      observable_phenomena:
+      - DMA Manager Status Register
+    register_dma_program_counter_register_76a5b3:
+      requirement: REQ_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER
+      obligation: OBL_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+      module: pl330_apb_regblock
+      rule: The programmer-visible DMA Program Counter Register shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.2.
+      source_refs: &id018
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2379-L2388
+      observable_phenomena:
+      - DMA Program Counter Register
+    register_interrupt_enable_register_9485ca:
+      requirement: REQ_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER
+      obligation: OBL_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+      module: pl330_apb_regblock
+      rule: The programmer-visible Interrupt Enable Register shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.3.
+      source_refs: &id019
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2397-L2419
+      observable_phenomena:
+      - Interrupt Enable Register
+    register_event_interrupt_raw_status_register_b505d1:
+      requirement: REQ_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER
+      obligation: OBL_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+      module: pl330_apb_regblock
+      rule: The programmer-visible Event-Interrupt Raw Status Register shall implement the purpose, access permissions, reset behavior, address
+        mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.4.
+      source_refs: &id020
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2432-L2451
+      observable_phenomena:
+      - Event-Interrupt Raw Status Register
+    register_interrupt_status_register_7bcc15:
+      requirement: REQ_PL330_REGISTER_INTERRUPT_STATUS_REGISTER
+      obligation: OBL_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+      module: pl330_apb_regblock
+      rule: The programmer-visible Interrupt Status Register shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.5.
+      source_refs: &id021
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2470-L2489
+      observable_phenomena:
+      - Interrupt Status Register
+    register_interrupt_clear_register_c74593:
+      requirement: REQ_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER
+      obligation: OBL_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+      module: pl330_apb_regblock
+      rule: The programmer-visible Interrupt Clear Register shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.6.
+      source_refs: &id022
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2500-L2519
+      observable_phenomena:
+      - Interrupt Clear Register
+    register_fault_status_dma_manager_register_d15251:
+      requirement: REQ_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER
+      obligation: OBL_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+      module: pl330_apb_regblock
+      rule: The programmer-visible Fault Status DMA Manager Register shall implement the purpose, access permissions, reset behavior, address
+        mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.7.
+      source_refs: &id023
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2527-L2537
+      observable_phenomena:
+      - Fault Status DMA Manager Register
+    register_fault_status_dma_channel_register_4e40b5:
+      requirement: REQ_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER
+      obligation: OBL_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+      module: pl330_apb_regblock
+      rule: The programmer-visible Fault Status DMA Channel Register shall implement the purpose, access permissions, reset behavior, address
+        mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.8.
+      source_refs: &id024
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2546-L2570
+      observable_phenomena:
+      - Fault Status DMA Channel Register
+    register_fault_type_dma_manager_register_c9ae8a:
+      requirement: REQ_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER
+      obligation: OBL_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+      module: pl330_apb_regblock
+      rule: The programmer-visible Fault Type DMA Manager Register shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.9.
+      source_refs: &id025
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2579-L2598
+      observable_phenomena:
+      - Fault Type DMA Manager Register
+    register_fault_type_dma_channel_registers_29e199:
+      requirement: REQ_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS
+      obligation: OBL_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+      module: pl330_apb_regblock
+      rule: The programmer-visible Fault Type DMA Channel Registers shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.10.
+      source_refs: &id026
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2632-L2667
+      observable_phenomena:
+      - Fault Type DMA Channel Registers
+    register_channel_status_registers_ad488b:
+      requirement: REQ_PL330_REGISTER_CHANNEL_STATUS_REGISTERS
+      obligation: OBL_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+      module: pl330_apb_regblock
+      rule: The programmer-visible Channel Status Registers shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.11.
+      source_refs: &id027
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2753-L2779
+      observable_phenomena:
+      - Channel Status Registers
+    register_channel_program_counter_registers_077487:
+      requirement: REQ_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS
+      obligation: OBL_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+      module: pl330_apb_regblock
+      rule: The programmer-visible Channel Program Counter Registers shall implement the purpose, access permissions, reset behavior, address
+        mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.12.
+      source_refs: &id028
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2828-L2845
+      observable_phenomena:
+      - Channel Program Counter Registers
+    register_source_address_registers_f1c2c7:
+      requirement: REQ_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS
+      obligation: OBL_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+      module: pl330_apb_regblock
+      rule: The programmer-visible Source Address Registers shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.13.
+      source_refs: &id029
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2852-L2884
+      observable_phenomena:
+      - Source Address Registers
+    register_destination_address_registers_742675:
+      requirement: REQ_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS
+      obligation: OBL_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+      module: pl330_apb_regblock
+      rule: The programmer-visible Destination Address Registers shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.14.
+      source_refs: &id030
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2891-L2921
+      observable_phenomena:
+      - Destination Address Registers
+    register_channel_control_registers_615b74:
+      requirement: REQ_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS
+      obligation: OBL_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+      module: pl330_apb_regblock
+      rule: The programmer-visible Channel Control Registers shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.15.
+      source_refs: &id031
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2928-L2959
+      observable_phenomena:
+      - Channel Control Registers
+    register_loop_counter_0_registers_be34bb:
+      requirement: REQ_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS
+      obligation: OBL_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+      module: pl330_apb_regblock
+      rule: The programmer-visible Loop Counter 0 Registers shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.16.
+      source_refs: &id032
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3106-L3132
+      observable_phenomena:
+      - Loop Counter 0 Registers
+    register_loop_counter_1_registers_2e15f5:
+      requirement: REQ_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS
+      obligation: OBL_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+      module: pl330_apb_regblock
+      rule: The programmer-visible Loop Counter 1 Registers shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.17.
+      source_refs: &id033
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3139-L3160
+      observable_phenomena:
+      - Loop Counter 1 Registers
+    register_debug_status_register_2c8492:
+      requirement: REQ_PL330_REGISTER_DEBUG_STATUS_REGISTER
+      obligation: OBL_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+      module: pl330_apb_regblock
+      rule: The programmer-visible Debug Status Register shall implement the purpose, access permissions, reset behavior, address mapping, bit
+        assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.18.
+      source_refs: &id034
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3167-L3182
+      observable_phenomena:
+      - Debug Status Register
+    register_debug_command_register_5783cd:
+      requirement: REQ_PL330_REGISTER_DEBUG_COMMAND_REGISTER
+      obligation: OBL_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+      module: pl330_apb_regblock
+      rule: The programmer-visible Debug Command Register shall implement the purpose, access permissions, reset behavior, address mapping, bit
+        assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.19.
+      source_refs: &id035
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3190-L3201
+      observable_phenomena:
+      - Debug Command Register
+    register_debug_instruction_0_register_15e69f:
+      requirement: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER
+      obligation: OBL_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+      module: pl330_apb_regblock
+      rule: The programmer-visible Debug Instruction-0 Register shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.20.
+      source_refs: &id036
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3215-L3232
+      observable_phenomena:
+      - Debug Instruction-0 Register
+    register_debug_instruction_1_register_74b7b2:
+      requirement: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER
+      obligation: OBL_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+      module: pl330_apb_regblock
+      rule: The programmer-visible Debug Instruction-1 Register shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.21.
+      source_refs: &id037
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3259-L3272
+      observable_phenomena:
+      - Debug Instruction-1 Register
+    register_dma_configuration_register_86e525:
+      requirement: REQ_PL330_REGISTER_DMA_CONFIGURATION_REGISTER
+      obligation: OBL_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+      module: pl330_apb_regblock
+      rule: The programmer-visible DMA Configuration Register shall implement the purpose, access permissions, reset behavior, address mapping,
+        bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.27.
+      source_refs: &id038
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3476-L3493
+      observable_phenomena:
+      - DMA Configuration Register
+    register_watchdog_register_6b5b71:
+      requirement: REQ_PL330_REGISTER_WATCHDOG_REGISTER
+      obligation: OBL_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+      module: pl330_apb_regblock
+      rule: The programmer-visible Watchdog Register shall implement the purpose, access permissions, reset behavior, address mapping, bit assignments,
+        reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.28.
+      source_refs: &id039
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3549-L3560
+      observable_phenomena:
+      - Watchdog Register
+    register_peripheral_identification_registers_eb0960:
+      requirement: REQ_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS
+      obligation: OBL_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+      module: pl330_apb_regblock
+      rule: The programmer-visible Peripheral Identification Registers shall implement the purpose, access permissions, reset behavior, address
+        mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.29.
+      source_refs: &id040
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3572-L3595
+      observable_phenomena:
+      - Peripheral Identification Registers
+    instruction_dmaaddh_de60f0:
+      requirement: REQ_PL330_INSTRUCTION_DMAADDH
+      obligation: OBL_PL330_INSTRUCTION_DMAADDH_DE60F0
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMAADDH as specified by DDI0424D section 4.3.1.
+      source_refs: &id075
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3785-L3805
+      observable_phenomena:
+      - DMAADDH
+    instruction_dmaadnh_0fa24a:
+      requirement: REQ_PL330_INSTRUCTION_DMAADNH
+      obligation: OBL_PL330_INSTRUCTION_DMAADNH_0FA24A
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMAADNH as specified by DDI0424D section 4.3.2.
+      source_refs: &id076
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3806-L3839
+      observable_phenomena:
+      - DMAADNH
+    instruction_dmaend_ab1f8b:
+      requirement: REQ_PL330_INSTRUCTION_DMAEND
+      obligation: OBL_PL330_INSTRUCTION_DMAEND_AB1F8B
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMAEND as specified by DDI0424D section 4.3.3.
+      source_refs: &id077
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3840-L3851
+      observable_phenomena:
+      - DMAEND
+    instruction_dmaflushp_cc569f:
+      requirement: REQ_PL330_INSTRUCTION_DMAFLUSHP
+      obligation: OBL_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMAFLUSHP as specified by DDI0424D section 4.3.4.
+      source_refs: &id078
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3852-L3868
+      observable_phenomena:
+      - DMAFLUSHP
+    instruction_dmago_c8bf71:
+      requirement: REQ_PL330_INSTRUCTION_DMAGO
+      obligation: OBL_PL330_INSTRUCTION_DMAGO_C8BF71
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMAGO as specified by DDI0424D section 4.3.5.
+      source_refs: &id079
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3869-L3913
+      observable_phenomena:
+      - DMAGO
+    instruction_dmakill_bc113a:
+      requirement: REQ_PL330_INSTRUCTION_DMAKILL
+      obligation: OBL_PL330_INSTRUCTION_DMAKILL_BC113A
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMAKILL as specified by DDI0424D section 4.3.6.
+      source_refs: &id080
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3914-L3943
+      observable_phenomena:
+      - DMAKILL
+    instruction_dmald_s_b_b1a653:
+      requirement: REQ_PL330_INSTRUCTION_DMALD_S_B
+      obligation: OBL_PL330_INSTRUCTION_DMALD_S_B_B1A653
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMALD[S|B] as specified by DDI0424D section 4.3.7.
+      source_refs: &id081
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3944-L3987
+      observable_phenomena:
+      - DMALD[S|B]
+    instruction_dmaldp_s_b_e7556f:
+      requirement: REQ_PL330_INSTRUCTION_DMALDP_S_B
+      obligation: OBL_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMALDP<S|B> as specified by DDI0424D section 4.3.8.
+      source_refs: &id082
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3988-L4029
+      observable_phenomena:
+      - DMALDP<S|B>
+    instruction_dmalp_63c1ad:
+      requirement: REQ_PL330_INSTRUCTION_DMALP
+      obligation: OBL_PL330_INSTRUCTION_DMALP_63C1AD
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMALP as specified by DDI0424D section 4.3.9.
+      source_refs: &id083
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4030-L4060
+      observable_phenomena:
+      - DMALP
+    instruction_dmalpend_s_b_4e0950:
+      requirement: REQ_PL330_INSTRUCTION_DMALPEND_S_B
+      obligation: OBL_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMALPEND[S|B] as specified by DDI0424D section 4.3.10.
+      source_refs: &id084
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4061-L4129
+      observable_phenomena:
+      - DMALPEND[S|B]
+    instruction_dmalpfe_6d04b4:
+      requirement: REQ_PL330_INSTRUCTION_DMALPFE
+      obligation: OBL_PL330_INSTRUCTION_DMALPFE_6D04B4
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMALPFE as specified by DDI0424D section 4.3.11.
+      source_refs: &id085
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4130-L4142
+      observable_phenomena:
+      - DMALPFE
+    instruction_dmamov_6f7465:
+      requirement: REQ_PL330_INSTRUCTION_DMAMOV
+      obligation: OBL_PL330_INSTRUCTION_DMAMOV_6F7465
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMAMOV as specified by DDI0424D section 4.3.12.
+      source_refs: &id086
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4143-L4175
+      observable_phenomena:
+      - DMAMOV
+    instruction_dmanop_25126a:
+      requirement: REQ_PL330_INSTRUCTION_DMANOP
+      obligation: OBL_PL330_INSTRUCTION_DMANOP_25126A
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMANOP as specified by DDI0424D section 4.3.13.
+      source_refs: &id087
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4176-L4185
+      observable_phenomena:
+      - DMANOP
+    instruction_dmarmb_7ffb20:
+      requirement: REQ_PL330_INSTRUCTION_DMARMB
+      obligation: OBL_PL330_INSTRUCTION_DMARMB_7FFB20
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMARMB as specified by DDI0424D section 4.3.14.
+      source_refs: &id088
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4186-L4197
+      observable_phenomena:
+      - DMARMB
+    instruction_dmasev_1bfdd3:
+      requirement: REQ_PL330_INSTRUCTION_DMASEV
+      obligation: OBL_PL330_INSTRUCTION_DMASEV_1BFDD3
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMASEV as specified by DDI0424D section 4.3.15.
+      source_refs: &id089
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4198-L4224
+      observable_phenomena:
+      - DMASEV
+    instruction_dmast_s_b_5c652c:
+      requirement: REQ_PL330_INSTRUCTION_DMAST_S_B
+      obligation: OBL_PL330_INSTRUCTION_DMAST_S_B_5C652C
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMAST[S|B] as specified by DDI0424D section 4.3.16.
+      source_refs: &id090
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4225-L4269
+      observable_phenomena:
+      - DMAST[S|B]
+    instruction_dmastp_s_b_a3b784:
+      requirement: REQ_PL330_INSTRUCTION_DMASTP_S_B
+      obligation: OBL_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMASTP<S|B> as specified by DDI0424D section 4.3.17.
+      source_refs: &id091
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4270-L4307
+      observable_phenomena:
+      - DMASTP<S|B>
+    instruction_dmastz_a8527d:
+      requirement: REQ_PL330_INSTRUCTION_DMASTZ
+      obligation: OBL_PL330_INSTRUCTION_DMASTZ_A8527D
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMASTZ as specified by DDI0424D section 4.3.18.
+      source_refs: &id092
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4308-L4324
+      observable_phenomena:
+      - DMASTZ
+    instruction_dmawfe_8d599d:
+      requirement: REQ_PL330_INSTRUCTION_DMAWFE
+      obligation: OBL_PL330_INSTRUCTION_DMAWFE_8D599D
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMAWFE as specified by DDI0424D section 4.3.19.
+      source_refs: &id093
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4325-L4347
+      observable_phenomena:
+      - DMAWFE
+    instruction_dmawfp_9d50c8:
+      requirement: REQ_PL330_INSTRUCTION_DMAWFP
+      obligation: OBL_PL330_INSTRUCTION_DMAWFP_9D50C8
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMAWFP as specified by DDI0424D section 4.3.20.
+      source_refs: &id094
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4348-L4380
+      observable_phenomena:
+      - DMAWFP
+    instruction_dmawmb_e3b3da:
+      requirement: REQ_PL330_INSTRUCTION_DMAWMB
+      obligation: OBL_PL330_INSTRUCTION_DMAWMB_E3B3DA
+      module: pl330_instr_frontend
+      rule: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates, fault behavior,
+        and side effects of DMAWMB as specified by DDI0424D section 4.3.21.
+      source_refs: &id095
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4381-L4400
+      observable_phenomena:
+      - DMAWMB
+    assembler_directive_dcd_206d95:
+      requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DCD
+      obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+      module: pl330_instr_frontend
+      rule: The assembler/program generation support model shall interpret DCD directive syntax and defaults consistently with DDI0424D section
+        4.4.1.
+      source_refs: &id096
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4408-L4411
+      observable_phenomena:
+      - DCD
+    assembler_directive_dcb_28e85d:
+      requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DCB
+      obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+      module: pl330_instr_frontend
+      rule: The assembler/program generation support model shall interpret DCB directive syntax and defaults consistently with DDI0424D section
+        4.4.2.
+      source_refs: &id097
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4412-L4415
+      observable_phenomena:
+      - DCB
+    assembler_directive_dmalp_512a72:
+      requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALP
+      obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+      module: pl330_instr_frontend
+      rule: The assembler/program generation support model shall interpret DMALP directive syntax and defaults consistently with DDI0424D section
+        4.4.3.
+      source_refs: &id098
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4416-L4436
+      observable_phenomena:
+      - DMALP
+    assembler_directive_dmalpfe_b40584:
+      requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALPFE
+      obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+      module: pl330_instr_frontend
+      rule: The assembler/program generation support model shall interpret DMALPFE directive syntax and defaults consistently with DDI0424D section
+        4.4.4.
+      source_refs: &id099
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4437-L4442
+      observable_phenomena:
+      - DMALPFE
+    assembler_directive_dmamov_ccr_4e281f:
+      requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR
+      obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+      module: pl330_instr_frontend
+      rule: The assembler/program generation support model shall interpret DMAMOV CCR directive syntax and defaults consistently with DDI0424D
+        section 4.4.5.
+      source_refs: &id100
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4443-L4451
+      observable_phenomena:
+      - DMAMOV CCR
+    signal_group_a_6_a_6_tie_off_signals_a_9_signals_8eb0aa:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+      module: pl330_reset_boot
+      rule: The top-level interface shall expose and implement the TRM signal group A.6 with signals boot_addr[31:0], boot_from_pc, boot_irq_ns[x:0]a,
+        boot_manager_ns, boot_periph_ns[x:0]a, channel, corresponding, r0p0.
+      source_refs: &id066
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L89-L90
+      observable_phenomena:
+      - boot_addr[31:0]
+      - boot_from_pc
+      - boot_irq_ns[x:0]a
+      - boot_manager_ns
+      - boot_periph_ns[x:0]a
+      - channel
+      - corresponding
+      - r0p0
+    signal_group_a_1_a_1_clocks_and_resets_a_2_signals_ce5d3a:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+      module: pl330_reset_boot
+      rule: The top-level interface shall expose and implement the TRM signal group A.1 with signals aclk, aresetn, pclken.
+      source_refs: &id067
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L84-L84
+      observable_phenomena:
+      - aclk
+      - aresetn
+      - pclken
+    signal_group_a_2_1_a_2_1_write_address_axi_aw_channel_5cd463:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_SIGNALS_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+      module: pl330_axi_master
+      rule: The top-level interface shall expose and implement the TRM signal group A.2.1 with signals awaddr[31:0], awburst[1:0], awcache[3:0],
+        awid[ID_MSB:0]b, awlen[3:0], awprot[2:0], awready, awsize[2:0], awvalid.
+      source_refs: &id048
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4514-L4514
+      observable_phenomena:
+      - awaddr[31:0]
+      - awburst[1:0]
+      - awcache[3:0]
+      - awid[ID_MSB:0]b
+      - awlen[3:0]
+      - awprot[2:0]
+      - awready
+      - awsize[2:0]
+      - awvalid
+    signal_group_a_2_2_a_2_2_write_data_axi_w_channel_sign_d9fdf3:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGNALS_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+      module: pl330_axi_master
+      rule: The top-level interface shall expose and implement the TRM signal group A.2.2 with signals wdata[DATA_MSB:0]b, wid[ID_MSB:0]b, wlast,
+        wready, wstrb[STRB_MSB:0]b, wvalid.
+      source_refs: &id049
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4532-L4532
+      observable_phenomena:
+      - wdata[DATA_MSB:0]b
+      - wid[ID_MSB:0]b
+      - wlast
+      - wready
+      - wstrb[STRB_MSB:0]b
+      - wvalid
+    signal_group_a_2_3_a_2_3_write_response_axi_b_channel_23b026:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_SIGNALS_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+      module: pl330_axi_master
+      rule: The top-level interface shall expose and implement the TRM signal group A.2.3 with signals bid[ID_MSB:0]b, bready, bresp[1:0], bvalid.
+      source_refs: &id050
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4550-L4550
+      observable_phenomena:
+      - bid[ID_MSB:0]b
+      - bready
+      - bresp[1:0]
+      - bvalid
+    signal_group_a_2_4_a_2_4_read_address_axi_ar_channel_s_81b4ba:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_SIGNALS_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+      module: pl330_axi_master
+      rule: The top-level interface shall expose and implement the TRM signal group A.2.4 with signals araddr[31:0], arburst[1:0], arcache[3:0],
+        arid[ID_MSB:0]b, arlen[3:0], arprot[2:0], arready, arsize[2:0], arvalid.
+      source_refs: &id051
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4561-L4561
+      observable_phenomena:
+      - araddr[31:0]
+      - arburst[1:0]
+      - arcache[3:0]
+      - arid[ID_MSB:0]b
+      - arlen[3:0]
+      - arprot[2:0]
+      - arready
+      - arsize[2:0]
+      - arvalid
+    signal_group_a_2_5_a_2_5_read_data_axi_r_channel_signa_800635:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNALS_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+      module: pl330_axi_master
+      rule: The top-level interface shall expose and implement the TRM signal group A.2.5 with signals rdata[DATA_MSB:0]b, rid[ID_MSB:0]b, rlast,
+        rready, rresp[1:0], rvalid.
+      source_refs: &id052
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4583-L4583
+      observable_phenomena:
+      - rdata[DATA_MSB:0]b
+      - rid[ID_MSB:0]b
+      - rlast
+      - rready
+      - rresp[1:0]
+      - rvalid
+    signal_group_a_3_1_a_3_1_non_secure_apb_interface_sign_4e333f:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+      module: pl330_apb_regblock
+      rule: The top-level interface shall expose and implement the TRM signal group A.3.1 with signals paddr[31:0], penable, prdata[31:0], pready,
+        psel, pwdata[31:0], pwrite.
+      source_refs: &id041
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4604-L4604
+      observable_phenomena:
+      - paddr[31:0]
+      - penable
+      - prdata[31:0]
+      - pready
+      - psel
+      - pwdata[31:0]
+      - pwrite
+    signal_group_a_3_2_a_3_2_secure_apb_interface_signals_1bf506:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+      module: pl330_apb_regblock
+      rule: The top-level interface shall expose and implement the TRM signal group A.3.2 with signals spaddr[31:0], spenable, sprdata[31:0],
+        spready, spsel, spwdata[31:0], spwrite.
+      source_refs: &id042
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4616-L4616
+      observable_phenomena:
+      - spaddr[31:0]
+      - spenable
+      - sprdata[31:0]
+      - spready
+      - spsel
+      - spwdata[31:0]
+      - spwrite
+    signal_group_a_4_a_4_peripheral_request_interface_a_7_e7ab40:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+      module: pl330_periph_req
+      rule: The top-level interface shall expose and implement the TRM signal group A.4 with signals daready_<x>, datype_<x>[1:0], davalid_<x>,
+        drlast_<x>, drready_<x>, drtype_<x>[1:0], drvalid_<x>.
+      source_refs: &id059
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L87-L87
+      observable_phenomena:
+      - daready_<x>
+      - datype_<x>[1:0]
+      - davalid_<x>
+      - drlast_<x>
+      - drready_<x>
+      - drtype_<x>[1:0]
+      - drvalid_<x>
+    signal_group_a_5_a_5_interrupt_signals_a_8_signals_3e5d41:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+      module: pl330_event_irq
+      rule: The top-level interface shall expose and implement the TRM signal group A.5 with signals irq[x:0]a, irq_abort.
+      source_refs: &id063
+      - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L88-L88
+      observable_phenomena:
+      - irq[x:0]a
+      - irq_abort
+cycle_rules:
+  pl330_top:
+    product_ddi0424d_r1p2_a4d5c9:
+      requirement: REQ_PL330_PRODUCT_DDI0424D_R1P2
+      obligation: OBL_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+      contract: CONTRACT_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+      rule: Sample and compare DDI0424D r1p2 product target at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id001
+    amba_axi3_apb3_compliance_5a7490:
+      requirement: REQ_PL330_AMBA_AXI3_APB3_COMPLIANCE
+      obligation: OBL_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+      contract: CONTRACT_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+      rule: Sample and compare AMBA AXI3/APB3 compliance at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id002
+    configurable_rtl_options_8a8eaa:
+      requirement: REQ_PL330_CONFIGURABLE_RTL_OPTIONS
+      obligation: OBL_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+      contract: CONTRACT_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+      rule: Sample and compare Configurable RTL options at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id003
+    external_interfaces_0e941a:
+      requirement: REQ_PL330_EXTERNAL_INTERFACES
+      obligation: OBL_PL330_EXTERNAL_INTERFACES_0E941A
+      contract: CONTRACT_PL330_EXTERNAL_INTERFACES_0E941A
+      rule: Sample and compare External interface families at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id004
+    test_features_5ac5e3:
+      requirement: REQ_PL330_TEST_FEATURES
+      obligation: OBL_PL330_TEST_FEATURES_5AC5E3
+      contract: CONTRACT_PL330_TEST_FEATURES_5AC5E3
+      rule: Sample and compare TRM test features at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id005
+  pl330_manager_thread:
+    instruction_programmed_dma_engine_329a4d:
+      requirement: REQ_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE
+      obligation: OBL_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+      contract: CONTRACT_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+      rule: Sample and compare Instruction-programmed DMA engine at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id006
+    transfer_classes_754c0a:
+      requirement: REQ_PL330_TRANSFER_CLASSES
+      obligation: OBL_PL330_TRANSFER_CLASSES_754C0A
+      contract: CONTRACT_PL330_TRANSFER_CLASSES_754C0A
+      rule: Sample and compare DMA transfer classes at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id007
+    dmac_block_overview_b14f56:
+      requirement: REQ_PL330_DMAC_BLOCK_OVERVIEW
+      obligation: OBL_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+      contract: CONTRACT_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+      rule: Sample and compare DMAC block behavior at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id008
+  pl330_security:
+    trustzone_model_ebe87d:
+      requirement: REQ_PL330_TRUSTZONE_MODEL
+      obligation: OBL_PL330_TRUSTZONE_MODEL_EBE87D
+      contract: CONTRACT_PL330_TRUSTZONE_MODEL_EBE87D
+      rule: Sample and compare TrustZone-aware operation at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id009
+    manager_security_usage_7d5dad:
+      requirement: REQ_PL330_MANAGER_SECURITY_USAGE
+      obligation: OBL_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+      contract: CONTRACT_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+      rule: Sample and compare Manager security usage at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id010
+    channel_security_usage_a69731:
+      requirement: REQ_PL330_CHANNEL_SECURITY_USAGE
+      obligation: OBL_PL330_CHANNEL_SECURITY_USAGE_A69731
+      contract: CONTRACT_PL330_CHANNEL_SECURITY_USAGE_A69731
+      rule: Sample and compare Channel security usage at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id011
+  pl330_apb_regblock:
+    apb_secure_nonsecure_access_7f1914:
+      requirement: REQ_PL330_APB_SECURE_NONSECURE_ACCESS
+      obligation: OBL_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+      contract: CONTRACT_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+      rule: Sample and compare Secure and non-secure APB access at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id012
+    apb_debug_instruction_issue_64ce94:
+      requirement: REQ_PL330_APB_DEBUG_INSTRUCTION_ISSUE
+      obligation: OBL_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+      contract: CONTRACT_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+      rule: Sample and compare APB debug instruction issue at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id013
+    mid_cycle_register_update_c98848:
+      requirement: REQ_PL330_MID_CYCLE_REGISTER_UPDATE
+      obligation: OBL_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+      contract: CONTRACT_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+      rule: Sample and compare Mid-cycle register update behavior at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id014
+    programmer_model_general_ba0aba:
+      requirement: REQ_PL330_PROGRAMMER_MODEL_GENERAL
+      obligation: OBL_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+      contract: CONTRACT_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+      rule: Sample and compare Programmer model general rules at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id015
+    register_map_sections_db7287:
+      requirement: REQ_PL330_REGISTER_MAP_SECTIONS
+      obligation: OBL_PL330_REGISTER_MAP_SECTIONS_DB7287
+      contract: CONTRACT_PL330_REGISTER_MAP_SECTIONS_DB7287
+      rule: Sample and compare Register map sections at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id016
+    register_dma_manager_status_register_34297b:
+      requirement: REQ_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER
+      obligation: OBL_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+      contract: CONTRACT_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+      rule: Sample and compare DMA Manager Status Register at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id017
+    register_dma_program_counter_register_76a5b3:
+      requirement: REQ_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER
+      obligation: OBL_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+      contract: CONTRACT_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+      rule: Sample and compare DMA Program Counter Register at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id018
+    register_interrupt_enable_register_9485ca:
+      requirement: REQ_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER
+      obligation: OBL_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+      contract: CONTRACT_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+      rule: Sample and compare Interrupt Enable Register at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id019
+    register_event_interrupt_raw_status_register_b505d1:
+      requirement: REQ_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER
+      obligation: OBL_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+      contract: CONTRACT_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+      rule: Sample and compare Event-Interrupt Raw Status Register at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id020
+    register_interrupt_status_register_7bcc15:
+      requirement: REQ_PL330_REGISTER_INTERRUPT_STATUS_REGISTER
+      obligation: OBL_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+      contract: CONTRACT_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+      rule: Sample and compare Interrupt Status Register at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id021
+    register_interrupt_clear_register_c74593:
+      requirement: REQ_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER
+      obligation: OBL_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+      contract: CONTRACT_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+      rule: Sample and compare Interrupt Clear Register at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id022
+    register_fault_status_dma_manager_register_d15251:
+      requirement: REQ_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER
+      obligation: OBL_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+      contract: CONTRACT_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+      rule: Sample and compare Fault Status DMA Manager Register at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id023
+    register_fault_status_dma_channel_register_4e40b5:
+      requirement: REQ_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER
+      obligation: OBL_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+      contract: CONTRACT_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+      rule: Sample and compare Fault Status DMA Channel Register at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id024
+    register_fault_type_dma_manager_register_c9ae8a:
+      requirement: REQ_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER
+      obligation: OBL_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+      contract: CONTRACT_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+      rule: Sample and compare Fault Type DMA Manager Register at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id025
+    register_fault_type_dma_channel_registers_29e199:
+      requirement: REQ_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS
+      obligation: OBL_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+      contract: CONTRACT_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+      rule: Sample and compare Fault Type DMA Channel Registers at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id026
+    register_channel_status_registers_ad488b:
+      requirement: REQ_PL330_REGISTER_CHANNEL_STATUS_REGISTERS
+      obligation: OBL_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+      contract: CONTRACT_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+      rule: Sample and compare Channel Status Registers at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id027
+    register_channel_program_counter_registers_077487:
+      requirement: REQ_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS
+      obligation: OBL_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+      contract: CONTRACT_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+      rule: Sample and compare Channel Program Counter Registers at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id028
+    register_source_address_registers_f1c2c7:
+      requirement: REQ_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS
+      obligation: OBL_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+      contract: CONTRACT_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+      rule: Sample and compare Source Address Registers at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id029
+    register_destination_address_registers_742675:
+      requirement: REQ_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS
+      obligation: OBL_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+      contract: CONTRACT_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+      rule: Sample and compare Destination Address Registers at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id030
+    register_channel_control_registers_615b74:
+      requirement: REQ_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS
+      obligation: OBL_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+      contract: CONTRACT_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+      rule: Sample and compare Channel Control Registers at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id031
+    register_loop_counter_0_registers_be34bb:
+      requirement: REQ_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS
+      obligation: OBL_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+      contract: CONTRACT_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+      rule: Sample and compare Loop Counter 0 Registers at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id032
+    register_loop_counter_1_registers_2e15f5:
+      requirement: REQ_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS
+      obligation: OBL_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+      contract: CONTRACT_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+      rule: Sample and compare Loop Counter 1 Registers at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id033
+    register_debug_status_register_2c8492:
+      requirement: REQ_PL330_REGISTER_DEBUG_STATUS_REGISTER
+      obligation: OBL_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+      contract: CONTRACT_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+      rule: Sample and compare Debug Status Register at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id034
+    register_debug_command_register_5783cd:
+      requirement: REQ_PL330_REGISTER_DEBUG_COMMAND_REGISTER
+      obligation: OBL_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+      contract: CONTRACT_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+      rule: Sample and compare Debug Command Register at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id035
+    register_debug_instruction_0_register_15e69f:
+      requirement: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER
+      obligation: OBL_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+      contract: CONTRACT_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+      rule: Sample and compare Debug Instruction-0 Register at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id036
+    register_debug_instruction_1_register_74b7b2:
+      requirement: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER
+      obligation: OBL_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+      contract: CONTRACT_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+      rule: Sample and compare Debug Instruction-1 Register at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id037
+    register_dma_configuration_register_86e525:
+      requirement: REQ_PL330_REGISTER_DMA_CONFIGURATION_REGISTER
+      obligation: OBL_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+      contract: CONTRACT_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+      rule: Sample and compare DMA Configuration Register at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id038
+    register_watchdog_register_6b5b71:
+      requirement: REQ_PL330_REGISTER_WATCHDOG_REGISTER
+      obligation: OBL_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+      contract: CONTRACT_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+      rule: Sample and compare Watchdog Register at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id039
+    register_peripheral_identification_registers_eb0960:
+      requirement: REQ_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS
+      obligation: OBL_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+      contract: CONTRACT_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+      rule: Sample and compare Peripheral Identification Registers at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id040
+    signal_group_a_3_1_a_3_1_non_secure_apb_interface_sign_4e333f:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+      contract: CONTRACT_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+      rule: Sample and compare A.3.1 Non-secure APB interface signals at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id041
+    signal_group_a_3_2_a_3_2_secure_apb_interface_signals_1bf506:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+      contract: CONTRACT_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+      rule: Sample and compare A.3.2 Secure APB interface signals at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id042
+  pl330_axi_master:
+    axi_master_transfer_control_6073cd:
+      requirement: REQ_PL330_AXI_MASTER_TRANSFER_CONTROL
+      obligation: OBL_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+      contract: CONTRACT_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+      rule: Sample and compare AXI master transfer control at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id043
+    axi_transfer_size_limits_dee51c:
+      requirement: REQ_PL330_AXI_TRANSFER_SIZE_LIMITS
+      obligation: OBL_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+      contract: CONTRACT_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+      rule: Sample and compare AXI data transfer sizing at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id044
+    axi_4k_boundary_1c0985:
+      requirement: REQ_PL330_AXI_4K_BOUNDARY
+      obligation: OBL_PL330_AXI_4K_BOUNDARY_1C0985
+      contract: CONTRACT_PL330_AXI_4K_BOUNDARY_1C0985
+      rule: Sample and compare AXI 4KB boundary rule at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id045
+    axi_burst_types_41605b:
+      requirement: REQ_PL330_AXI_BURST_TYPES
+      obligation: OBL_PL330_AXI_BURST_TYPES_41605B
+      contract: CONTRACT_PL330_AXI_BURST_TYPES_41605B
+      rule: Sample and compare AXI burst type support at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id046
+    axi_write_address_data_order_fe0712:
+      requirement: REQ_PL330_AXI_WRITE_ADDRESS_DATA_ORDER
+      obligation: OBL_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+      contract: CONTRACT_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+      rule: Sample and compare AXI write address/data behavior at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id047
+    signal_group_a_2_1_a_2_1_write_address_axi_aw_channel_5cd463:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_SIGNALS_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+      contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+      rule: Sample and compare A.2.1 Write address, AXI-AW, channel signals signals at the TRM-defined stable transaction, register side-effect,
+        state-transition, event, fault, reset, or transfer-completion point.
+      source_refs: *id048
+    signal_group_a_2_2_a_2_2_write_data_axi_w_channel_sign_d9fdf3:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGNALS_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+      contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+      rule: Sample and compare A.2.2 Write data, AXI-W, channel signals signals at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id049
+    signal_group_a_2_3_a_2_3_write_response_axi_b_channel_23b026:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_SIGNALS_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+      contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+      rule: Sample and compare A.2.3 Write response, AXI-B, channel signals signals at the TRM-defined stable transaction, register side-effect,
+        state-transition, event, fault, reset, or transfer-completion point.
+      source_refs: *id050
+    signal_group_a_2_4_a_2_4_read_address_axi_ar_channel_s_81b4ba:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_SIGNALS_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+      contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+      rule: Sample and compare A.2.4 Read address, AXI-AR, channel signals signals at the TRM-defined stable transaction, register side-effect,
+        state-transition, event, fault, reset, or transfer-completion point.
+      source_refs: *id051
+    signal_group_a_2_5_a_2_5_read_data_axi_r_channel_signa_800635:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNALS_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+      contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+      rule: Sample and compare A.2.5 Read data, AXI-R, channel signals signals at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id052
+  pl330_periph_req:
+    peripheral_request_interfaces_26c4ac:
+      requirement: REQ_PL330_PERIPHERAL_REQUEST_INTERFACES
+      obligation: OBL_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+      contract: CONTRACT_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+      rule: Sample and compare Peripheral request interfaces at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id053
+    peripheral_channel_mapping_c9476f:
+      requirement: REQ_PL330_PERIPHERAL_CHANNEL_MAPPING
+      obligation: OBL_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+      contract: CONTRACT_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+      rule: Sample and compare Peripheral-to-channel mapping at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id054
+    peripheral_handshake_rules_f8f5d6:
+      requirement: REQ_PL330_PERIPHERAL_HANDSHAKE_RULES
+      obligation: OBL_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+      contract: CONTRACT_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+      rule: Sample and compare Peripheral handshake rules at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id055
+    request_acceptance_capability_3265e3:
+      requirement: REQ_PL330_REQUEST_ACCEPTANCE_CAPABILITY
+      obligation: OBL_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+      contract: CONTRACT_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+      rule: Sample and compare Request acceptance capability at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id056
+    peripheral_length_management_47aa47:
+      requirement: REQ_PL330_PERIPHERAL_LENGTH_MANAGEMENT
+      obligation: OBL_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+      contract: CONTRACT_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+      rule: Sample and compare Peripheral length management at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id057
+    dmac_length_management_e6d879:
+      requirement: REQ_PL330_DMAC_LENGTH_MANAGEMENT
+      obligation: OBL_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+      contract: CONTRACT_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+      rule: Sample and compare DMAC length management at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id058
+    signal_group_a_4_a_4_peripheral_request_interface_a_7_e7ab40:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+      contract: CONTRACT_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+      rule: Sample and compare A.4 Peripheral request interface .....................................................................................
+        A-7 signals at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id059
+  pl330_event_irq:
+    interrupt_interface_366e85:
+      requirement: REQ_PL330_INTERRUPT_INTERFACE
+      obligation: OBL_PL330_INTERRUPT_INTERFACE_366E85
+      contract: CONTRACT_PL330_INTERRUPT_INTERFACE_366E85
+      rule: Sample and compare Interrupt outputs at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id060
+    event_restart_0592ac:
+      requirement: REQ_PL330_EVENT_RESTART
+      obligation: OBL_PL330_EVENT_RESTART_0592AC
+      contract: CONTRACT_PL330_EVENT_RESTART_0592AC
+      rule: Sample and compare Events restart waiting channels at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id061
+    interrupt_event_selection_43ddf6:
+      requirement: REQ_PL330_INTERRUPT_EVENT_SELECTION
+      obligation: OBL_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+      contract: CONTRACT_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+      rule: Sample and compare Event versus interrupt selection at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id062
+    signal_group_a_5_a_5_interrupt_signals_a_8_signals_3e5d41:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+      contract: CONTRACT_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+      rule: Sample and compare A.5 Interrupt signals .......................................................................................................
+        A-8 signals at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id063
+  pl330_reset_boot:
+    reset_initialization_interface_5182c3:
+      requirement: REQ_PL330_RESET_INITIALIZATION_INTERFACE
+      obligation: OBL_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+      contract: CONTRACT_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+      rule: Sample and compare Reset initialization at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id064
+    initialization_sequence_716cfc:
+      requirement: REQ_PL330_INITIALIZATION_SEQUENCE
+      obligation: OBL_PL330_INITIALIZATION_SEQUENCE_716CFC
+      contract: CONTRACT_PL330_INITIALIZATION_SEQUENCE_716CFC
+      rule: Sample and compare Initialization sequence at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id065
+    signal_group_a_6_a_6_tie_off_signals_a_9_signals_8eb0aa:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+      contract: CONTRACT_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+      rule: Sample and compare A.6 Tie-off signals ..........................................................................................................
+        A-9 signals at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id066
+    signal_group_a_1_a_1_clocks_and_resets_a_2_signals_ce5d3a:
+      requirement: REQ_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS
+      obligation: OBL_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+      contract: CONTRACT_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+      rule: Sample and compare A.1 Clocks and resets ....................................................................................................
+        A-2 signals at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id067
+  pl330_channel_thread:
+    manager_channel_states_1e515f:
+      requirement: REQ_PL330_MANAGER_CHANNEL_STATES
+      obligation: OBL_PL330_MANAGER_CHANNEL_STATES_1E515F
+      contract: CONTRACT_PL330_MANAGER_CHANNEL_STATES_1E515F
+      rule: Sample and compare Manager and channel operating states at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id068
+  pl330_fault_abort:
+    abort_types_sources_25eb4c:
+      requirement: REQ_PL330_ABORT_TYPES_SOURCES
+      obligation: OBL_PL330_ABORT_TYPES_SOURCES_25EB4C
+      contract: CONTRACT_PL330_ABORT_TYPES_SOURCES_25EB4C
+      rule: Sample and compare Abort types and sources at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id069
+    watchdog_abort_011c9b:
+      requirement: REQ_PL330_WATCHDOG_ABORT
+      obligation: OBL_PL330_WATCHDOG_ABORT_011C9B
+      contract: CONTRACT_PL330_WATCHDOG_ABORT_011C9B
+      rule: Sample and compare Watchdog abort at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset,
+        or transfer-completion point.
+      source_refs: *id070
+    abort_handling_8b8d7f:
+      requirement: REQ_PL330_ABORT_HANDLING
+      obligation: OBL_PL330_ABORT_HANDLING_8B8D7F
+      contract: CONTRACT_PL330_ABORT_HANDLING_8B8D7F
+      rule: Sample and compare Abort handling at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset,
+        or transfer-completion point.
+      source_refs: *id071
+    fixed_unaligned_restrictions_41ed98:
+      requirement: REQ_PL330_FIXED_UNALIGNED_RESTRICTIONS
+      obligation: OBL_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+      contract: CONTRACT_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+      rule: Sample and compare Fixed unaligned burst restrictions at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id072
+  pl330_arbiter:
+    channel_arbitration_priority_dd82b2:
+      requirement: REQ_PL330_CHANNEL_ARBITRATION_PRIORITY
+      obligation: OBL_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+      contract: CONTRACT_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+      rule: Sample and compare Channel arbitration and priority at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id073
+  pl330_instr_frontend:
+    instruction_cache_latency_5e8d2a:
+      requirement: REQ_PL330_INSTRUCTION_CACHE_LATENCY
+      obligation: OBL_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+      contract: CONTRACT_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+      rule: Sample and compare Instruction cache latency at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id074
+    instruction_dmaaddh_de60f0:
+      requirement: REQ_PL330_INSTRUCTION_DMAADDH
+      obligation: OBL_PL330_INSTRUCTION_DMAADDH_DE60F0
+      contract: CONTRACT_PL330_INSTRUCTION_DMAADDH_DE60F0
+      rule: Sample and compare DMAADDH at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or
+        transfer-completion point.
+      source_refs: *id075
+    instruction_dmaadnh_0fa24a:
+      requirement: REQ_PL330_INSTRUCTION_DMAADNH
+      obligation: OBL_PL330_INSTRUCTION_DMAADNH_0FA24A
+      contract: CONTRACT_PL330_INSTRUCTION_DMAADNH_0FA24A
+      rule: Sample and compare DMAADNH at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or
+        transfer-completion point.
+      source_refs: *id076
+    instruction_dmaend_ab1f8b:
+      requirement: REQ_PL330_INSTRUCTION_DMAEND
+      obligation: OBL_PL330_INSTRUCTION_DMAEND_AB1F8B
+      contract: CONTRACT_PL330_INSTRUCTION_DMAEND_AB1F8B
+      rule: Sample and compare DMAEND at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id077
+    instruction_dmaflushp_cc569f:
+      requirement: REQ_PL330_INSTRUCTION_DMAFLUSHP
+      obligation: OBL_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+      contract: CONTRACT_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+      rule: Sample and compare DMAFLUSHP at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or
+        transfer-completion point.
+      source_refs: *id078
+    instruction_dmago_c8bf71:
+      requirement: REQ_PL330_INSTRUCTION_DMAGO
+      obligation: OBL_PL330_INSTRUCTION_DMAGO_C8BF71
+      contract: CONTRACT_PL330_INSTRUCTION_DMAGO_C8BF71
+      rule: Sample and compare DMAGO at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id079
+    instruction_dmakill_bc113a:
+      requirement: REQ_PL330_INSTRUCTION_DMAKILL
+      obligation: OBL_PL330_INSTRUCTION_DMAKILL_BC113A
+      contract: CONTRACT_PL330_INSTRUCTION_DMAKILL_BC113A
+      rule: Sample and compare DMAKILL at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or
+        transfer-completion point.
+      source_refs: *id080
+    instruction_dmald_s_b_b1a653:
+      requirement: REQ_PL330_INSTRUCTION_DMALD_S_B
+      obligation: OBL_PL330_INSTRUCTION_DMALD_S_B_B1A653
+      contract: CONTRACT_PL330_INSTRUCTION_DMALD_S_B_B1A653
+      rule: Sample and compare DMALD[S|B] at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset,
+        or transfer-completion point.
+      source_refs: *id081
+    instruction_dmaldp_s_b_e7556f:
+      requirement: REQ_PL330_INSTRUCTION_DMALDP_S_B
+      obligation: OBL_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+      contract: CONTRACT_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+      rule: Sample and compare DMALDP<S|B> at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset,
+        or transfer-completion point.
+      source_refs: *id082
+    instruction_dmalp_63c1ad:
+      requirement: REQ_PL330_INSTRUCTION_DMALP
+      obligation: OBL_PL330_INSTRUCTION_DMALP_63C1AD
+      contract: CONTRACT_PL330_INSTRUCTION_DMALP_63C1AD
+      rule: Sample and compare DMALP at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id083
+    instruction_dmalpend_s_b_4e0950:
+      requirement: REQ_PL330_INSTRUCTION_DMALPEND_S_B
+      obligation: OBL_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+      contract: CONTRACT_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+      rule: Sample and compare DMALPEND[S|B] at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset,
+        or transfer-completion point.
+      source_refs: *id084
+    instruction_dmalpfe_6d04b4:
+      requirement: REQ_PL330_INSTRUCTION_DMALPFE
+      obligation: OBL_PL330_INSTRUCTION_DMALPFE_6D04B4
+      contract: CONTRACT_PL330_INSTRUCTION_DMALPFE_6D04B4
+      rule: Sample and compare DMALPFE at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or
+        transfer-completion point.
+      source_refs: *id085
+    instruction_dmamov_6f7465:
+      requirement: REQ_PL330_INSTRUCTION_DMAMOV
+      obligation: OBL_PL330_INSTRUCTION_DMAMOV_6F7465
+      contract: CONTRACT_PL330_INSTRUCTION_DMAMOV_6F7465
+      rule: Sample and compare DMAMOV at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id086
+    instruction_dmanop_25126a:
+      requirement: REQ_PL330_INSTRUCTION_DMANOP
+      obligation: OBL_PL330_INSTRUCTION_DMANOP_25126A
+      contract: CONTRACT_PL330_INSTRUCTION_DMANOP_25126A
+      rule: Sample and compare DMANOP at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id087
+    instruction_dmarmb_7ffb20:
+      requirement: REQ_PL330_INSTRUCTION_DMARMB
+      obligation: OBL_PL330_INSTRUCTION_DMARMB_7FFB20
+      contract: CONTRACT_PL330_INSTRUCTION_DMARMB_7FFB20
+      rule: Sample and compare DMARMB at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id088
+    instruction_dmasev_1bfdd3:
+      requirement: REQ_PL330_INSTRUCTION_DMASEV
+      obligation: OBL_PL330_INSTRUCTION_DMASEV_1BFDD3
+      contract: CONTRACT_PL330_INSTRUCTION_DMASEV_1BFDD3
+      rule: Sample and compare DMASEV at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id089
+    instruction_dmast_s_b_5c652c:
+      requirement: REQ_PL330_INSTRUCTION_DMAST_S_B
+      obligation: OBL_PL330_INSTRUCTION_DMAST_S_B_5C652C
+      contract: CONTRACT_PL330_INSTRUCTION_DMAST_S_B_5C652C
+      rule: Sample and compare DMAST[S|B] at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset,
+        or transfer-completion point.
+      source_refs: *id090
+    instruction_dmastp_s_b_a3b784:
+      requirement: REQ_PL330_INSTRUCTION_DMASTP_S_B
+      obligation: OBL_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+      contract: CONTRACT_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+      rule: Sample and compare DMASTP<S|B> at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset,
+        or transfer-completion point.
+      source_refs: *id091
+    instruction_dmastz_a8527d:
+      requirement: REQ_PL330_INSTRUCTION_DMASTZ
+      obligation: OBL_PL330_INSTRUCTION_DMASTZ_A8527D
+      contract: CONTRACT_PL330_INSTRUCTION_DMASTZ_A8527D
+      rule: Sample and compare DMASTZ at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id092
+    instruction_dmawfe_8d599d:
+      requirement: REQ_PL330_INSTRUCTION_DMAWFE
+      obligation: OBL_PL330_INSTRUCTION_DMAWFE_8D599D
+      contract: CONTRACT_PL330_INSTRUCTION_DMAWFE_8D599D
+      rule: Sample and compare DMAWFE at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id093
+    instruction_dmawfp_9d50c8:
+      requirement: REQ_PL330_INSTRUCTION_DMAWFP
+      obligation: OBL_PL330_INSTRUCTION_DMAWFP_9D50C8
+      contract: CONTRACT_PL330_INSTRUCTION_DMAWFP_9D50C8
+      rule: Sample and compare DMAWFP at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id094
+    instruction_dmawmb_e3b3da:
+      requirement: REQ_PL330_INSTRUCTION_DMAWMB
+      obligation: OBL_PL330_INSTRUCTION_DMAWMB_E3B3DA
+      contract: CONTRACT_PL330_INSTRUCTION_DMAWMB_E3B3DA
+      rule: Sample and compare DMAWMB at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id095
+    assembler_directive_dcd_206d95:
+      requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DCD
+      obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+      contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+      rule: Sample and compare DCD at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id096
+    assembler_directive_dcb_28e85d:
+      requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DCB
+      obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+      contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+      rule: Sample and compare DCB at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id097
+    assembler_directive_dmalp_512a72:
+      requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALP
+      obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+      contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+      rule: Sample and compare DMALP at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or transfer-completion
+        point.
+      source_refs: *id098
+    assembler_directive_dmalpfe_b40584:
+      requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALPFE
+      obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+      contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+      rule: Sample and compare DMALPFE at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset, or
+        transfer-completion point.
+      source_refs: *id099
+    assembler_directive_dmamov_ccr_4e281f:
+      requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR
+      obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+      contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+      rule: Sample and compare DMAMOV CCR at the TRM-defined stable transaction, register side-effect, state-transition, event, fault, reset,
+        or transfer-completion point.
+      source_refs: *id100
+  pl330_mfifo_datapath:
+    endian_swap_restrictions_36843b:
+      requirement: REQ_PL330_ENDIAN_SWAP_RESTRICTIONS
+      obligation: OBL_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+      contract: CONTRACT_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+      rule: Sample and compare Endian swap restrictions at the TRM-defined stable transaction, register side-effect, state-transition, event,
+        fault, reset, or transfer-completion point.
+      source_refs: *id101
+    mfifo_resource_sharing_ae83e1:
+      requirement: REQ_PL330_MFIFO_RESOURCE_SHARING
+      obligation: OBL_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+      contract: CONTRACT_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+      rule: Sample and compare MFIFO resource sharing at the TRM-defined stable transaction, register side-effect, state-transition, event, fault,
+        reset, or transfer-completion point.
+      source_refs: *id102
+    mfifo_aligned_transfers_6c42c3:
+      requirement: REQ_PL330_MFIFO_ALIGNED_TRANSFERS
+      obligation: OBL_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+      contract: CONTRACT_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+      rule: Sample and compare MFIFO aligned transfer examples at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id103
+    mfifo_unaligned_transfers_9cadd2:
+      requirement: REQ_PL330_MFIFO_UNALIGNED_TRANSFERS
+      obligation: OBL_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+      contract: CONTRACT_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+      rule: Sample and compare MFIFO unaligned transfer examples at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id104
+    mfifo_fixed_transfers_cde6f5:
+      requirement: REQ_PL330_MFIFO_FIXED_TRANSFERS
+      obligation: OBL_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+      contract: CONTRACT_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+      rule: Sample and compare MFIFO fixed destination examples at the TRM-defined stable transaction, register side-effect, state-transition,
+        event, fault, reset, or transfer-completion point.
+      source_refs: *id105
+approved_equivalent_oracles: []

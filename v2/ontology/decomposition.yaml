@@ -1,0 +1,547 @@
+schema: oag_decomposition.v1
+ip: pl330
+profile:
+  mode: greenfield_modular
+  rationale: DDI0424D PL330/DMA-330 is a nontrivial AXI DMA controller with APB programmer model, instruction engine, AXI master, MFIFO, peripheral request, event/interrupt, security, fault, and arbitration
+    responsibilities; one leaf module would hide contract ownership.
+  source: req/extraction/DDI0424D_requirement_catalog.yaml
+modules:
+- id: pl330_top
+  name: pl330_top
+  role: top_integration
+  file: rtl/pl330_top.sv
+  structure_refs:
+  - IF_AXI_MASTER
+  - IF_APB_SECURE
+  - IF_APB_NONSECURE
+  - IF_PERIPH_REQ
+  - IF_IRQ_EVENT
+  - IF_BOOT_TIEOFF
+  - IF_CLOCK_RESET
+  notes: Owns global configuration, interface integration, top-level parameterization, and cross-module routing.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+  - OBL_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  - OBL_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+  - OBL_PL330_EXTERNAL_INTERFACES_0E941A
+  - OBL_PL330_TEST_FEATURES_5AC5E3
+  owned_contracts:
+  - CONTRACT_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+  - CONTRACT_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  - CONTRACT_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+  - CONTRACT_PL330_EXTERNAL_INTERFACES_0E941A
+  - CONTRACT_PL330_TEST_FEATURES_5AC5E3
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_reset_boot
+  name: pl330_reset_boot
+  role: reset_boot_control
+  file: rtl/pl330_reset_boot.sv
+  structure_refs:
+  - IF_CLOCK_RESET
+  - IF_BOOT_TIEOFF
+  - STATE_BOOT_SECURITY
+  - STATE_MANAGER_PC
+  notes: Owns reset sequencing, boot address/security tie-offs, and initial manager/resource security state.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  - OBL_PL330_INITIALIZATION_SEQUENCE_716CFC
+  - OBL_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  - OBL_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  owned_contracts:
+  - CONTRACT_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  - CONTRACT_PL330_INITIALIZATION_SEQUENCE_716CFC
+  - CONTRACT_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  - CONTRACT_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_apb_regblock
+  name: pl330_apb_regblock
+  role: csr_and_apb_frontend
+  file: rtl/pl330_apb_regblock.sv
+  structure_refs:
+  - IF_APB_SECURE
+  - IF_APB_NONSECURE
+  - REGMAP_APB_4KB
+  - STATE_CSR_VISIBLE
+  notes: Owns secure/non-secure APB decode, register side effects, debug issue registers, ID/config/status/fault register visibility, and RAZ/WI rules.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+  - OBL_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+  - OBL_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  - OBL_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+  - OBL_PL330_REGISTER_MAP_SECTIONS_DB7287
+  - OBL_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+  - OBL_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+  - OBL_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+  - OBL_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+  - OBL_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+  - OBL_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+  - OBL_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+  - OBL_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+  - OBL_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+  - OBL_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+  - OBL_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+  - OBL_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+  - OBL_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+  - OBL_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+  - OBL_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+  - OBL_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+  - OBL_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+  - OBL_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+  - OBL_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+  - OBL_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+  - OBL_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+  - OBL_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+  - OBL_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+  - OBL_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+  - OBL_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  - OBL_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  owned_contracts:
+  - CONTRACT_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+  - CONTRACT_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+  - CONTRACT_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  - CONTRACT_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+  - CONTRACT_PL330_REGISTER_MAP_SECTIONS_DB7287
+  - CONTRACT_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+  - CONTRACT_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+  - CONTRACT_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+  - CONTRACT_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+  - CONTRACT_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+  - CONTRACT_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+  - CONTRACT_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+  - CONTRACT_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+  - CONTRACT_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+  - CONTRACT_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+  - CONTRACT_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+  - CONTRACT_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+  - CONTRACT_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+  - CONTRACT_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+  - CONTRACT_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+  - CONTRACT_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+  - CONTRACT_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+  - CONTRACT_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+  - CONTRACT_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+  - CONTRACT_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+  - CONTRACT_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+  - CONTRACT_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+  - CONTRACT_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+  - CONTRACT_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+  - CONTRACT_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  - CONTRACT_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_manager_thread
+  name: pl330_manager_thread
+  role: manager_thread_control
+  file: rtl/pl330_manager_thread.sv
+  structure_refs:
+  - STATE_MANAGER_THREAD
+  - STATE_MANAGER_PC
+  - STATE_EVENT_FLAGS
+  notes: Owns manager-thread program control, event execution, manager security use, and manager-visible state transitions.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+  - OBL_PL330_TRANSFER_CLASSES_754C0A
+  - OBL_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+  owned_contracts:
+  - CONTRACT_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+  - CONTRACT_PL330_TRANSFER_CLASSES_754C0A
+  - CONTRACT_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_channel_thread
+  name: pl330_channel_thread
+  role: dma_channel_thread_control
+  file: rtl/pl330_channel_thread.sv
+  structure_refs:
+  - STATE_CHANNEL_THREAD
+  - STATE_CHANNEL_REGS
+  - STATE_LOOP_COUNTERS
+  notes: Owns per-channel state machines, loop/control registers, channel lifecycle, and channel execution sequencing.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_MANAGER_CHANNEL_STATES_1E515F
+  owned_contracts:
+  - CONTRACT_PL330_MANAGER_CHANNEL_STATES_1E515F
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_instr_frontend
+  name: pl330_instr_frontend
+  role: instruction_fetch_cache_decode
+  file: rtl/pl330_instr_frontend.sv
+  structure_refs:
+  - IF_AXI_MASTER
+  - STATE_INSTR_CACHE
+  - STATE_INSTR_QUEUE
+  - STATE_MANAGER_PC
+  notes: Owns instruction fetches, cache miss handling, instruction queueing, decode legality, and instruction/disassembler contract boundaries.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  - OBL_PL330_INSTRUCTION_DMAADDH_DE60F0
+  - OBL_PL330_INSTRUCTION_DMAADNH_0FA24A
+  - OBL_PL330_INSTRUCTION_DMAEND_AB1F8B
+  - OBL_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+  - OBL_PL330_INSTRUCTION_DMAGO_C8BF71
+  - OBL_PL330_INSTRUCTION_DMAKILL_BC113A
+  - OBL_PL330_INSTRUCTION_DMALD_S_B_B1A653
+  - OBL_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+  - OBL_PL330_INSTRUCTION_DMALP_63C1AD
+  - OBL_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+  - OBL_PL330_INSTRUCTION_DMALPFE_6D04B4
+  - OBL_PL330_INSTRUCTION_DMAMOV_6F7465
+  - OBL_PL330_INSTRUCTION_DMANOP_25126A
+  - OBL_PL330_INSTRUCTION_DMARMB_7FFB20
+  - OBL_PL330_INSTRUCTION_DMASEV_1BFDD3
+  - OBL_PL330_INSTRUCTION_DMAST_S_B_5C652C
+  - OBL_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+  - OBL_PL330_INSTRUCTION_DMASTZ_A8527D
+  - OBL_PL330_INSTRUCTION_DMAWFE_8D599D
+  - OBL_PL330_INSTRUCTION_DMAWFP_9D50C8
+  - OBL_PL330_INSTRUCTION_DMAWMB_E3B3DA
+  - OBL_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+  - OBL_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+  - OBL_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+  - OBL_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+  - OBL_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+  owned_contracts:
+  - CONTRACT_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  - CONTRACT_PL330_INSTRUCTION_DMAADDH_DE60F0
+  - CONTRACT_PL330_INSTRUCTION_DMAADNH_0FA24A
+  - CONTRACT_PL330_INSTRUCTION_DMAEND_AB1F8B
+  - CONTRACT_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+  - CONTRACT_PL330_INSTRUCTION_DMAGO_C8BF71
+  - CONTRACT_PL330_INSTRUCTION_DMAKILL_BC113A
+  - CONTRACT_PL330_INSTRUCTION_DMALD_S_B_B1A653
+  - CONTRACT_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+  - CONTRACT_PL330_INSTRUCTION_DMALP_63C1AD
+  - CONTRACT_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+  - CONTRACT_PL330_INSTRUCTION_DMALPFE_6D04B4
+  - CONTRACT_PL330_INSTRUCTION_DMAMOV_6F7465
+  - CONTRACT_PL330_INSTRUCTION_DMANOP_25126A
+  - CONTRACT_PL330_INSTRUCTION_DMARMB_7FFB20
+  - CONTRACT_PL330_INSTRUCTION_DMASEV_1BFDD3
+  - CONTRACT_PL330_INSTRUCTION_DMAST_S_B_5C652C
+  - CONTRACT_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+  - CONTRACT_PL330_INSTRUCTION_DMASTZ_A8527D
+  - CONTRACT_PL330_INSTRUCTION_DMAWFE_8D599D
+  - CONTRACT_PL330_INSTRUCTION_DMAWFP_9D50C8
+  - CONTRACT_PL330_INSTRUCTION_DMAWMB_E3B3DA
+  - CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+  - CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+  - CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+  - CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+  - CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_axi_master
+  name: pl330_axi_master
+  role: axi3_master_engine
+  file: rtl/pl330_axi_master.sv
+  structure_refs:
+  - IF_AXI_MASTER
+  - STATE_AXI_OUTSTANDING
+  - DERIVED_AXI_4KB_SPLIT
+  notes: Owns AXI read/write address, data, response, burst sizing, 4KB boundary, ordering, protection/cache attributes, and response fault capture.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  - OBL_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  - OBL_PL330_AXI_4K_BOUNDARY_1C0985
+  - OBL_PL330_AXI_BURST_TYPES_41605B
+  - OBL_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  - OBL_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  - OBL_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  - OBL_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  - OBL_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  - OBL_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  owned_contracts:
+  - CONTRACT_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  - CONTRACT_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  - CONTRACT_PL330_AXI_4K_BOUNDARY_1C0985
+  - CONTRACT_PL330_AXI_BURST_TYPES_41605B
+  - CONTRACT_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  - CONTRACT_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  - CONTRACT_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  - CONTRACT_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  - CONTRACT_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  - CONTRACT_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_mfifo_datapath
+  name: pl330_mfifo_datapath
+  role: mfifo_and_data_path
+  file: rtl/pl330_mfifo_datapath.sv
+  structure_refs:
+  - STATE_MFIFO
+  - STATE_LOAD_LOCK
+  - STATE_CHANNEL_REGS
+  notes: Owns MFIFO storage, byte-lane alignment, endian swap, fixed/unaligned transfer behavior, and load-lock/resource sharing.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+  - OBL_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  - OBL_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+  - OBL_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+  - OBL_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+  owned_contracts:
+  - CONTRACT_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+  - CONTRACT_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  - CONTRACT_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+  - CONTRACT_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+  - CONTRACT_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_periph_req
+  name: pl330_periph_req
+  role: peripheral_request_frontend
+  file: rtl/pl330_periph_req.sv
+  structure_refs:
+  - IF_PERIPH_REQ
+  - STATE_PERIPH_ACK
+  - STATE_CHANNEL_THREAD
+  notes: Owns peripheral request handshakes, channel mapping, request acceptance, length-management modes, and flush behavior.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  - OBL_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  - OBL_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  - OBL_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  - OBL_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+  - OBL_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+  - OBL_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  owned_contracts:
+  - CONTRACT_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  - CONTRACT_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  - CONTRACT_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  - CONTRACT_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  - CONTRACT_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+  - CONTRACT_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+  - CONTRACT_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_event_irq
+  name: pl330_event_irq
+  role: event_interrupt_controller
+  file: rtl/pl330_event_irq.sv
+  structure_refs:
+  - IF_IRQ_EVENT
+  - STATE_EVENT_FLAGS
+  - DERIVED_IRQ_MASKED
+  notes: Owns event flags, DMASEV/DMAWFE restart behavior, interrupt routing, interrupt enables/status/clear, and abort IRQ outputs.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_INTERRUPT_INTERFACE_366E85
+  - OBL_PL330_EVENT_RESTART_0592AC
+  - OBL_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+  - OBL_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  owned_contracts:
+  - CONTRACT_PL330_INTERRUPT_INTERFACE_366E85
+  - CONTRACT_PL330_EVENT_RESTART_0592AC
+  - CONTRACT_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+  - CONTRACT_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_security
+  name: pl330_security
+  role: trustzone_security_filter
+  file: rtl/pl330_security.sv
+  structure_refs:
+  - IF_APB_SECURE
+  - IF_APB_NONSECURE
+  - STATE_BOOT_SECURITY
+  - DERIVED_SECURITY_PERMISSION
+  notes: Owns secure/non-secure permission decisions for APB, manager, channel, event, interrupt, peripheral, and memory-access operations.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_TRUSTZONE_MODEL_EBE87D
+  - OBL_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  - OBL_PL330_CHANNEL_SECURITY_USAGE_A69731
+  owned_contracts:
+  - CONTRACT_PL330_TRUSTZONE_MODEL_EBE87D
+  - CONTRACT_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  - CONTRACT_PL330_CHANNEL_SECURITY_USAGE_A69731
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_fault_abort
+  name: pl330_fault_abort
+  role: fault_abort_watchdog
+  file: rtl/pl330_fault_abort.sv
+  structure_refs:
+  - STATE_FAULT_STATUS
+  - STATE_WATCHDOG
+  - IF_IRQ_EVENT
+  notes: Owns abort classification, watchdog/resource faulting, fault status/type reporting, kill/drain behavior, and negative-operation visibility.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_ABORT_TYPES_SOURCES_25EB4C
+  - OBL_PL330_WATCHDOG_ABORT_011C9B
+  - OBL_PL330_ABORT_HANDLING_8B8D7F
+  - OBL_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  owned_contracts:
+  - CONTRACT_PL330_ABORT_TYPES_SOURCES_25EB4C
+  - CONTRACT_PL330_WATCHDOG_ABORT_011C9B
+  - CONTRACT_PL330_ABORT_HANDLING_8B8D7F
+  - CONTRACT_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: pl330_arbiter
+  name: pl330_arbiter
+  role: shared_resource_arbitration
+  file: rtl/pl330_arbiter.sv
+  structure_refs:
+  - STATE_ARBITRATION
+  - STATE_MFIFO
+  - STATE_AXI_OUTSTANDING
+  notes: Owns channel/manager arbitration for shared instruction, MFIFO, AXI, and peripheral resources.
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations:
+  - OBL_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  owned_contracts:
+  - CONTRACT_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  source_refs:
+  - ontology/requirements.yaml
+  - ontology/obligations.yaml
+  - ontology/contracts.yaml
+  - ontology/structure.yaml
+  edit_policy: editable
+- id: MOD_PL330_INSTR_FETCH
+  name: pl330_instr_fetch
+  role: instruction_fetch_icache
+  file: rtl/pl330_instr_fetch.sv
+  structure_refs:
+  - IF_AXI_MASTER
+  - STATE_IFETCH_ICACHE
+  notes: 'SUPPORT/infrastructure leaf added by Wave E6 (autonomous instruction fetch + direct-mapped i-cache). Drives an AXI AR program-fetch client and feeds pl330_instr_frontend as an additive autonomous-issue
+    MUX peer. Owns no obligations/contracts of its own: the fetch-dependent contracts CACHE_LATENCY_5E8D2A, DCD_206D95 and DCB_28E85D remain owned by pl330_instr_frontend, so the 105 obligation/contract
+    ownership is unchanged.'
+  ownership: current_ip
+  implementation_style: greenfield_modular
+  owned_obligations: []
+  owned_contracts: []
+  source_refs:
+  - ontology/structure.yaml
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  edit_policy: editable
+interfaces:
+- id: LINK_APB_TO_THREADS
+  from: pl330_apb_regblock
+  to:
+  - pl330_manager_thread
+  - pl330_channel_thread
+  - pl330_event_irq
+  - pl330_fault_abort
+  - pl330_security
+  purpose: CSR/debug side effects and visible status.
+- id: LINK_THREADS_TO_INSTR
+  from:
+  - pl330_manager_thread
+  - pl330_channel_thread
+  to: pl330_instr_frontend
+  purpose: Instruction fetch/decode/issue requests and decoded instruction returns.
+- id: LINK_THREADS_TO_AXI_MFIFO
+  from: pl330_channel_thread
+  to:
+  - pl330_axi_master
+  - pl330_mfifo_datapath
+  purpose: Load/store transfer commands, address/control state, and data-path completion.
+- id: LINK_PERIPH_TO_CHANNEL
+  from: pl330_periph_req
+  to: pl330_channel_thread
+  purpose: Peripheral request mapping, acknowledge, flush, and length-management control.
+- id: LINK_SECURITY_TO_ALL
+  from: pl330_security
+  to:
+  - pl330_apb_regblock
+  - pl330_manager_thread
+  - pl330_channel_thread
+  - pl330_axi_master
+  - pl330_periph_req
+  - pl330_event_irq
+  purpose: TrustZone permission decisions.
+- id: LINK_FAULT_TO_THREADS_IRQ
+  from: pl330_fault_abort
+  to:
+  - pl330_manager_thread
+  - pl330_channel_thread
+  - pl330_event_irq
+  - pl330_apb_regblock
+  purpose: Abort/fault kill, fault status, and abort IRQ visibility.
+- id: LINK_ARBITER_TO_SHARED
+  from: pl330_arbiter
+  to:
+  - pl330_instr_frontend
+  - pl330_axi_master
+  - pl330_mfifo_datapath
+  - pl330_periph_req
+  purpose: Shared-resource grant and ordering control.
+legacy_sources: []
+notes:
+- This is authored draft structure only. RTL files are named for future implementation but are not created by this projection.
+- Every current-IP module owns at least one obligation and one contract.

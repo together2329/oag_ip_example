@@ -1,0 +1,339 @@
+schema_version: oag_source_claims.v1
+ip: pl330_mem2mem_channel
+claims:
+- id: CLAIM_PL330_FLOW
+  source: DDI0424A peripheral request/flow-control interface
+  quote: DDI0424A peripheral request/flow-control interface
+  summary: PL330 FLOW full-feature architectural facts (DDI0424A).
+  status: accepted
+  normalized_meaning: Load-bearing FLOW requirements derive from DDI0424A peripheral request/flow-control
+    interface.
+  affected_layers:
+  - requirements
+  - requirement_atoms
+  - contracts
+  - verification
+  requirement_refs:
+  - REQ_PL330_FLOW_001
+  - REQ_PL330_FLOW_002
+  - REQ_PL330_FLOW_003
+  - REQ_PL330_FLOW_004
+  - REQ_PL330_FLOW_005
+  - REQ_PL330_FLOW_006
+  - REQ_PL330_FLOW_007
+  - REQ_PL330_FLOW_008
+  - REQ_PL330_FLOW_009
+  - REQ_PL330_FLOW_010
+  - REQ_PL330_FLOW_011
+  - REQ_PL330_FLOW_012
+  - REQ_PL330_FLOW_013
+  - REQ_PL330_FLOW_014
+  - REQ_PL330_FLOW_015
+  - REQ_PL330_FLOW_016
+  - REQ_PL330_FLOW_017
+  - REQ_PL330_FLOW_018
+  - REQ_PL330_FLOW_019
+  - REQ_PL330_FLOW_020
+  - REQ_PL330_FLOW_021
+  decision_refs:
+  - DEC_FLOWCTL_001
+  - DEC_FLOWCTL_002
+  - DEC_FLOWCTL_003
+  - DEC_FLOWCTL_004
+  - DEC_FLOWCTL_005
+  - DEC_FLOWCTL_006
+  - DEC_FLOWCTL_007
+  - DEC_FLOWCTL_008
+  ambiguity_refs: []
+- id: CLAIM_PL330_FSM
+  source: DDI0424A channel/manager thread state model + register summary
+  quote: DDI0424A channel/manager thread state model + register summary
+  summary: PL330 FSM full-feature architectural facts (DDI0424A).
+  status: accepted
+  normalized_meaning: Load-bearing FSM requirements derive from DDI0424A channel/manager thread state model
+    + register summary.
+  affected_layers:
+  - requirements
+  - requirement_atoms
+  - contracts
+  - verification
+  requirement_refs:
+  - REQ_PL330_FSM_001
+  - REQ_PL330_FSM_002
+  - REQ_PL330_FSM_003
+  - REQ_PL330_FSM_004
+  - REQ_PL330_FSM_005
+  - REQ_PL330_FSM_006
+  - REQ_PL330_FSM_007
+  - REQ_PL330_FSM_008
+  - REQ_PL330_FSM_009
+  - REQ_PL330_FSM_010
+  - REQ_PL330_FSM_011
+  - REQ_PL330_FSM_012
+  - REQ_PL330_FSM_013
+  - REQ_PL330_FSM_014
+  - REQ_PL330_FSM_015
+  - REQ_PL330_FSM_016
+  - REQ_PL330_FSM_017
+  - REQ_PL330_FSM_018
+  decision_refs:
+  - DEC_FSM_CHANNEL_COUNT
+  - DEC_FSM_BOOT_FROM_PC
+  - DEC_FSM_SECURITY_TIEOFFS
+  - DEC_FSM_QUEUE_BUSY
+  - DEC_FSM_EVENT_PERIPH_COUNT
+  - DEC_FSM_ARBITRATION
+  - DEC_FSM_AXI_FIFO_CONFIG
+  - DEC_FSM_WATCHDOG
+  - DEC_FSM_TRM_REVISION
+  ambiguity_refs: []
+- id: CLAIM_PL330_IRQ
+  source: DDI0424A events/interrupts (INTEN/INT_EVENT_RIS/INTMIS/INTCLR/irq)
+  quote: DDI0424A events/interrupts (INTEN/INT_EVENT_RIS/INTMIS/INTCLR/irq)
+  summary: PL330 IRQ full-feature architectural facts (DDI0424A).
+  status: accepted
+  normalized_meaning: Load-bearing IRQ requirements derive from DDI0424A events/interrupts (INTEN/INT_EVENT_RIS/INTMIS/INTCLR/irq).
+  affected_layers:
+  - requirements
+  - requirement_atoms
+  - contracts
+  - verification
+  requirement_refs:
+  - REQ_PL330_IRQ_001
+  - REQ_PL330_IRQ_002
+  - REQ_PL330_IRQ_003
+  - REQ_PL330_IRQ_004
+  - REQ_PL330_IRQ_005
+  - REQ_PL330_IRQ_006
+  - REQ_PL330_IRQ_007
+  - REQ_PL330_IRQ_008
+  - REQ_PL330_IRQ_009
+  - REQ_PL330_IRQ_010
+  - REQ_PL330_IRQ_011
+  - REQ_PL330_IRQ_012
+  - REQ_PL330_IRQ_013
+  - REQ_PL330_IRQ_014
+  - REQ_PL330_IRQ_015
+  - REQ_PL330_IRQ_016
+  - REQ_PL330_IRQ_017
+  - REQ_PL330_IRQ_018
+  - REQ_PL330_IRQ_019
+  - REQ_PL330_IRQ_020
+  - REQ_PL330_IRQ_021
+  - REQ_PL330_IRQ_022
+  - REQ_PL330_IRQ_023
+  - REQ_PL330_IRQ_024
+  decision_refs:
+  - DEC_IRQ_001
+  - DEC_IRQ_002
+  - DEC_IRQ_003
+  - DEC_IRQ_004
+  - DEC_IRQ_005
+  - DEC_IRQ_006
+  - DEC_IRQ_007
+  - DEC_IRQ_008
+  ambiguity_refs: []
+- id: CLAIM_PL330_FS
+  source: DDI0424A fault model (FSRD/FSRC/FTRn) + TrustZone security
+  quote: DDI0424A fault model (FSRD/FSRC/FTRn) + TrustZone security
+  summary: PL330 FS full-feature architectural facts (DDI0424A).
+  status: accepted
+  normalized_meaning: Load-bearing FS requirements derive from DDI0424A fault model (FSRD/FSRC/FTRn) + TrustZone
+    security.
+  affected_layers:
+  - requirements
+  - requirement_atoms
+  - contracts
+  - verification
+  requirement_refs:
+  - REQ_PL330_FS_001
+  - REQ_PL330_FS_002
+  - REQ_PL330_FS_003
+  - REQ_PL330_FS_004
+  - REQ_PL330_FS_005
+  - REQ_PL330_FS_006
+  - REQ_PL330_FS_007
+  - REQ_PL330_FS_008
+  - REQ_PL330_FS_009
+  - REQ_PL330_FS_010
+  - REQ_PL330_FS_011
+  - REQ_PL330_FS_012
+  - REQ_PL330_FS_013
+  - REQ_PL330_FS_014
+  - REQ_PL330_FS_015
+  - REQ_PL330_FS_016
+  - REQ_PL330_FS_017
+  - REQ_PL330_FS_018
+  - REQ_PL330_FS_019
+  - REQ_PL330_FS_020
+  decision_refs:
+  - DEC_FAULTSEC_001
+  - DEC_FAULTSEC_002
+  - DEC_FAULTSEC_003
+  - DEC_FAULTSEC_004
+  - DEC_FAULTSEC_005
+  - DEC_FAULTSEC_006
+  - DEC_FAULTSEC_007
+  - DEC_FAULTSEC_008
+  - DEC_FAULTSEC_009
+  ambiguity_refs: []
+- id: CLAIM_PL330_ISA
+  source: ARM PL330 TRM DDI0424A Ch.4 Instruction Set
+  quote: ARM PL330 TRM DDI0424A Ch.4 Instruction Set
+  summary: PL330 ISA full-feature architectural facts (DDI0424A).
+  status: accepted
+  normalized_meaning: Load-bearing ISA requirements derive from ARM PL330 TRM DDI0424A Ch.4 Instruction Set.
+  affected_layers:
+  - requirements
+  - requirement_atoms
+  - contracts
+  - verification
+  requirement_refs:
+  - REQ_PL330_ISA_001
+  - REQ_PL330_ISA_002
+  - REQ_PL330_ISA_003
+  - REQ_PL330_ISA_004
+  - REQ_PL330_ISA_005
+  - REQ_PL330_ISA_006
+  - REQ_PL330_ISA_007
+  - REQ_PL330_ISA_008
+  - REQ_PL330_ISA_009
+  - REQ_PL330_ISA_010
+  - REQ_PL330_ISA_011
+  - REQ_PL330_ISA_012
+  - REQ_PL330_ISA_013
+  - REQ_PL330_ISA_014
+  - REQ_PL330_ISA_015
+  - REQ_PL330_ISA_016
+  - REQ_PL330_ISA_017
+  - REQ_PL330_ISA_018
+  - REQ_PL330_ISA_019
+  - REQ_PL330_ISA_020
+  - REQ_PL330_ISA_021
+  decision_refs:
+  - DEC_ISA_001
+  - DEC_ISA_002
+  - DEC_ISA_003
+  - DEC_ISA_004
+  - DEC_ISA_005
+  - DEC_ISA_006
+  - DEC_ISA_007
+  - DEC_ISA_008
+  - DEC_ISA_009
+  ambiguity_refs: []
+- id: CLAIM_PL330_AXI
+  source: DDI0424A AXI master + CCR transfer; AMBA AXI IHI0022
+  quote: DDI0424A AXI master + CCR transfer; AMBA AXI IHI0022
+  summary: PL330 AXI full-feature architectural facts (DDI0424A).
+  status: accepted
+  normalized_meaning: Load-bearing AXI requirements derive from DDI0424A AXI master + CCR transfer; AMBA AXI
+    IHI0022.
+  affected_layers:
+  - requirements
+  - requirement_atoms
+  - contracts
+  - verification
+  requirement_refs:
+  - REQ_PL330_AXI_0001
+  - REQ_PL330_AXI_0002
+  - REQ_PL330_AXI_0003
+  - REQ_PL330_AXI_0004
+  - REQ_PL330_AXI_0005
+  - REQ_PL330_AXI_0006
+  - REQ_PL330_AXI_0007
+  - REQ_PL330_AXI_0008
+  - REQ_PL330_AXI_0009
+  - REQ_PL330_AXI_0010
+  - REQ_PL330_AXI_0011
+  - REQ_PL330_AXI_0012
+  - REQ_PL330_AXI_0013
+  - REQ_PL330_AXI_0014
+  - REQ_PL330_AXI_0015
+  - REQ_PL330_AXI_0016
+  - REQ_PL330_AXI_0017
+  - REQ_PL330_AXI_0018
+  - REQ_PL330_AXI_0019
+  - REQ_PL330_AXI_0020
+  - REQ_PL330_AXI_0021
+  - REQ_PL330_AXI_0022
+  - REQ_PL330_AXI_0023
+  - REQ_PL330_AXI_0024
+  - REQ_PL330_AXI_0025
+  - REQ_PL330_AXI_0026
+  - REQ_PL330_AXI_0027
+  - REQ_PL330_AXI_0028
+  - REQ_PL330_AXI_0029
+  - REQ_PL330_AXI_0030
+  decision_refs:
+  - DEC_AXI_0001
+  - DEC_AXI_0002
+  - DEC_AXI_0003
+  - DEC_AXI_0004
+  - DEC_AXI_0005
+  - DEC_AXI_0006
+  - DEC_AXI_0007
+  - DEC_AXI_0008
+  - DEC_AXI_0009
+  - DEC_AXI_0010
+  - DEC_AXI_0011
+  ambiguity_refs: []
+- id: CLAIM_PL330_REG
+  source: DDI0424A programmer model + CR0-CR4/CRD config + DBG instruction issue
+  quote: DDI0424A programmer model + CR0-CR4/CRD config + DBG instruction issue
+  summary: PL330 REG full-feature architectural facts (DDI0424A).
+  status: accepted
+  normalized_meaning: Load-bearing REG requirements derive from DDI0424A programmer model + CR0-CR4/CRD config
+    + DBG instruction issue.
+  affected_layers:
+  - requirements
+  - requirement_atoms
+  - contracts
+  - verification
+  requirement_refs:
+  - REQ_PL330_REG_001
+  - REQ_PL330_REG_002
+  - REQ_PL330_REG_003
+  - REQ_PL330_REG_004
+  - REQ_PL330_REG_005
+  - REQ_PL330_REG_006
+  - REQ_PL330_REG_007
+  - REQ_PL330_REG_008
+  - REQ_PL330_REG_009
+  - REQ_PL330_REG_010
+  - REQ_PL330_REG_011
+  - REQ_PL330_REG_012
+  - REQ_PL330_REG_013
+  - REQ_PL330_REG_014
+  - REQ_PL330_REG_015
+  - REQ_PL330_REG_016
+  - REQ_PL330_REG_017
+  - REQ_PL330_REG_018
+  - REQ_PL330_REG_019
+  - REQ_PL330_REG_020
+  - REQ_PL330_REG_021
+  - REQ_PL330_REG_022
+  - REQ_PL330_REG_023
+  - REQ_PL330_REG_024
+  - REQ_PL330_REG_025
+  - REQ_PL330_REG_026
+  - REQ_PL330_REG_027
+  - REQ_PL330_REG_028
+  - REQ_PL330_REG_029
+  - REQ_PL330_REG_030
+  decision_refs:
+  - DEC_REGS_001
+  - DEC_REGS_002
+  - DEC_REGS_003
+  - DEC_REGS_004
+  - DEC_REGS_005
+  - DEC_REGS_006
+  - DEC_REGS_007
+  - DEC_REGS_008
+  - DEC_REGS_009
+  - DEC_REGS_010
+  - DEC_REGS_011
+  - DEC_REGS_012
+  - DEC_REGS_013
+  - DEC_REGS_014
+  - DEC_REGS_015
+  ambiguity_refs: []

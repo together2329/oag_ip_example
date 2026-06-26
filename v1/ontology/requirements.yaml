@@ -1,0 +1,2811 @@
+schema: ontology_requirements.v1
+ip: pl330_mem2mem_channel
+requirements:
+- id: REQ_PL330_FLOW_001
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: &id001
+  - DEC_FLOWCTL_001
+  - DEC_FLOWCTL_002
+  - DEC_FLOWCTL_003
+  - DEC_FLOWCTL_004
+  - DEC_FLOWCTL_005
+  - DEC_FLOWCTL_006
+  - DEC_FLOWCTL_007
+  - DEC_FLOWCTL_008
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC SHALL provide a peripheral request flow-control interface. CR0.periph_req[0] SHALL read 1,
+    indicating that num_periph_req+1 peripheral request interfaces are present. Each peripheral request interface
+    SHALL consist of a peripheral->DMAC request channel (signal prefix dr) and a DMAC->peripheral acknowledge
+    channel (signal prefix da).
+- id: REQ_PL330_FLOW_002
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: structural
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC SHALL implement num_periph_req+1 = 32 peripheral request interfaces. CR0.num_periph_req[16:12]
+    SHALL read b11111 (decimal 31). The peripheral[4:0] immediate field of DMAWFP/DMALDP/DMASTP/DMAFLUSHP
+    SHALL address interfaces 0 through 31 inclusive.
+- id: REQ_PL330_FLOW_003
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: On each peripheral request interface x, drvalid_x SHALL be an input from the peripheral. When drvalid_x=0
+    no request control information is available. When drvalid_x=1, drtype_x[1:0] and drlast_x SHALL contain
+    valid information and SHALL be sampled together by the DMAC.
+- id: REQ_PL330_FLOW_004
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: On each peripheral request interface x, drready_x SHALL be an output to the peripheral indicating
+    DMAC readiness to accept the request information on drtype_x[1:0] and drlast_x. A request transfer SHALL
+    be considered complete on an aclk rising edge where drvalid_x=1 and drready_x=1.
+- id: REQ_PL330_FLOW_005
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'drtype_x[1:0] SHALL be decoded by the DMAC as: b00 = single-level request; b01 = burst-level request;
+    b10 = flush acknowledge (peripheral acknowledging a DMAC-requested flush); b11 = reserved. drtype values
+    SHALL be interpreted as level (not edge) requests.'
+- id: REQ_PL330_FLOW_006
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: drlast_x SHALL be an input from the peripheral where 0 = last data request not in progress and 1 =
+    last data request in progress. The DMAC SHALL use drlast_x only when drtype_x[1:0] is b00 (single) or
+    b01 (burst), and SHALL ignore drlast_x when drtype_x[1:0] is b10 (flush acknowledge) or b11 (reserved).
+- id: REQ_PL330_FLOW_007
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: On each peripheral request interface x, davalid_x SHALL be an output to the peripheral where davalid_x=1
+    indicates datype_x[1:0] is valid, and daready_x SHALL be an input from the peripheral indicating peripheral
+    readiness. An acknowledge transfer SHALL be considered complete on an aclk rising edge where davalid_x=1
+    and daready_x=1.
+- id: REQ_PL330_FLOW_008
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'datype_x[1:0] SHALL be driven by the DMAC and decoded as: b00 = single DMA transfer complete; b01
+    = burst DMA transfer complete; b10 = DMAC requesting the peripheral to perform a flush; b11 = reserved
+    (SHALL NOT be driven). datype b00/b01 SHALL be driven by DMALDP/DMASTP completion and datype b10 by DMAFLUSHP
+    or internal burst-to-single fallback flush.'
+- id: REQ_PL330_FLOW_009
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The dr request channel SHALL obey AXI-style stability rules: (1) drvalid_x MAY change LOW->HIGH on
+    any aclk cycle but SHALL change HIGH->LOW only in a cycle where drready_x=1; (2) drtype_x[1:0] SHALL change
+    only when drready_x=1 or drvalid_x=0; (3) drlast_x SHALL change only when drready_x=1 or drvalid_x=0.
+    All dr-channel signal transitions SHALL occur only on aclk edges. These rules apply while the bound channel
+    thread is active (not Stopped).'
+- id: REQ_PL330_FLOW_010
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The da acknowledge channel SHALL obey AXI-style stability rules: (4) davalid_x MAY change LOW->HIGH
+    on any aclk cycle but SHALL change HIGH->LOW only in a cycle where daready_x=1; (5) datype_x[1:0] SHALL
+    change only when daready_x=1 or davalid_x=0. All da-channel signal transitions SHALL occur only on aclk
+    edges.'
+- id: REQ_PL330_FLOW_011
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC SHALL implement DMAWFP<S|B|P> <peripheral> (opcode 0x30, opmask 0xFC). DMAWFP SHALL halt
+    the executing channel thread until the addressed peripheral request interface signals a DMA request on
+    its dr channel, and SHALL latch request_flag for the channel. DMAWFPS (bs=0,p=0) SHALL set request_flag=Single
+    and resume after either a single OR a burst request. DMAWFPB (bs=1,p=0) SHALL set request_flag=Burst and
+    resume only after a burst request, ignoring single requests. DMAWFPP (bs=0,p=1) SHALL set request_flag=Single
+    on a single request or Burst on a burst request, following the actual drtype. The peripheral[4:0] immediate
+    SHALL select the interface (0-31).
+- id: REQ_PL330_FLOW_012
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: request_flag SHALL be a per-channel state element set only by DMAWFP. DMALDS/DMALDPS SHALL perform
+    their load only when request_flag=Single (else execute as DMANOP); DMALDB/DMALDPB SHALL perform their
+    load only when request_flag=Burst (else DMANOP); DMASTPS SHALL perform its store only when request_flag=Single
+    (else DMANOP); DMASTPB SHALL perform its store only when request_flag=Burst (else DMANOP). Plain DMALD/DMAST
+    (no S/B request_flag conditioning) SHALL always execute.
+- id: REQ_PL330_FLOW_013
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC SHALL implement DMALDP<S|B> <peripheral> (opcode 0x25, opmask 0xFD). DMALDP SHALL perform
+    a request_flag-conditional DMA load into the MFIFO and, after the last data item of the transfer, SHALL
+    update datype_x[1:0] on the da channel to acknowledge completion (b00 single complete for the S form,
+    b01 burst complete for the B form) to the addressed peripheral. DMALDPS (bs=0) SHALL load via a single
+    transfer when request_flag=Single (DMANOP if Burst); DMALDPB (bs=1) SHALL load via a burst transfer when
+    request_flag=Burst (DMANOP if Single). peripheral[4:0] selects the interface.
+- id: REQ_PL330_FLOW_014
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC SHALL implement DMASTP<S|B> <peripheral> (opcode 0x29, opmask 0xFD). DMASTP SHALL store data
+    from the MFIFO to the destination and, after the store completes and the buffered write response is received,
+    SHALL update datype_x[1:0] to acknowledge completion to the addressed peripheral. DMASTPS (bs=0) SHALL
+    perform a single store when request_flag=Single, forcing AXI burst length 1 (AWLEN=0) regardless of CCRn
+    dst_burst_len (DMANOP if Burst). DMASTPB (bs=1) SHALL perform the store when request_flag=Burst, and SHALL
+    commence the burst only when the MFIFO holds all data for the burst (DMANOP if Single).
+- id: REQ_PL330_FLOW_015
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC SHALL implement DMAFLUSHP <peripheral> (opcode 0x35, opmask 0xFF). DMAFLUSHP SHALL clear
+    the DMAC internal state describing the addressed peripheral's request/level contents and SHALL issue a
+    flush request to the peripheral by driving datype_x[1:0]=b10 with davalid_x. The peripheral SHALL acknowledge
+    by driving drtype_x[1:0]=b10 with drvalid_x, causing the peripheral to re-send its current level status.
+    DMAFLUSHP SHALL be a channel-thread-only instruction.
+- id: REQ_PL330_FLOW_016
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: When the DMAC services a burst-level request (drtype b01) but the MFIFO holds insufficient data to
+    generate the full burst, the DMAC SHALL complete the request using single transfers, issuing one single-complete
+    acknowledge (datype b00) per single transfer, and SHALL then issue a flush request (datype b10) which
+    the peripheral acknowledges (drtype b10) to realign peripheral request state. The number of transfers
+    actually performed SHALL be governed by CCRn and MFIFO contents, not by the dr/da handshake.
+- id: REQ_PL330_FLOW_017
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'Channel-to-peripheral binding SHALL be dynamic: the peripheral[4:0] field programmed by DMAWFP SHALL
+    associate the addressed peripheral request interface with the executing DMA channel. The amount of data
+    transferred per accepted request SHALL be determined by CCRn (src_burst_len/dst_burst_len and burst size),
+    independent of the dr/da handshake which paces only WHEN a transfer occurs.'
+- id: REQ_PL330_FLOW_018
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: Each peripheral request interface x SHALL have a boot-time security assignment via tie-off boot_periph_ns[x],
+    fixed until aresetn deassertion. CR4.PNS SHALL report, per interface, the Non-secure status of each peripheral
+    request interface. A channel thread executing in the Non-secure state that executes DMAWFP, DMALDP, DMASTP,
+    or DMAFLUSHP addressing an interface configured as Secure SHALL cause the DMAC to abort the channel thread.
+- id: REQ_PL330_FLOW_019
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: structural
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: Each peripheral request interface SHALL provide a request FIFO whose depth equals the configured number
+    of simultaneous active (outstanding) requests for that interface. The DMAC SHALL accept and track up to
+    that configured number of outstanding peripheral-level requests per interface without losing or coalescing
+    distinct level requests.
+- id: REQ_PL330_FLOW_020
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: error_negative
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: A DMAWFP/DMALDP/DMASTP/DMAFLUSHP instruction whose peripheral[4:0] immediate addresses an interface
+    index greater than num_periph_req (i.e. >= 32 when 32 interfaces are configured, or outside the configured
+    range) SHALL be treated as an instruction abort and SHALL NOT initiate any dr/da handshake activity.
+- id: REQ_PL330_FLOW_021
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FLOW
+  decision_refs: *id001
+  status: locked
+  requirement_type: error_negative
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: drtype_x[1:0]=b11 (reserved) and datype_x[1:0]=b11 (reserved) SHALL NOT be relied upon as valid requests
+    or acknowledges. If the peripheral asserts drvalid_x with drtype_x=b11, the DMAC SHALL NOT treat it as
+    a single, burst, or flush-acknowledge request; the DMAC SHALL NOT drive datype_x=b11.
+- id: REQ_PL330_FSM_001
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: &id002
+  - DEC_FSM_CHANNEL_COUNT
+  - DEC_FSM_BOOT_FROM_PC
+  - DEC_FSM_SECURITY_TIEOFFS
+  - DEC_FSM_QUEUE_BUSY
+  - DEC_FSM_EVENT_PERIPH_COUNT
+  - DEC_FSM_ARBITRATION
+  - DEC_FSM_AXI_FIFO_CONFIG
+  - DEC_FSM_WATCHDOG
+  - DEC_FSM_TRM_REVISION
+  status: locked
+  requirement_type: structural
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC shall instantiate one independent finite state machine per thread, comprising exactly one
+    DMA manager thread FSM and one DMA channel thread FSM for each of the 8 configured DMA channels (DEC_FSM_CHANNEL_COUNT=8
+    full-feature). Manager and channel FSMs are distinct FSM kinds with distinct legal-state sets.
+- id: REQ_PL330_FSM_002
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The DMA channel thread FSM shall implement the full channel state set with the CSn channel_status[3:0]
+    encoding: Stopped=b0000, Executing=b0001, Cache miss=b0010, Updating PC=b0011, Waiting for event=b0100,
+    At barrier=b0101, Queue busy=b0110, Waiting for peripheral=b0111, Killing=b1000, Completing=b1001, Faulting
+    completing=b1110, Faulting=b1111; codes b1010..b1101 are reserved and shall not be entered. Full-feature
+    scope models all 12 encodings including Queue busy (per DEC_FSM_QUEUE_BUSY=modeled).'
+- id: REQ_PL330_FSM_003
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The DMA manager thread FSM shall implement only the manager-legal state subset with the DSR DMA_status[3:0]
+    encoding: Stopped=b0000, Executing=b0001, Cache miss=b0010, Updating PC=b0011, Waiting for event=b0100,
+    Faulting=b1111; encodings b0101..b1110 are reserved for the manager. The channel-only states (At barrier,
+    Queue busy, Waiting for peripheral, Killing, Completing, Faulting completing) shall never be entered by
+    the manager FSM.'
+- id: REQ_PL330_FSM_004
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: reset
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'On exit from reset the DMAC shall set every configured DMA channel thread FSM to the Stopped state
+    (CSn channel_status=b0000, CSn reset value 0x0, CNS=0/Secure). The manager thread FSM post-reset state
+    shall be determined by the boot_from_pc tie-off (DEC_FSM_BOOT_FROM_PC): LOW -> manager enters Stopped
+    (DSR=0x0); HIGH -> manager enters Executing fetching from a tied-off boot PC.'
+- id: REQ_PL330_FSM_005
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: In the Stopped state a thread shall hold an invalid PC and shall not fetch instructions. A manager
+    thread shall leave Stopped to Executing only via a debug-issued instruction (DBGINST0/DBGINST1 + DBGCMD).
+    A channel thread shall leave Stopped to Executing only when the DMA manager executes DMAGO targeting that
+    channel while it is Stopped.
+- id: REQ_PL330_FSM_006
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'Executing shall be the hub state with valid PC and the thread shall be included in channel arbitration.
+    The channel FSM shall support all documented outgoing transitions from Executing: ->Stopped (manager DMAEND),
+    ->Cache miss (I-cache miss), ->Updating PC (PC calculation), ->Waiting for event (DMAWFE), ->At barrier
+    (DMARMB/DMAWMB/DMAFLUSHP or MFIFO/internal update), ->Waiting for peripheral (DMAWFP), ->Killing (DMAKILL),
+    ->Faulting completing (AXI error mid-transfer, channel only), ->Faulting (AXI error on fetch OR undefined/invalid-operand
+    instruction), ->Completing (channel DMAEND).'
+- id: REQ_PL330_FSM_007
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'Cache miss and Updating PC shall be transient stall states that unconditionally return to Executing:
+    Cache miss returns to Executing after the cache line fill completes; Updating PC returns to Executing
+    after the DMAC computes the next access PC. No other exit from these two states is permitted except a
+    fault on the in-progress access (AXI error / undefined instruction -> Faulting per REQ_PL330_FSM_013).'
+- id: REQ_PL330_FSM_008
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'Waiting for event, At barrier, and Waiting for peripheral shall be wait/stall states that return
+    to Executing on their release condition: Waiting for event returns on a matching DMASEV/event (event index
+    in CSn/DSR Wakeup[8:4]); At barrier returns when the awaited AXI transactions complete; Waiting for peripheral
+    returns when the peripheral provides the requested data (peripheral index in CSn Wakeup[8:4], with dmawfp_periph/dmawfp_b_ns
+    recording the DMAWFP operand form). At barrier and Waiting for peripheral are channel-only states.'
+- id: REQ_PL330_FSM_009
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMAGO (manager-only) targeting a Stopped channel shall, in order: (1) load the channel program counter
+    (CPCn) from the 32-bit immediate program address, (2) set the channel CNS security bit from the ns operand
+    per the security rule (REQ_PL330_FSM_014), (3) transition the channel FSM Stopped->Executing. DMAGO issued
+    against a channel that is not Stopped, or against a channel number not present in the configuration, shall
+    abort the DMA manager thread (precise abort -> manager Faulting).'
+- id: REQ_PL330_FSM_010
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMAEND shall complete a thread. On a channel: after all outstanding DMA transfers drain the channel
+    passes through Completing then to Stopped; if the channel was previously suspended due to abort (Faulting),
+    DMAEND moves it directly to Stopped. On the manager: Executing->Stopped. In all cases DMAEND shall flush
+    the MFIFO and invalidate all cache entries for that thread. DMAEND is valid for both manager and channel
+    threads.'
+- id: REQ_PL330_FSM_011
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMAKILL shall immediately terminate a thread and is debug/host-issued only (DBGINST0 + DBGCMD), never
+    part of a channel program. On a channel: enter Killing, wait for AXI transactions whose ID equals the
+    channel number to complete, invalidate all channel cache entries, remove all channel MFIFO/read-buffer-queue/write-buffer-queue
+    entries, then move the channel to Stopped. On the manager: invalidate all manager cache entries then move
+    to Stopped (no Killing intermediate).'
+- id: REQ_PL330_FSM_012
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: Killing and Completing shall be channel-only drain states whose terminal target is Stopped, reached
+    after the AXI interface signals outstanding load/store transactions complete. Killing is entered from
+    DMAKILL; Completing is entered from a channel DMAEND. Faulting completing shall be a channel-only drain
+    state entered on a transfer-time AXI error that, after outstanding transactions drain, transitions to
+    Faulting.
+- id: REQ_PL330_FSM_013
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'Fault entry shall follow two paths: (a) an AXI bus error during a DMA transfer drives a channel to
+    Faulting completing then Faulting (channel only); (b) an AXI bus error during instruction fetch, or execution
+    of an undefined/invalid-operand instruction, drives any thread directly to Faulting. The fault cause shall
+    be recorded in FSM(0x030)/FSC(0x034) (faulting-thread bitmap) and FTM(0x038)/FTCn(0x040+0x4n) (fault-type
+    bits undef_instr[0], operand_invalid[1], dmago_err[4], mgr_evnt_err[5]), and the DMAC shall assert irq_abort.'
+- id: REQ_PL330_FSM_014
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'Faulting shall be an indefinite stall: a faulting thread shall remain in Faulting until a debug-issued
+    DMAEND or DMAKILL (via DBGCMD) moves it to Stopped; no autonomous exit from Faulting is permitted. The
+    security-driven manager fault path shall hold: a Non-secure manager executing DMAGO with ns=0 (attempting
+    to create a Secure channel) shall NOT start the channel, shall execute a NOP, shall set FSM and FTM.dmago_err[4],
+    and shall move the manager to Faulting; a Non-secure manager DMAWFE on a secure event or DMASEV creating
+    a secure event shall set FTM.mgr_evnt_err[5] and move the manager to Faulting.'
+- id: REQ_PL330_FSM_015
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: structural
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The DMAC shall maintain a per-thread program counter: one channel program counter CPCn (offsets 0x104+0x8n,
+    CPC0..CPC7 for 8 channels) per channel and one DMA-manager program counter (DPC). The CPCn shall be loaded
+    by DMAGO and shall advance as the channel fetches/executes; it shall hold an invalid value while the channel
+    is Stopped.'
+- id: REQ_PL330_FSM_016
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC shall execute all 8 channel threads concurrently and shall arbitrate instruction issue between
+    active (Executing-eligible) channel threads and the manager thread using round-robin arbitration (DEC_FSM_ARBITRATION=round_robin),
+    so that no single active thread can be starved indefinitely. A thread is arbitration-eligible only while
+    in Executing; stalled/wait/drain states do not consume arbitration slots.
+- id: REQ_PL330_FSM_017
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'External host control of any FSM shall be possible only through the debug instruction path: the host
+    writes DBGINST0 (Debug thread bit 0=manager/1=channel plus opcode bytes), writes DBGINST1 (32-bit program
+    address for DMAGO), polls DBGSTATUS.dbgstatus until 0 (idle), then writes 0 to DBGCMD to execute the held
+    instruction; the DMAC sets dbgstatus=1 while executing and clears it to 0 on completion. The APB-issuable
+    real-time instruction subset shall be exactly {DMAGO, DMASEV, DMAKILL}, and the security-correct (secure
+    vs non-secure) APB interface must be used or the instruction is ignored.'
+- id: REQ_PL330_FSM_018
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FSM
+  decision_refs: *id002
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The CSn[21] CNS channel non-secure bit shall be programmed by the DMAGO ns operand and shall be observable
+    only when the channel is not Stopped (CNS=0 Secure, CNS=1 Non-secure). The DSR[9] DNS manager security
+    bit shall reflect the boot_manager_ns tie-off (DEC_FSM_SECURITY_TIEOFFS). CSn[15] dmawfp_periph and CSn[14]
+    dmawfp_b_ns shall record the last DMAWFP operand form (p set, and s vs b).
+- id: REQ_PL330_IRQ_001
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: &id003
+  - DEC_IRQ_001
+  - DEC_IRQ_002
+  - DEC_IRQ_003
+  - DEC_IRQ_004
+  - DEC_IRQ_005
+  - DEC_IRQ_006
+  - DEC_IRQ_007
+  - DEC_IRQ_008
+  status: locked
+  requirement_type: structural
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC shall provide an event/interrupt subsystem comprising 32 logical event slots (event[31:0])
+    with a configured active interrupt-output width of 32 (irq[31:0]) corresponding to CR0.num_events = b11111
+    (32 outputs). All event/interrupt control and status registers (INTEN, ES, INTSTATUS, INTCLR) shall be
+    32 bits wide regardless of the configured count.
+- id: REQ_PL330_IRQ_002
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: CR0.num_events [21:17] shall be a read-only field whose value reflects the configured number of interrupt
+    outputs encoded as (field_value + 1); for the full-feature configuration it shall read b11111 indicating
+    32 interrupt outputs irq[31:0]. CR0 shall be RO and RAZ to non-secure accesses when the manager thread
+    is secure.
+- id: REQ_PL330_IRQ_003
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMASEV <event_num> instruction shall accept a 5-bit immediate event_num in the range 0..31 and
+    shall be executable by both DMA manager threads and DMA channel threads.
+- id: REQ_PL330_IRQ_004
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: When DMASEV is executed for event N and INTEN[N]=0, the DMAC shall broadcast event N to all threads
+    (event mode) and shall NOT assert irq[N].
+- id: REQ_PL330_IRQ_005
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: When DMASEV is executed for event N and INTEN[N]=1, the DMAC shall set the interrupt output irq[N]
+    HIGH (interrupt mode) and shall NOT broadcast event N to threads.
+- id: REQ_PL330_IRQ_006
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: error_negative
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: For an event_num selected by DMASEV (or DMAWFE) that is not available in the configured num_events
+    range, the DMAC shall abort the executing thread (move it to Faulting/Faulting completing) and shall not
+    signal the unavailable event or interrupt. In the full-feature 32-event configuration all event_num values
+    0..31 are available, so no event_num shall be treated as out-of-range.
+- id: REQ_PL330_IRQ_007
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAWFE <event_num> instruction shall stall the executing thread until the named event N occurs
+    (is signalled by a DMASEV for event N in event mode), then unstall the thread.
+- id: REQ_PL330_IRQ_008
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: Multiple threads may concurrently DMAWFE on the same event number N; when a single DMASEV N (event
+    mode) fires, all threads waiting on event N shall be unstalled together.
+- id: REQ_PL330_IRQ_009
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: temporal
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'In event mode, an event shall be a single-clock-cycle pulse: the DMAC shall clear event N one clock
+    cycle after DMASEV executes. The event shall persist longer than one cycle only while at least one thread
+    is already waiting (pre-armed) on event N; a DMAWFE N issued after the event window shall miss the event.'
+- id: REQ_PL330_IRQ_010
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: INTEN (offset 0x020) shall be a R/W register, reset value 0x0, secure-only (RAZ to non-secure accesses
+    when the manager thread is secure), with field event_irq_select[31:0] where bit N selects event mode (0)
+    or interrupt mode (1) for event N. At reset all events shall default to event-broadcast mode.
+- id: REQ_PL330_IRQ_011
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'ES (Event Status Register, offset 0x024, alias INT_EVENT_RIS raw status) shall be RO, RAZ non-secure,
+    reset 0x0, field DMASEV_active[31:0]: bit N=1 when event N is active (event mode) or irq[N] is HIGH (interrupt
+    mode); bit N=0 otherwise. This is the raw combined event+interrupt status.'
+- id: REQ_PL330_IRQ_012
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'INTSTATUS (Interrupt Status Register, offset 0x028, alias INTMIS masked status) shall be RO, RAZ
+    non-secure, reset 0x0, field irq_status[31:0]: bit N=1 only when irq[N] is HIGH (i.e. INTEN[N]=1 and an
+    interrupt is pending); bit N shall be 0 whenever INTEN[N]=0 (event mode). INTSTATUS shall be the masked
+    view that reflects only interrupt-mode events.'
+- id: REQ_PL330_IRQ_013
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'INTCLR (Interrupt Clear Register, offset 0x02C) shall be WO, RAZ non-secure, reset 0x0, field irq_clr[31:0],
+    write-1-to-clear: writing bit N=1 shall set irq[N] LOW if INTEN[N]=1 (interrupt mode), otherwise irq[N]
+    shall be unchanged; writing bit N=0 shall leave irq[N] unchanged.'
+- id: REQ_PL330_IRQ_014
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'Executing a DMAWFE for event N shall NOT clear an interrupt: when INTEN[N]=1, only an INTCLR write
+    to bit N shall deassert irq[N]. Conversely, in event mode the event N status shall be cleared by a consuming
+    DMAWFE (or by the one-cycle auto-clear), not by INTCLR.'
+- id: REQ_PL330_IRQ_015
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The irq[31:0] outputs shall be active-HIGH, level-sensitive interrupt outputs to the processor. irq[N]
+    shall be set HIGH by DMASEV N when INTEN[N]=1 and shall be held HIGH (level) until cleared by an INTCLR
+    write to bit N.
+- id: REQ_PL330_IRQ_016
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: irq_abort shall be a single active-HIGH, level-sensitive output, separate from irq[31:0], set HIGH
+    when any thread (DMA manager or any DMA channel) enters Faulting or Faulting completing state, held HIGH
+    while any thread remains in those states, and set LOW only when no thread is in a faulting state.
+- id: REQ_PL330_IRQ_017
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: On a DMA channel abort the channel shall move to Faulting completing then Faulting state, setting
+    FSC bit for that channel and asserting irq_abort; on a DMA manager abort the manager shall move to Faulting,
+    setting FSM[0] and asserting irq_abort. Fault recovery (clearing the faulting state and thereby deasserting
+    irq_abort) shall be performed only by issuing DMAKILL to the thread via DBGINST0/DBGCMD.
+- id: REQ_PL330_IRQ_018
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: FSM (Fault Status DMA Manager, 0x030) shall be RO, RAZ non-secure, reset 0x0, with fs_mgr[0]=1 when
+    the manager is in Faulting state ([31:1] reserved). FSC (Fault Status DMA Channel, 0x034) shall be RO,
+    RAZ non-secure, reset 0x0, with fault_status[7:0] where bit N=1 when channel N is in Faulting/Faulting
+    completing state ([31:8] reserved); the active fault_status width shall track the configured channel count
+    (8 channels in full feature, FSC[7:0]).
+- id: REQ_PL330_IRQ_019
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: FTM (Fault Type DMA Manager, 0x038) shall be RO, RAZ non-secure, reset 0x0, encoding manager fault
+    cause including bit[0] undef_instr, bit[1] operand_invalid, bit[4] dmago_err, bit[5] mgr_evnt_err, bit[16]
+    instr_fetch_err, bit[30] dbg_instr. FTC0..FTC7 (0x040..0x05C, one per implemented channel) shall be RO,
+    RAZ non-secure, reset 0x0, each encoding the per-channel fault cause. The full-feature configuration shall
+    implement all 8 FTCn registers FTC0..FTC7.
+- id: REQ_PL330_IRQ_020
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: error_negative
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: FTM.mgr_evnt_err (bit[5]) shall be set to 1 when a Non-secure DMA manager thread attempts DMAWFE to
+    wait for a secure event or DMASEV to create a secure event/interrupt, and this event-security violation
+    shall cause a manager abort and assert irq_abort. The secure/non-secure partition of events shall follow
+    the locked event security configuration (DEC_IRQ_005).
+- id: REQ_PL330_IRQ_021
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: ES bit N shall be cleared in event mode (INTEN[N]=0) when a DMAWFE for event N executes (or by the
+    one-cycle auto-clear if no waiter), and in interrupt mode (INTEN[N]=1) when INTCLR bit N is written. ES
+    shall reflect the union of active event status and active irq status per bit.
+- id: REQ_PL330_IRQ_022
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: Changing INTEN[N] shall steer subsequent DMASEV N behavior; the mode in effect at the time DMASEV
+    N executes shall determine whether the action is an event broadcast or an irq[N] assertion. A pending
+    interrupt-mode irq[N] shall not be deasserted merely by changing INTEN[N] to event mode; it shall remain
+    until cleared by INTCLR.
+- id: REQ_PL330_IRQ_023
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: INTEN, ES, INTSTATUS, INTCLR, FSM, FSC, FTM, and FTC0..FTC7 shall all return zero (RAZ) on non-secure
+    APB accesses while the manager thread is secure, preserving the TrustZone access partition of the event/interrupt
+    subsystem.
+- id: REQ_PL330_IRQ_024
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_IRQ
+  decision_refs: *id003
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: irq[31:0] and irq_abort shall be sourced as level-held outputs in the DMAC (APB/core) clock domain;
+    any synchronization to a consuming interrupt-controller clock domain is the integrator's responsibility.
+    The DMAC shall present glitch-free level transitions on these outputs within its own clock domain.
+- id: REQ_PL330_FS_001
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: &id004
+  - DEC_FAULTSEC_001
+  - DEC_FAULTSEC_002
+  - DEC_FAULTSEC_003
+  - DEC_FAULTSEC_004
+  - DEC_FAULTSEC_005
+  - DEC_FAULTSEC_006
+  - DEC_FAULTSEC_007
+  - DEC_FAULTSEC_008
+  - DEC_FAULTSEC_009
+  status: locked
+  requirement_type: functional
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The PL330 SHALL maintain an independent TrustZone security state (Secure or Non-secure) for the DMA
+    manager thread and for each implemented DMA channel thread. The manager security state SHALL be reported
+    read-only in DSR.DNS (bit[9]: 0=Secure, 1=Non-secure) and each channel''s security state SHALL be reported
+    read-only in CSRn.CNS (bit[21]: 0=Secure, 1=Non-secure).'
+- id: REQ_PL330_FS_002
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DSR (Operational Base + 0x000) SHALL expose DMA_STATUS in bits[3:0], WAKEUP_EVENT in bits[8:4],
+    and DNS in bit[9], all read-only. DMA_STATUS SHALL encode manager thread state with fixed encodings Stopped=0x0,
+    Executing=0x1, Cache miss=0x2, Updating PC=0x3, Waiting-for-event=0x4, Completing=0x9, Faulting=0xF.
+- id: REQ_PL330_FS_003
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: Each CSRn (Operational Base + 0x100 + n*0x08) SHALL expose CHANNEL_STATUS in bits[3:0], WAKEUP_NUMBER
+    in bits[8:4], WFP burst/single fields in bits[15:14], and CNS in bit[21], all read-only. CHANNEL_STATUS
+    SHALL use fixed encodings Stopped=0x0, Executing=0x1, Cache miss=0x2, Updating PC=0x3, WFE=0x4, At barrier=0x5,
+    Queue busy=0x6, Waiting-for-peripheral=0x7, Killing=0x8, Completing=0x9, Faulting completing=0xE, Faulting=0xF.
+- id: REQ_PL330_FS_004
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: FSRD (Operational Base + 0x030) bit[0] (FS_MGR) SHALL read 1 if and only if the DMA manager thread
+    is in the Faulting state, and 0 otherwise. All other FSRD bits SHALL read 0 (reserved). FSRD SHALL reset
+    to 0x0.
+- id: REQ_PL330_FS_005
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'FSRC (Operational Base + 0x034) SHALL provide one fault-status bit per implemented channel: bit[n]
+    SHALL read 1 if and only if channel n is in the Faulting or Faulting-completing state, and 0 otherwise.
+    Bits above the implemented channel count SHALL read 0. FSRC SHALL reset to 0x0.'
+- id: REQ_PL330_FS_006
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'FTRD (Operational Base + 0x038) SHALL latch the manager fault cause read-only with fixed bit assignments:
+    undef_instr=bit[0], operand_invalid=bit[1], dmago_err=bit[4], mgr_evnt_err=bit[5], instr_fetch_err=bit[16],
+    dbg_instr=bit[30]. FTRD SHALL reset to 0x0 and SHALL hold the cause until the manager fault is cleared
+    by DMAKILL.'
+- id: REQ_PL330_FS_007
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'Each FTRn (Operational Base + 0x040 + n*0x04) SHALL latch the channel n fault cause read-only with
+    fixed bit assignments: undef_instr=bit[0], operand_invalid=bit[1], ch_evnt_err=bit[5], ch_periph_err=bit[6],
+    ch_rdwr_err=bit[7], mfifo_err=bit[12], st_data_unavailable/mfifo_empty=bit[13], instr_fetch_err=bit[16],
+    data_write_err=bit[17], data_read_err=bit[18], dbg_instr=bit[30], lockup_err=bit[31]. FTRn SHALL reset
+    to 0x0 and SHALL hold the cause until the channel fault is cleared by DMAKILL.'
+- id: REQ_PL330_FS_008
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'An AXI ERROR response (SLVERR or DECERR, i.e. any response other than OKAY/EXOKAY) on the AXI master
+    interface SHALL fault the owning thread: an instruction-fetch error SHALL set FTRD.instr_fetch_err/FTRn.instr_fetch_err
+    (bit[16]); a read-data (DMALD) error SHALL set FTRn.data_read_err (bit[18]); a write-data (DMAST) error
+    SHALL set FTRn.data_write_err (bit[17]).'
+- id: REQ_PL330_FS_009
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAGO instruction SHALL carry a Non-secure (ns) operand. The started channel's security state
+    SHALL be Non-secure when ns=1 and SHALL otherwise follow the issuing manager's security state. A Non-secure
+    manager that issues DMAGO requesting a Secure channel (ns=0 while manager is Non-secure) SHALL NOT start
+    the channel and SHALL fault the manager with FTRD.dmago_err (bit[4]). A Secure manager SHALL be permitted
+    to start either a Secure or a Non-secure channel.
+- id: REQ_PL330_FS_010
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAGO target channel SHALL be in the Stopped state when DMAGO executes; if the target channel
+    is not Stopped, the manager thread SHALL fault (operand/state error) and the channel SHALL NOT be (re)started.
+- id: REQ_PL330_FS_011
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: A Non-secure DMA channel that accesses a Secure-only peripheral request line, or an invalid peripheral
+    ID, via DMAWFP/DMALDP/DMASTP/DMAFLUSHP SHALL fault that channel with FTRn.ch_periph_err (bit[6]); a Non-secure
+    thread that accesses a Secure-only event/interrupt resource via DMASEV/DMAWFE SHALL fault with the corresponding
+    mgr_evnt_err (FTRD bit[5]) or ch_evnt_err (FTRn bit[5]).
+- id: REQ_PL330_FS_012
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: When any thread (manager or channel) enters the Faulting (or channel Faulting-completing) state, the
+    PL330 SHALL assert the dedicated fault interrupt output irq_abort, set the corresponding FSRD/FSRC status
+    bit, and latch the cause in FTRD/FTRn. irq_abort SHALL remain asserted while one or more threads are in
+    Faulting/Faulting-completing and SHALL deassert only when no thread remains in a faulting state.
+- id: REQ_PL330_FS_013
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: A faulting thread SHALL stop executing and SHALL only be recovered by a DMAKILL directed at that thread.
+    A Non-secure thread SHALL NOT be permitted to DMAKILL a Secure thread (such an attempt SHALL itself fault);
+    a DMAKILL of sufficient (equal-or-higher) security privilege SHALL clear the target thread's Faulting
+    state, its FSRD/FSRC bit, and its latched FTRD/FTRn cause, returning the thread to Stopped.
+- id: REQ_PL330_FS_014
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The PL330 SHALL present two APB programming ports — a Secure APB port and a Non-secure APB port —
+    and SHALL enforce an access-permission matrix such that a Secure-state resource (Secure manager registers,
+    Secure channel registers, Secure-only configuration) is accessible only via the Secure APB port, while
+    Non-secure resources are accessible from either port per the PL330 security matrix. A Non-secure port
+    access to a Secure-only resource SHALL be denied (no state change; read returns the defined non-privileged
+    value) and SHALL NOT leak Secure state.
+- id: REQ_PL330_FS_015
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'AXI master transactions issued on behalf of a thread SHALL drive AxPROT[1] (the AXI Non-secure bit)
+    consistent with that thread''s security state: Secure threads SHALL issue Secure (AxPROT[1]=0) transactions
+    and Non-secure threads SHALL issue Non-secure (AxPROT[1]=1) transactions on both read (ARPROT[1]) and
+    write (AWPROT[1]) channels, including instruction fetches.'
+- id: REQ_PL330_FS_016
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: reset
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: At reset the DMA manager thread SHALL be in the Stopped state, all channels SHALL be Stopped, no faults
+    SHALL be pending (FSRD=0, FSRC=0, FTRD=0, all FTRn=0, irq_abort deasserted), and the manager's reset security
+    state SHALL be fixed by the boot configuration reported in CR0.MGR_NS_AT_RST (DSR.DNS reset value). The
+    manager SHALL begin execution only via a DBGCMD/DMAGO issued on the debug interface, or, when CR0.BOOT_EN=1,
+    by autonomously fetching from the configured boot address.
+- id: REQ_PL330_FS_017
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'CR0 (Configuration Base + 0xE00) SHALL expose the read-only build/security configuration: PERIPH_REQ=bit[0],
+    BOOT_EN=bit[1], MGR_NS_AT_RST=bit[2], NUM_CHNLS=bits[6:4] (channels minus 1), NUM_PERIPH_REQ=bits[16:12],
+    NUM_EVENTS=bits[21:17] (events minus 1). These bits SHALL reflect the locked build-time configuration
+    and SHALL be read-only on both APB ports.'
+- id: REQ_PL330_FS_018
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'Each fault cause SHALL be mutually consistent with the thread state and the status registers: setting
+    any FTRD bit SHALL coincide with FSRD[0]=1 and DSR.DMA_STATUS=Faulting; setting any FTRn bit SHALL coincide
+    with FSRC[n]=1 and CSRn.CHANNEL_STATUS in {Faulting, Faulting completing}. No fault cause bit SHALL be
+    latched without the corresponding FSR/status bit being set in the same observation.'
+- id: REQ_PL330_FS_019
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: An undefined or invalid microcode instruction executed by the manager or a channel SHALL fault that
+    thread with undef_instr (FTRD/FTRn bit[0]); an instruction with an invalid operand SHALL fault with operand_invalid
+    (FTRD/FTRn bit[1]). A fault that originates from an instruction issued through the debug interface SHALL
+    additionally set dbg_instr (FTRD/FTRn bit[30]).
+- id: REQ_PL330_FS_020
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_FS
+  decision_refs: *id004
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: A channel that suffers an MFIFO data error SHALL fault with FTRn.mfifo_err (bit[12]); a store (DMAST)
+    attempted while the MFIFO has no available data SHALL fault with FTRn.st_data_unavailable/mfifo_empty
+    (bit[13]); a channel resource lockup/watchdog condition SHALL fault with FTRn.lockup_err (bit[31]).
+- id: REQ_PL330_ISA_001
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: &id005
+  - DEC_ISA_001
+  - DEC_ISA_002
+  - DEC_ISA_003
+  - DEC_ISA_004
+  - DEC_ISA_005
+  - DEC_ISA_006
+  - DEC_ISA_007
+  - DEC_ISA_008
+  - DEC_ISA_009
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The PL330 microcode shall be a variable-length byte-stream instruction set: each instruction is a
+    1-byte opcode optionally followed by operand bytes, fetched and executed from memory by a DMA channel
+    thread or the manager thread. Multi-byte immediate operands (addresses, CCR values, halfword adds) shall
+    be interpreted little-endian. Two program classes exist: channel-thread programs and the manager-thread
+    program. The decoder shall extract the opcode using the per-instruction opcode/opmask and consume exactly
+    the per-instruction size in bytes.'
+- id: REQ_PL330_ISA_002
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMAMOV shall write a 32-bit little-endian immediate into the selected channel register. Encoding:
+    opcode byte0=0xBC (opmask 0xFF), operand byte1 = register selector rd = byte1 & 0x7 (0=SAR, 1=CCR, 2=DAR;
+    3..7 reserved), operand bytes2..5 = imm32 LE; total length 6 bytes. The written value shall appear in
+    the targeted register for use by subsequent address/control operations on that channel.'
+- id: REQ_PL330_ISA_003
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The Channel Control Register (CCR), written by DMAMOV CCR, shall carry the field layout: src_inc[0],
+    src_burst_size[3:1] (beat size bytes = 1<<field), src_burst_len[7:4] (beats = field+1), src_prot/privileged[8],
+    src_ns[9], src_ia[10], src_cache_ctrl[13:11], dst_inc[14], dst_burst_size[17:15], dst_burst_len[21:18],
+    dst_prot[22], dst_ns[23], dst_ia[24], dst_cache_ctrl[27:25], endian_swap_size[31:28]. Effective burst
+    length = field+1; effective beat size in bytes = 1<<field. These fields shall govern the address increment,
+    beat size, beat count, protection/cache attributes, and byte-swap of subsequent DMALD/DMAST transfers
+    on the channel.'
+- id: REQ_PL330_ISA_004
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMALD shall load data from the source address (SAR) into the DMAC MFIFO. Encoding: base opcode 0x04
+    (opmask 0xFC), size 1 byte; bits[1:0] select the conditional/transfer mode: ALWAYS=0x04 (bits 00), Single
+    (DMALDS)=0x05 (01), Burst (DMALDB)=0x07 (11). bs/cond = opcode & 0x3. The S and B conditional forms shall
+    execute as a real load only when the channel''s recorded request type (set by the most recent DMAWFP)
+    matches the form, and shall act as a no-op for the mismatched type; the ALWAYS form executes unconditionally.'
+- id: REQ_PL330_ISA_005
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMAST shall store data from the MFIFO to the destination address (DAR). Encoding: base opcode 0x08
+    (opmask 0xFC), size 1 byte; bits[1:0]: ALWAYS=0x08 (00), Single (DMASTS)=0x09 (01), Burst (DMASTB)=0x0B
+    (11); bs/cond = opcode & 0x3, with the same DMAWFP-type-match conditional semantics as DMALD. DMASTZ shall
+    be a separate fixed instruction opcode 0x0C (opmask 0xFF), size 1 byte, that writes zeros to the destination
+    instead of MFIFO data.'
+- id: REQ_PL330_ISA_006
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMALP shall set up a finite loop. Encoding: base opcode 0x20 (opmask 0xFD), size 2 bytes; bit[1]
+    selects the loop counter register lc (0=LC0 -> 0x20, 1=LC1 -> 0x22), lc = (opcode & 0x2)>>1; operand byte1
+    = iteration count field, and the loaded loop-counter value = operand byte1 + 1 so the loop body executes
+    (byte1+1) times over the range 1..256. Both loop counters LC0 and LC1 shall be independently usable to
+    support nested loops.'
+- id: REQ_PL330_ISA_007
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMALPEND shall mark the end of a loop and jump backward to repeat. Encoding: base opcode 0x28 (opmask
+    0xE8), size 2 bytes; per-bit fields nf=(opcode&0x10)>>4 (1=forever / DMALPFE pairing, 0=finite decrement
+    of the selected LC), lc=(opcode&0x4)>>2 (0=LC0,1=LC1), bs/cond=opcode&0x3 (ALWAYS/Single/Burst with the
+    same DMAWFP-type-match semantics as DMALD/DMAST); operand byte1 = backward_jump in bytes to the start
+    of the loop body. When nf=0 it shall decrement the selected loop counter and jump back while the counter
+    is non-zero; when nf=1 (forever) it shall jump back unconditionally, terminated only by other means (e.g.
+    DMAKILL or a conditional form that no-ops). DMALPFE is the forever-loop start marker realized via the
+    nf=1 DMALP/DMALPEND forever encoding (no separate standalone opcode byte).'
+- id: REQ_PL330_ISA_008
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMAGO shall be a manager-thread instruction that starts a DMA channel thread by setting the channel
+    program counter to a start address and moving the channel to the Executing state. Encoding: base opcode
+    0xA0 (opmask 0xFD), size 6 bytes; bit[1] = ns (non-secure) with ns=(opcode>>1)&1 (0xA0 = secure start,
+    0xA2 = non-secure start); operand byte1 = channel number cn = byte1 & 0x7 (valid 0..7, bounded by the
+    configured channel count); operand bytes2..5 = 32-bit LE start address loaded into the channel PC. DMAGO
+    targeting a channel beyond the configured channel count shall be illegal.'
+- id: REQ_PL330_ISA_009
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMAEND shall signal completion of a DMA sequence: it flushes/marks the channel thread done, moves
+    it to the Stopped state, and releases channel resources (MFIFO entries, etc.). Encoding: opcode 0x00 (opmask
+    0xFF), size 1 byte, no operands.'
+- id: REQ_PL330_ISA_010
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMAKILL shall immediately terminate the currently executing thread (manager or channel), aborting
+    the current program. Encoding: opcode 0x01 (opmask 0xFF), size 1 byte, no operands.'
+- id: REQ_PL330_ISA_011
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMANOP shall perform no operation and advance the program counter by its size. Encoding: opcode 0x18
+    (opmask 0xFF), size 1 byte, no operands.'
+- id: REQ_PL330_ISA_012
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: temporal
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: DMARMB (read memory barrier, opcode 0x12, opmask 0xFF, 1 byte) shall force the channel to wait for
+    all prior reads/loads to complete before proceeding; DMAWMB (write memory barrier, opcode 0x13, opmask
+    0xFF, 1 byte) shall force the channel to wait for all prior writes/stores to complete before proceeding.
+- id: REQ_PL330_ISA_013
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMAWFP (wait for peripheral) shall stall the channel until the named peripheral signals a DMA request
+    and shall record the request type (Single/Burst/Peripheral) for subsequent conditional DMALD/DMAST/DMALDP/DMASTP/DMALPEND
+    forms. Encoding: base opcode 0x30 (opmask 0xFC), size 2 bytes; bits[1:0] (bs) select request mode 0=Single
+    (S), 1=Burst (B), 2=Peripheral (P); operand byte1[7:3] = peripheral number (periph = byte1>>3); bs = opcode
+    & 0x3. The peripheral id shall be bounded by the configured peripheral-request count.'
+- id: REQ_PL330_ISA_014
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: DMAWFE (wait for event, opcode 0x36, opmask 0xFF, 2 bytes) shall stall the channel until the named
+    event is signalled, with operand byte1[7:3] = event number (event_num = byte1>>3) and an invalidate flag
+    i in bit[1]. DMASEV (send event, opcode 0x34, opmask 0xFF, 2 bytes) shall signal an event identified by
+    operand byte1[7:3], and when that event is configured as an interrupt in INTEN shall raise the corresponding
+    irq output. Event and interrupt counts shall be bounded by the configured event/interrupt count.
+- id: REQ_PL330_ISA_015
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: DMAFLUSHP (flush peripheral, opcode 0x35, opmask 0xFF, 2 bytes) shall clear the named peripheral's
+    request state and re-synchronize the request handshake; operand byte1[7:3] = peripheral number. The peripheral
+    id shall be bounded by the configured peripheral-request count.
+- id: REQ_PL330_ISA_016
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMALDP (load and notify peripheral) shall load from the source and signal the peripheral; DMASTP
+    (store and notify peripheral) shall store to the destination and signal the peripheral. DMALDP: base opcode
+    0x25 (opmask 0xFD), size 2 bytes; bit[1] = bs (0=single 0x25, 1=burst 0x27); operand byte1[7:3] = peripheral
+    number. DMASTP: base opcode 0x29 (opmask 0xFD), size 2 bytes; bit[1] = bs (single 0x29 / burst 0x2B);
+    operand byte1[7:3] = peripheral number. The transfer form (single/burst) shall match the recorded DMAWFP
+    request type, and the peripheral id shall be bounded by the configured peripheral-request count.'
+- id: REQ_PL330_ISA_017
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMAADDH (add halfword) shall add a 16-bit little-endian immediate to the selected address register.
+    Encoding: base opcode 0x54 (opmask 0xFD), size 3 bytes; bit[1] = ra (0=SAR -> 0x54, 1=DAR -> 0x56); operand
+    bytes1..2 = imm16 LE added to the selected register (SAR or DAR). The result shall be the unsigned 32-bit
+    sum of the prior register value and the zero-extended 16-bit immediate (wrap on overflow per 32-bit arithmetic).'
+- id: REQ_PL330_ISA_018
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'DMAADNH (add negative halfword) shall add a sign-extended/negative 16-bit immediate to the selected
+    address register (effectively subtracting from SAR or DAR). Encoding: base opcode 0x5C (opmask 0xFD),
+    size 3 bytes; bit[1] = ra (0=SAR, 1=DAR); operand bytes1..2 = imm16 LE treated as a negative halfword.
+    The result shall be the 32-bit register value plus the sign-extended 16-bit immediate (wrap on 32-bit
+    overflow).'
+- id: REQ_PL330_ISA_019
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The conditional (S/B) execution semantics shall be uniform across all conditional-capable instructions
+    (DMALD/DMAST, DMALDP/DMASTP, DMALPEND): the conditional form is selected by the instruction''s bs/cond
+    bits, and a Single (S) or Burst (B) form shall perform its action only when it matches the channel''s
+    most-recently-recorded DMAWFP request type, otherwise it shall act as a no-op for the mismatched type;
+    the ALWAYS (unconditional) form always executes. The recorded request type shall persist on the channel
+    until updated by a subsequent DMAWFP or cleared by DMAFLUSHP/reset.'
+- id: REQ_PL330_ISA_020
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'A memory-to-memory transfer program shall be fully expressible from fixed ISA values without any
+    peripheral handshake instruction: DMAMOV SAR,<src>; DMAMOV DAR,<dst>; DMAMOV CCR,<ccr with src_inc/dst_inc
+    set, matched src/dst burst size and length, no peripheral handshake>; optional DMALP <count> { DMALD;
+    DMAST; } DMALPEND; DMAWMB (drain writes); DMAEND; launched by a manager DMAGO <chan>,<program_addr>,<ns>.
+    Total transferred bytes per loop body shall equal burst_size_bytes * burst_len, and over the loop shall
+    equal burst_size_bytes * burst_len * loop_count. No DMAWFP/DMALDP/DMASTP/DMAFLUSHP shall be required for
+    this autonomous transfer.'
+- id: REQ_PL330_ISA_021
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_ISA
+  decision_refs: *id005
+  status: locked
+  requirement_type: error_negative
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: For any instruction whose opcode/opmask does not match a defined entry in the full PL330 opcode table,
+    or whose defined operand fields encode a reserved/illegal value (e.g. DMAMOV rd in {3..7}, DMAGO/DMAWFP/DMALDP/DMASTP/DMAFLUSHP/DMASEV/DMAWFE
+    id beyond the configured count), the decoder shall treat the instruction as undefined/illegal and shall
+    not silently execute an unrelated defined operation. The handling response (abort, fault/event, or ignore)
+    shall be the instance's defined illegal-instruction policy and shall be deterministic.
+- id: REQ_PL330_AXI_0001
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: &id006
+  - DEC_AXI_0001
+  - DEC_AXI_0002
+  - DEC_AXI_0003
+  - DEC_AXI_0004
+  - DEC_AXI_0005
+  - DEC_AXI_0006
+  - DEC_AXI_0007
+  - DEC_AXI_0008
+  - DEC_AXI_0009
+  - DEC_AXI_0010
+  - DEC_AXI_0011
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC SHALL provide exactly one AXI3-class master interface that performs all DMA payload reads
+    (source), all DMA payload writes (destination), and all instruction/cache-line fetches; there SHALL NOT
+    be separate read and write master ports.
+- id: REQ_PL330_AXI_0002
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The AXI master interface SHALL be AXI3-class: ARADDR/AWADDR[31:0], ARLEN/AWLEN[3:0] (4-bit, max 16
+    beats), ARSIZE/AWSIZE[2:0], ARBURST/AWBURST[1:0], ARPROT/AWPROT[2:0], ARCACHE/AWCACHE[3:0], ARID/AWID/WID/RID/BID[ID_MSB:0],
+    WSTRB[STRB_MSB:0], WLAST/RLAST, and 2-bit RRESP/BRESP. A separate write-data ID (WID) SHALL be present
+    and AXI4-style 8-bit AxLEN and WID-removal SHALL NOT apply inside the IP.'
+- id: REQ_PL330_AXI_0003
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The AXI master SHALL NOT generate WRAP bursts: ARBURST[1] and AWBURST[1] SHALL be driven LOW for
+    all transactions, so AxBURST is only FIXED (b00) or INCR (b01).'
+- id: REQ_PL330_AXI_0004
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The AXI master SHALL NOT generate locked or exclusive accesses: ARLOCK[1:0] and AWLOCK[1:0] SHALL
+    be tied LOW for all transactions.'
+- id: REQ_PL330_AXI_0005
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The Source Address Register SA_n (32-bit src_addr, APB read-only, reset 0x0, offset 0x400+n*0x20)
+    SHALL be loaded by DMAMOV SAR and SHALL drive ARADDR[31:0] for DMA-channel reads on channel n; when CCR
+    src_inc=1 SA_n SHALL post-increment after each DMALD to the next read address, and when src_inc=0 SA_n
+    SHALL be held fixed.
+- id: REQ_PL330_AXI_0006
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The Destination Address Register DA_n (32-bit dst_addr, APB read-only, reset 0x0, offset 0x404+n*0x20)
+    SHALL be loaded by DMAMOV DAR and SHALL drive AWADDR[31:0] for DMA-channel writes on channel n; when CCR
+    dst_inc=1 DA_n SHALL post-increment after each DMAST to the next write address, and when dst_inc=0 DA_n
+    SHALL be held fixed.
+- id: REQ_PL330_AXI_0007
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: structural
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The Channel Control Register CC_n (32-bit, APB read-only, reset 0x0, offset 0x408+n*0x20) SHALL be
+    written by DMAMOV CCR and SHALL be the sole per-channel source of AXI burst-shaping attributes for both
+    source reads and destination writes on channel n.
+- id: REQ_PL330_AXI_0008
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: For a source read burst the master SHALL drive ARSIZE[2:0]=CCR.src_burst_size and for a destination
+    write burst SHALL drive AWSIZE[2:0]=CCR.dst_burst_size, with encoding b000=1,b001=2,b010=4,b011=8,b100=16,b101=32,b110=64,b111=128
+    bytes per beat; the programmed burst_size SHALL NOT exceed the configured AXI data bus width.
+- id: REQ_PL330_AXI_0009
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: For a source read burst the master SHALL drive ARLEN[3:0]=CCR.src_burst_len and for a destination
+    write burst SHALL drive AWLEN[3:0]=CCR.dst_burst_len, where the field value+1 equals the number of beats
+    (1..16, AXI3 AxLEN=beats-1).
+- id: REQ_PL330_AXI_0010
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The master SHALL drive ARBURST[0]=CCR.src_inc and AWBURST[0]=CCR.dst_inc (0=FIXED, 1=INCR), selecting
+    incrementing vs fixed addressing per source and destination independently.
+- id: REQ_PL330_AXI_0011
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The master SHALL drive ARCACHE[2:0] from CCR.src_cache_ctrl[13:11] (bit13->ARCACHE[2], bit12->ARCACHE[1],
+    bit11->ARCACHE[0]) with ARCACHE[3] tied LOW, and AWCACHE[3,1:0] from CCR.dst_cache_ctrl[27:25] (bit27->AWCACHE[3],
+    bit26->AWCACHE[1], bit25->AWCACHE[0]) with AWCACHE[2] tied LOW.
+- id: REQ_PL330_AXI_0012
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The master SHALL drive ARPROT[2:0] from CCR.src_prot_ctrl[10:8] and AWPROT[2:0] from CCR.dst_prot_ctrl[24:22];
+    only a DMA channel in the Secure state SHALL be permitted to program AxPROT[1] LOW (Secure access), and
+    a Non-secure channel that attempts to program AxPROT[1] LOW SHALL abort the channel.
+- id: REQ_PL330_AXI_0013
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The master SHALL set the AXI ID of a DMA-channel access equal to the channel number (ARID/AWID/WID
+    = channel index) and SHALL set the AXI ID of a DMA-manager instruction-fetch access equal to the configured
+    number of DMA channels; ID width (ID_MSB) SHALL be sized from the channel count.
+- id: REQ_PL330_AXI_0014
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: For instruction fetches, when i-cache line length <= AXI data width the master SHALL issue ARLEN=0
+    (1 beat) with ARSIZE=i-cache line length in bytes; when i-cache line length > AXI data width the master
+    SHALL issue ARLEN=(i-cache line bytes / AXI data bus bytes - 1) beats with ARSIZE=AXI data bus width in
+    bytes. Instruction-fetch AxCACHE SHALL be Cacheable write-through read-allocate and AxPROT SHALL be Privileged,
+    Instruction, with the Secure bit following the manager DNS / channel CNS bit. These attributes SHALL NOT
+    be taken from CCR.
+- id: REQ_PL330_AXI_0015
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The master SHALL drive WSTRB to reflect the active byte lanes of each write beat, including narrow-transfer
+    and byte-strobe residue cases where the burst_size is less than the AXI data bus width.
+- id: REQ_PL330_AXI_0016
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The master SHALL respect the AXI 4KB address-boundary rule: no single AXI burst (read or write) emitted
+    by the engine SHALL cross a 4KB address boundary; transfers that would cross SHALL be split into multiple
+    legal bursts.'
+- id: REQ_PL330_AXI_0017
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The master SHALL support multiple outstanding AXI read transactions up to the configured read issuing
+    capability rd_cap and multiple outstanding AXI write transactions up to the configured write issuing capability
+    wr_cap; it SHALL NOT exceed those limits in flight at any time.
+- id: REQ_PL330_AXI_0018
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: structural
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The master SHALL buffer DMALD (read) instructions in a read instruction queue of the configured read
+    queue depth and DMAST (write) instructions in a write instruction queue of the configured write queue
+    depth, decoupling instruction issue from AXI completion.
+- id: REQ_PL330_AXI_0019
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: structural
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The master SHALL stage read data and write data in a multi-channel Multi-FIFO (MFIFO) data buffer
+    of the configured depth located between the AXI read side and the AXI write side; the MFIFO SHALL hold
+    per-channel data so that multiple channels can be in flight simultaneously without cross-channel data
+    corruption.
+- id: REQ_PL330_AXI_0020
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC SHALL service active channels and the manager thread time-multiplexed on the single AXI master
+    using a round-robin scheme, issuing at most one instruction per AXI clock cycle; a channel thread SHALL
+    stall while waiting for its outstanding AXI read/write transactions to complete.
+- id: REQ_PL330_AXI_0021
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'Multi-outstanding read and write transactions SHALL preserve correct per-channel ordering: data committed
+    to the destination for a channel SHALL correspond, in order, to the data read from the source for that
+    channel, regardless of AXI reordering by ID across channels.'
+- id: REQ_PL330_AXI_0022
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: temporal
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The DMARMB instruction SHALL act as a read memory barrier: the channel SHALL NOT issue dependent
+    reads/use of read data past the barrier until all outstanding reads issued before the DMARMB have completed
+    (RLAST received).'
+- id: REQ_PL330_AXI_0023
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: temporal
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The DMAWMB instruction SHALL act as a write memory barrier: the channel SHALL NOT proceed past the
+    barrier (e.g. signal completion or issue dependent writes) until all outstanding writes issued before
+    the DMAWMB have received their AXI write responses (BVALID/BRESP).'
+- id: REQ_PL330_AXI_0024
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: error_negative
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: An AXI ERROR response (SLVERR or DECERR on RRESP or BRESP) received during a channel read or write
+    SHALL cause the DMAC to abort the affected DMA channel via the abort/interrupt mechanism; the error SHALL
+    NOT be silently retried.
+- id: REQ_PL330_AXI_0025
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The CCR endian_swap_size field [31:28] SHALL select byte-swap granularity for the read-to-write datapath:
+    b000=no swap, b001=16-bit, b010=32-bit, b011=64-bit, b100=128-bit swap window; b101/b110/b111 SHALL be
+    treated as reserved/illegal. For a fixed-address burst (src_inc=0 or dst_inc=0) the corresponding burst_size
+    SHALL be >= endian_swap_size.'
+- id: REQ_PL330_AXI_0026
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: error_negative
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: For a fixed-address (non-incrementing) burst the source/destination address SHALL be aligned to the
+    programmed burst_size; an unaligned address with a fixed burst SHALL be treated as a programming restriction
+    that aborts the channel.
+- id: REQ_PL330_AXI_0027
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: error_negative
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The master SHALL prevent or reject the AXI-illegal AxCACHE encodings introduced by the tie-offs:
+    ARCACHE[2:1]=b10 (with ARCACHE[3]=0) and AWCACHE[3,1]=b10 (with AWCACHE[2]=0) SHALL be guarded so the
+    master never drives a protocol-violating AxCACHE combination.'
+- id: REQ_PL330_AXI_0028
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: behavioral
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'CCR carries no transfer-length field: per-burst bytes SHALL equal burst_size(bytes) x burst_len(beats)
+    (maximum single burst = 128 B x 16 beats = 2048 B), and aggregate transfer length SHALL be built solely
+    by the channel microcode (DMALD/DMAST counts and DMALP loops). The datapath SHALL allow asymmetric source
+    vs destination per-burst byte counts (SS*SB need not equal DS*DB per matched load/store) reconciled through
+    the MFIFO, with net byte conservation across the channel program.'
+- id: REQ_PL330_AXI_0029
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The configuration registers CR0-CR4 and CRDn SHALL be read-only and SHALL expose the implemented configuration,
+    including CRDn fields data_width[2:0] (b010=32,b011=64,b100=128 bit), wr_cap[6:4] (1..8), wr_q_dep[11:8]
+    (1..16), rd_cap[14:12] (1..8), rd_q_dep[19:16] (1..16), and data_buffer_dep (MFIFO lines).
+- id: REQ_PL330_AXI_0030
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_AXI
+  decision_refs: *id006
+  status: locked
+  requirement_type: reset
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The CC_n register reset value SHALL be 0x0 (burst_size=1 byte, burst_len=1 beat, no endian swap, src/dst
+    FIXED, prot/cache=0); DMAMOV CCR assembler defaults SHALL be treated as toolchain behavior and SHALL NOT
+    be modeled as the silicon reset state.
+- id: REQ_PL330_REG_001
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: &id007
+  - DEC_REGS_001
+  - DEC_REGS_002
+  - DEC_REGS_003
+  - DEC_REGS_004
+  - DEC_REGS_005
+  - DEC_REGS_006
+  - DEC_REGS_007
+  - DEC_REGS_008
+  - DEC_REGS_009
+  - DEC_REGS_010
+  - DEC_REGS_011
+  - DEC_REGS_012
+  - DEC_REGS_013
+  - DEC_REGS_014
+  - DEC_REGS_015
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The DMAC SHALL present a 4KB (0x1000) APB-mapped register space, exposed identically on a Secure APB
+    port and a Non-secure APB port; the same offset map appears on both ports and the accessing port's security
+    state gates effective write/access permission per register.
+- id: REQ_PL330_REG_002
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: DSR (offset 0x000, RO) SHALL report manager dma_status[3:0] (0=Stopped,1=Executing,2=Cache miss,3=Updating
+    PC,4=Waiting for event,15=Faulting), wakeup_event[8:4], and dns[9] (0=Secure,1=Non-secure); at reset dma_status=0
+    (Stopped) and dns reflects boot_manager_ns.
+- id: REQ_PL330_REG_003
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: DPC (offset 0x004, RO) SHALL return the address of the instruction the DMA manager is executing; reset
+    value 0x00000000.
+- id: REQ_PL330_REG_004
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: INTEN (offset 0x020, RW) SHALL hold a per-event interrupt-vs-event select where bit n=1 routes event
+    n as an interrupt and bit n=0 routes it as an event; valid bits = num_events; reset 0x00000000.
+- id: REQ_PL330_REG_005
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: INT_EVENT_RIS (offset 0x024, RO) SHALL show the raw (pre-mask) status of each event/interrupt over
+    valid bits = num_events; reset 0x00000000.
+- id: REQ_PL330_REG_006
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: INTMIS (offset 0x028, RO) SHALL show masked interrupt status where bit n = INT_EVENT_RIS[n] AND INTEN[n],
+    over valid bits = num_events; irq[n] SHALL assert iff INTMIS[n]=1; reset 0x00000000.
+- id: REQ_PL330_REG_007
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: INTCLR (offset 0x02C, WO) SHALL clear interrupt n (de-assert its latched INTMIS state and irq[n])
+    when 1 is written to bit n; writing 0 leaves interrupt n unchanged.
+- id: REQ_PL330_REG_008
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: FSRD (offset 0x030, RO) SHALL report whether the DMA manager thread is in the Faulting state (bit[0]=1);
+    reset 0x0.
+- id: REQ_PL330_REG_009
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: FSRC (offset 0x034, RO) SHALL report per-channel fault status where bit n=1 indicates channel n is
+    Faulting or Faulting-completing, over valid bits = num_chnls; reset 0x0.
+- id: REQ_PL330_REG_010
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: FTRD (offset 0x038, RO) SHALL encode the manager fault type(s) (undefined instruction, operand invalid,
+    DMAGO security, instruction fetch error, debug instruction, etc.); reset 0x00000000.
+- id: REQ_PL330_REG_011
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: FTRn (RO array, address 0x040 + n*0x04 for n in [0,num_chnls-1]) SHALL encode the fault type for channel
+    n; reset 0x00000000; addresses for n>=num_chnls are unmapped.
+- id: REQ_PL330_REG_012
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: CSRn (RO array, address 0x100 + n*0x08 for n in [0,num_chnls-1]) SHALL report channel n channel_status[3:0]
+    (full state enum incl. Stopped/Executing/At barrier/Waiting for periph/Killing/Completing/Faulting), wakeup_number[8:4],
+    DMAWFP burst flag[14], DMAWFP periph flag[15], and dns[21]; status resets to Stopped (0x0).
+- id: REQ_PL330_REG_013
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: CPCn (RO array, address 0x104 + n*0x08 for n in [0,num_chnls-1], interleaved with CSRn on the shared
+    0x8 stride) SHALL hold the channel n program counter; reset 0x00000000.
+- id: REQ_PL330_REG_014
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The per-channel context block (base 0x400 + n*0x20 for n in [0,num_chnls-1]) SHALL decode SARn at
+    +0x00, DARn at +0x04, CCRn at +0x08, LC0n at +0x0C, LC1n at +0x10; all RO via APB and written by the channel
+    thread via DMAMOV/loop execution; SARn/DARn/CCRn have no architectural reset value, LC0n/LC1n reset 0x00.
+- id: REQ_PL330_REG_015
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The DMAC SHALL implement the APB read/write protocol: a read transaction at a mapped offset returns
+    that register''s current value, a write transaction at a writable register applies the write, RO registers
+    ignore writes, WO registers (INTCLR/DBGCMD/DBGINST0/DBGINST1) ignore reads, and unmapped/out-of-range
+    accesses are handled per the locked APB error-response policy.'
+- id: REQ_PL330_REG_016
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: DBGSTATUS (offset 0xD00, RO, bit[0]) SHALL report the debug interface as Idle (0) or Busy (1); reset
+    0x0 (Idle).
+- id: REQ_PL330_REG_017
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'The debug instruction-issue interface SHALL accept a composed instruction in DBGINST0 (0xD08, WO:
+    thread select[0] 0=manager/1=channel, channel number[10:8], instr[7:0] in [23:16], instr[15:8] in [31:24])
+    and DBGINST1 (0xD0C, WO: instr[47:16] in [31:0]); writing DBGCMD=0b00 (0xD04, WO) SHALL issue the assembled
+    instruction (e.g. DMAGO, DMASEV, DMAKILL) into the selected manager or channel thread, asserting DBGSTATUS
+    Busy then returning to Idle.'
+- id: REQ_PL330_REG_018
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: A debug-injected instruction that violates security (e.g. a Non-secure-issued DMAGO targeting a Secure
+    channel, or a debug instruction the issuing port is not permitted to run) SHALL be rejected and raise
+    the corresponding manager (FSRD/FTRD) or channel (FSRC/FTRn) fault rather than applying its effect.
+- id: REQ_PL330_REG_019
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'CR0 (offset 0xE00, RO) SHALL report the as-built configuration: num_events=CR0[21:17]+1, num_periph_req=CR0[16:12]+1,
+    num_chnls=CR0[6:4]+1, mgr_ns_at_rst=CR0[2], boot_en=CR0[1], periph_req=CR0[0]; for this full-feature instance
+    the values SHALL be num_chnls=8, num_events=32, num_periph_req=32, periph_req=1.'
+- id: REQ_PL330_REG_020
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: CR1 (offset 0xE04, RO) SHALL report num_i-cache_lines=CR1[7:4]+1 and i-cache_len=CR1[2:0] (b010=4,b011=8,b100=16,b101=32
+    bytes); for this instance num_i-cache_lines=16 and i-cache_len=32 bytes.
+- id: REQ_PL330_REG_021
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: CR2 (offset 0xE08, RO) SHALL return boot_addr[31:0], the initial PC used when boot_from_pc was HIGH
+    at reset exit; default tie-off value 0x00000000.
+- id: REQ_PL330_REG_022
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: CR3 (offset 0xE0C, RO) SHALL return INS[31:0], the per-IRQ security namespace where bit N=0 assigns
+    irq[N] Secure and 1 assigns Non-secure, seeded by boot_irq_ns tie-offs; bits beyond num_events read 0.
+- id: REQ_PL330_REG_023
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: CR4 (offset 0xE10, RO) SHALL return PNS[31:0], the per-peripheral-request-interface security namespace
+    where bit N=0 assigns interface N Secure and 1 assigns Non-secure, seeded by boot_periph_ns tie-offs;
+    bits beyond num_periph_req read 0.
+- id: REQ_PL330_REG_024
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: CRD (offset 0xE14, RO) SHALL report data_buffer_dep=CRD[29:20]+1, rd_q_dep=CRD[19:16]+1, rd_cap=CRD[14:12]+1,
+    wr_q_dep=CRD[11:8]+1, wr_cap=CRD[6:4]+1, and data_width=CRD[2:0] (b010=32,b011=64,b100=128-bit); for this
+    full-feature instance data_buffer_dep=1024, rd_q_dep=16, wr_q_dep=16, rd_cap=8, wr_cap=8, data_width=128-bit.
+- id: REQ_PL330_REG_025
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: All CR-register count-type fields (num_chnls, num_periph_req, num_events, num_i-cache_lines, data_buffer_dep,
+    rd_q_dep, wr_q_dep, rd_cap, wr_cap) SHALL use N-1 encoding (raw field value + 1 = actual count); data_width
+    and i-cache_len SHALL use their explicit (non-N-1) enumerations.
+- id: REQ_PL330_REG_026
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: interface
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: The PrimeCell ID registers pcell_id_0..3 (0xFF0,0xFF4,0xFF8,0xFFC, RO) SHALL assemble to 0xB105F00D,
+    and the peripheral ID registers periph_id_0..3 (0xFE0,0xFE4,0xFE8,0xFEC, RO) SHALL return the locked part-number
+    and revision bytes for the chosen IP drop (DDI0424A r0p0).
+- id: REQ_PL330_REG_027
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: structural
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: Channel-indexed register arrays SHALL be populated for n in [0, num_chnls-1] (n in [0,7] for the full-feature
+    8-channel instance); accesses to channel indices >= num_chnls SHALL be treated as unmapped per the locked
+    APB error-response policy.
+- id: REQ_PL330_REG_028
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: protocol
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'Effective per-register write/modify permission SHALL be governed by the accessing APB port''s security
+    state combined with CR3 (IRQ namespace), CR4 (peripheral namespace), and per-channel/manager DNS: a Non-secure
+    access SHALL NOT modify a Secure-owned channel, IRQ, peripheral resource, or the Secure manager.'
+- id: REQ_PL330_REG_029
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: reset
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: 'At reset exit the DMA manager initial state SHALL follow the boot_from_pc tie-off (reflected in CR0[1]
+    boot_en): boot_en=0 -> manager enters Stopped (DSR[3:0]=0) and awaits a DMAGO; boot_en=1 -> manager begins
+    executing from CR2 boot_addr (DSR[3:0]=Executing). Both modes SHALL be implemented; default tie-off boot_from_pc=0.'
+- id: REQ_PL330_REG_030
+  source: req/source_claims.yaml
+  source_refs:
+  - req/source_claims.yaml
+  - ontology/decision_matrix.yaml
+  source_claim_refs:
+  - CLAIM_PL330_REG
+  decision_refs: *id007
+  status: locked
+  requirement_type: reset
+  verification_method:
+  - scoreboard
+  ambiguity_status: clear
+  text: At reset exit the DMA manager security state SHALL follow the boot_manager_ns tie-off (reflected in
+    CR0[2] mgr_ns_at_rst and DSR[9] dns); TrustZone SHALL be present and both Secure and Non-secure manager
+    boot SHALL be supported; default tie-off = Secure manager.

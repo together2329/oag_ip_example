@@ -1,0 +1,727 @@
+schema_version: oag_modeling.v1
+ip: pl330_mem2mem_channel
+modeling_policy:
+  profile: complex_dma_controller_iss_oracle
+  full_fl_model_required: false
+  full_cl_model_required: false
+  behavior_model_required_for_behavioral_closure: true
+  cycle_rules_required_for_temporal_closure: true
+  scoreboard_trace_required_for_closure: true
+  oracle_authority: PL330 TRM DDI0424A + independent ISS-lite reference interpreter (full instruction + multi-channel
+    + AXI + irq model).
+behavior_model:
+  pl330:
+    axi_addr_reg_increment:
+      requirement: REQ_PL330_AXI_0005, REQ_PL330_AXI_0006
+      obligation: OBL_PL330_AXI_ADDR_REGS
+      rule: 'The oracle maintains golden SA_n and DA_n: SA_n initialized by DMAMOV SAR, DA_n by DMAMOV DAR, both
+        reset 0x0. Predicted ARADDR for a channel-n read = current SA_n; predicted AWADDR for a channel-n write
+        = current DA_n. After each DMALD, SA_n += source-burst-bytes if src_inc=1 else unchanged; after each DMAST,
+        DA_n += destination-burst-bytes if dst_inc=1 else unchanged. SA_n/DA_n are APB read-only at 0x400/0x404
+        + n*0x20.'
+    axi_ccr_burst_shaping:
+      requirement: REQ_PL330_AXI_0007, REQ_PL330_AXI_0008, REQ_PL330_AXI_0009, REQ_PL330_AXI_0010, REQ_PL330_AXI_0011,
+        REQ_PL330_AXI_0012
+      obligation: OBL_PL330_AXI_CCR_SHAPING
+      rule: 'From CC_n the oracle derives expected AXI shaping per burst: ARSIZE=src_burst_size, ARLEN=src_burst_len,
+        ARBURST[0]=src_inc, ARCACHE[2:0]=src_cache_ctrl[13:11] with ARCACHE[3]=0, ARPROT=src_prot_ctrl[10:8]; AWSIZE=dst_burst_size,
+        AWLEN=dst_burst_len, AWBURST[0]=dst_inc, AWCACHE[3,1:0]=dst_cache_ctrl[27:25] with AWCACHE[2]=0, AWPROT=dst_prot_ctrl[24:22].
+        AxSIZE byte count (encoding b000=1..b111=128) must be <= configured data bus width. A Non-secure channel
+        (per DNS/CNS) programming AxPROT[1]=0 must abort the channel. CC_n is the only attribute source.'
+    axi_config_registers:
+      requirement: REQ_PL330_AXI_0029
+      obligation: OBL_PL330_AXI_CONFIG_REGS
+      rule: The oracle holds the configured CR0-CR4 and CRDn values and asserts APB reads return them with documented
+        encodings (CRDn.data_width[2:0] b010/b011/b100=32/64/128, wr_cap[6:4]=1..8, wr_q_dep[11:8]=1..16, rd_cap[14:12]=1..8,
+        rd_q_dep[19:16]=1..16, data_buffer_dep=MFIFO lines), that writes have no effect, and that reported bounds
+        equal the capability limits enforced elsewhere (rd_cap/wr_cap/queue/MFIFO checks).
+    axi_endian_swap:
+      requirement: REQ_PL330_AXI_0025
+      obligation: OBL_PL330_AXI_ENDIAN_SWAP
+      rule: 'The oracle byte-swaps source read data into destination write data using the window selected by CCR.endian_swap_size[31:28]:
+        b000 none, b001=16-bit, b010=32-bit, b011=64-bit, b100=128-bit. Encodings b101/b110/b111 are treated as
+        reserved/illegal. For any fixed-address burst (src_inc=0 or dst_inc=0) it asserts the corresponding burst_size
+        >= endian_swap_size, else the configuration is rejected as a programming restriction.'
+    axi_id_and_ifetch:
+      requirement: REQ_PL330_AXI_0013, REQ_PL330_AXI_0014
+      obligation: OBL_PL330_AXI_ID_IFETCH
+      rule: 'The oracle predicts ARID/AWID/WID=channel index for payload accesses and ARID=configured channel count
+        N for manager instruction fetches, with ID_MSB sized from N. For instruction fetch: if i-cache line bytes
+        <= AXI data width bytes then ARLEN=0 and ARSIZE=line bytes else ARLEN=(line bytes/data bytes -1) and ARSIZE=data
+        bus width bytes; ARCACHE=Cacheable write-through read-allocate, ARPROT=Privileged+Instruction with Secure
+        bit = manager DNS / channel CNS. Instruction-fetch attributes are independent of CCR.'
+    axi_length_conservation:
+      requirement: REQ_PL330_AXI_0028
+      obligation: OBL_PL330_AXI_LENGTH_CONSERVATION
+      rule: The oracle computes per-burst bytes = burst_size_bytes * burst_len_beats (<=2048 B) and aggregate transfer
+        bytes from the channel microcode (DMALD/DMAST counts and DMALP loops), since CCR has no length field. It
+        allows asymmetric source vs destination per-burst byte counts but asserts net bytes read from source equal
+        net bytes written to destination for the channel program (MFIFO reconciliation, byte conservation).
+    axi_outstanding_and_buffers:
+      requirement: REQ_PL330_AXI_0017, REQ_PL330_AXI_0018, REQ_PL330_AXI_0019
+      obligation: OBL_PL330_AXI_OUTSTANDING_BUFFERS
+      rule: The oracle counts outstanding reads (issued AR not yet RLAST) and writes (issued AW not yet B-response)
+        and asserts reads <= rd_cap and writes <= wr_cap at all times. It models read/write instruction queues bounded
+        by rd_q_dep/wr_q_dep and a per-channel MFIFO of data_buffer_dep depth, verifying payload staged per channel
+        with no cross-channel data mixing.
+    axi_per_channel_ordering:
+      requirement: REQ_PL330_AXI_0021
+      obligation: OBL_PL330_AXI_ORDERING
+      rule: For each channel the oracle maintains an ordered golden byte stream read from source and an ordered
+        golden byte stream written to destination, and asserts they are byte-for-byte equal in order. Cross-channel
+        AXI response reordering by ID must not change a channel's intra-channel read-to-write correspondence.
+    axi_port_structure:
+      requirement: REQ_PL330_AXI_0001, REQ_PL330_AXI_0002
+      obligation: OBL_PL330_AXI_PORT
+      rule: The model exposes exactly one AXI3 master interface object with the full AXI3-class signal set (ARADDR/AWADDR[31:0],
+        ARLEN/AWLEN[3:0], ARSIZE/AWSIZE[2:0], ARBURST/AWBURST[1:0], ARPROT/AWPROT[2:0], ARCACHE/AWCACHE[3:0], ARID/AWID/WID/RID/BID,
+        WSTRB, WLAST/RLAST, 2-bit RRESP/BRESP, separate WID). All payload reads, payload writes, and instruction
+        fetches route through this single port. The model rejects (flags as illegal) any AxLEN value > 15, any WID-absent
+        transaction, or any second-master-port access.
+    axi_tieoff_burst_lock:
+      requirement: REQ_PL330_AXI_0003, REQ_PL330_AXI_0004
+      obligation: OBL_PL330_AXI_TIEOFFS
+      rule: For every modeled AR/AW transaction the oracle requires ARBURST[1]=AWBURST[1]=0 (AxBURST in {FIXED=0,INCR=1})
+        and ARLOCK[1:0]=AWLOCK[1:0]=0. Any observed WRAP, reserved-burst, locked, or exclusive access is a violation.
+    axi_wstrb_and_4kb:
+      requirement: REQ_PL330_AXI_0015, REQ_PL330_AXI_0016
+      obligation: OBL_PL330_AXI_WSTRB_4KB
+      rule: The oracle computes expected WSTRB per beat from AWADDR, AWSIZE and beat index (active byte lanes only,
+        narrow/residue lanes deasserted). It also verifies no read or write burst spans a 4KB boundary by checking
+        start address and total burst byte span; transfers that would cross are required to be split into legal
+        sub-bursts whose byte concatenation matches the original.
+    flow_binding_fifo:
+      requirement: REQ_PL330_FLOW_017,REQ_PL330_FLOW_019
+      obligation: OBL_PL330_FLOW_BINDING
+      rule: 'DMAWFP peripheral[4:0]=x dynamically binds interface x to the executing channel. Per-accepted-request
+        data volume = function of CCRn (src/dst burst_len, burst size) only; the dr/da handshake selects WHEN, never
+        HOW MUCH. Model a per-interface request FIFO of configured depth D: accept up to D distinct outstanding
+        level requests without loss or coalescing; assert drready only while not full; never merge two distinct
+        level requests into one.'
+    flow_da_decode:
+      requirement: REQ_PL330_FLOW_008
+      obligation: OBL_PL330_FLOW_DA_CHANNEL
+      rule: datype_x map {00->single_complete,01->burst_complete,10->flush_request,11->reserved}. The model drives
+        datype 00/01 ONLY as a result of DMALDP/DMASTP completion (S->00, B->01) and datype 10 ONLY from DMAFLUSHP
+        or a burst-to-single fallback flush; datype 11 is never driven. Cross-check every driven datype against
+        a recorded source completion event.
+    flow_dr_channel:
+      requirement: REQ_PL330_FLOW_001,REQ_PL330_FLOW_002,REQ_PL330_FLOW_003,REQ_PL330_FLOW_006
+      obligation: OBL_PL330_FLOW_DR_CHANNEL
+      rule: Model 32 peripheral request interfaces (CR0.periph_req[0]=1, CR0.num_periph_req=31). For each interface
+        x, on an aclk tick where drvalid_x=1, atomically latch (drtype_x[1:0], drlast_x). Treat drlast_x as meaningful
+        only when drtype in {SINGLE(b00),BURST(b01)}; ignore drlast_x for FLUSH_ACK(b10) and RESERVED(b11). Expose
+        latched request as a single typed event consumed once per accepted handshake.
+    flow_flush_realign:
+      requirement: REQ_PL330_FLOW_015,REQ_PL330_FLOW_016
+      obligation: OBL_PL330_FLOW_FLUSH
+      rule: 'DMAFLUSHP (channel-thread-only; manager execution is illegal): clear tracked request/level state for
+        interface x and drive datype=b10 with davalid; expect drtype=b10 (drvalid) acknowledge re-sending current
+        level status. Burst-to-single fallback: when a burst request (drtype b01) lacks sufficient MFIFO data, perform
+        single transfers (count = f(CCRn, MFIFO occupancy)) issuing one datype=b00 per single, then issue datype=b10
+        flush request acknowledged by drtype=b10 to realign. Transfer count is NOT governed by the dr/da handshake.'
+    flow_ldp_stp_ack:
+      requirement: REQ_PL330_FLOW_013,REQ_PL330_FLOW_014
+      obligation: OBL_PL330_FLOW_LDP_STP
+      rule: 'DMALDPS: single load into MFIFO when flag==Single, then drive datype=b00 after last item (DMANOP if
+        Burst). DMALDPB: burst load when flag==Burst, then datype=b01 after last item (DMANOP if Single). DMASTPS:
+        single store when flag==Single, force AXI AWLEN=0 regardless of CCRn.dst_burst_len, then datype=b00 after
+        store+wresp (DMANOP if Burst). DMASTPB: store when flag==Burst, start burst only once MFIFO holds all burst
+        data, then datype=b01 after store+wresp (DMANOP if Single).'
+    flow_negative_reject:
+      requirement: REQ_PL330_FLOW_020,REQ_PL330_FLOW_021
+      obligation: OBL_PL330_FLOW_NEGATIVE
+      rule: If peripheral[4:0] of {DMAWFP,DMALDP,DMASTP,DMAFLUSHP} >= configured interface count (>=32), raise an
+        instruction abort and initiate NO dr/da handshake. If drvalid_x=1 with drtype_x=b11, do NOT classify as
+        single/burst/flush-ack (request rejected). The model NEVER drives datype_x=b11.
+    flow_security_abort:
+      requirement: REQ_PL330_FLOW_018
+      obligation: OBL_PL330_FLOW_SECURITY
+      rule: Model boot_periph_ns[x] latched at boot, fixed until aresetn deassert; CR4.PNS[x]==boot_periph_ns[x].
+        If a channel thread in Non-secure state executes any of {DMAWFP,DMALDP,DMASTP,DMAFLUSHP} addressing interface
+        x where PNS[x] indicates Secure (boot_periph_ns[x]==0), raise a channel thread abort (security/undefined-instruction
+        fault) and perform NO dr/da activity for that instruction.
+    flow_wfp_request_flag:
+      requirement: REQ_PL330_FLOW_011,REQ_PL330_FLOW_012
+      obligation: OBL_PL330_FLOW_WFP
+      rule: 'Maintain per-channel request_flag in {None,Single,Burst}, writable ONLY by DMAWFP. DMAWFP stalls the
+        channel PC until a qualifying dr request on interface x: WFPS resumes on single|burst and sets Single; WFPB
+        resumes only on burst (singles ignored) and sets Burst; WFPP resumes on actual drtype and sets Single|Burst
+        accordingly. Gate execution: {DMALDS,DMALDPS,DMASTPS} commit iff flag==Single else DMANOP; {DMALDB,DMALDPB,DMASTPB}
+        commit iff flag==Burst else DMANOP; {DMALD,DMAST} always commit.'
+    fs_apb_axi_security_boundary:
+      requirement: REQ_PL330_FS_014,REQ_PL330_FS_015
+      obligation: OBL_PL330_FS_006
+      rule: 'ISS-lite security-boundary model: an APB transaction is tagged by port (Secure/Non-secure); Secure-only
+        resources accept only Secure-port accesses, a Non-secure-port access to a Secure-only resource is denied
+        (no state change, read returns the defined non-privileged value, no Secure data leaked). AXI side: every
+        transaction issued for a thread drives AxPROT[1] = (thread_ns ? 1 : 0) on ARPROT[1] and AWPROT[1], including
+        instruction fetches.'
+    fs_dmago_periph_event_security:
+      requirement: REQ_PL330_FS_009,REQ_PL330_FS_010,REQ_PL330_FS_011
+      obligation: OBL_PL330_FS_004
+      rule: 'ISS-lite state-effect side: on DMAGO, started channel_ns = (ns==1) ? Nonsecure : manager_ns. If manager_ns==Nonsecure
+        and ns==0 => no start, set FTRD.dmago_err[4]. If target ch_state!=Stopped => no (re)start, set manager operand/state
+        error. Nonsecure channel accessing Secure-only/invalid periph via WFP/LDP/STP/FLUSHP => FTRn.ch_periph_err[6].
+        Nonsecure thread accessing Secure-only event via SEV/WFE => FTRD.mgr_evnt_err[5] or FTRn.ch_evnt_err[5].'
+    fs_fault_sources:
+      requirement: REQ_PL330_FS_008,REQ_PL330_FS_019,REQ_PL330_FS_020
+      obligation: OBL_PL330_FS_003
+      rule: 'ISS-lite maps fault stimuli to cause bits: AXI resp not in {OKAY,EXOKAY} on a fetch => instr_fetch_err[16];
+        on DMALD read-data => FTRn.data_read_err[18]; on DMAST write-data => FTRn.data_write_err[17]. Undefined/invalid
+        instruction => undef_instr[0]; invalid operand => operand_invalid[1]; if issued via debug interface also
+        dbg_instr[30]. MFIFO data error => mfifo_err[12]; DMAST with empty MFIFO => st_data_unavailable[13]; lockup/watchdog
+        => lockup_err[31]. Each sets the owning thread to Faulting.'
+    fs_fault_status_cause_regs:
+      requirement: REQ_PL330_FS_004,REQ_PL330_FS_005,REQ_PL330_FS_006,REQ_PL330_FS_007,REQ_PL330_FS_018
+      obligation: OBL_PL330_FS_002
+      rule: 'ISS-lite computes FSRD[0]=(manager_state==Faulting), FSRC[n]=(ch_state[n] in {Faulting,Faulting-completing})
+        with bits>=NUM_CHNLS forced 0. FTRD/FTRn are sticky cause vectors at the fixed bit positions, cleared only
+        by DMAKILL of the corresponding thread, reset 0x0. Invariant: FTRD!=0 => FSRD[0]==1 and DSR.DMA_STATUS==Faulting;
+        FTRn!=0 => FSRC[n]==1 and CSRn.CHANNEL_STATUS in {Faulting,Faulting-completing}; no cause bit may be set
+        without its FSR/status bit in the same observation.'
+    fs_status_security_regs:
+      requirement: REQ_PL330_FS_001,REQ_PL330_FS_002,REQ_PL330_FS_003,REQ_PL330_FS_017
+      obligation: OBL_PL330_FS_001
+      rule: ISS-lite maintains independent manager_ns and channel_ns[n] state. Projects DSR={DMA_STATUS(manager_state)@[3:0],
+        wakeup_event@[8:4], manager_ns@[9]}, CSRn={CHANNEL_STATUS(ch_state[n])@[3:0], wakeup_number@[8:4], wfp_bs@[15:14],
+        channel_ns[n]@[21]}, CR0={PERIPH_REQ@0,BOOT_EN@1,MGR_NS_AT_RST@2,NUM_CHNLS-1@[6:4],NUM_PERIPH_REQ@[16:12],NUM_EVENTS-1@[21:17]}
+        using the fixed status encodings. All listed fields read-only; APB writes to them produce no state change.
+    fsm_dmago:
+      requirement: REQ_PL330_FSM_009
+      obligation: OBL_PL330_FSM_GO
+      rule: 'On DMAGO targeting channel n: if n is Stopped and present then sequence (1) CPCn := imm32, (2) CSn.CNS
+        := ns operand per security rule, (3) channel n state Stopped->Executing, in that order. Else (not Stopped
+        or not configured) leave channel unchanged and drive manager to a precise abort -> Faulting (dmago_err).'
+    fsm_drain_terminate:
+      requirement: REQ_PL330_FSM_010, REQ_PL330_FSM_011, REQ_PL330_FSM_012
+      obligation: OBL_PL330_FSM_DRAIN
+      rule: 'DMAEND(channel): drain outstanding transfers -> Completing -> Stopped, or directly Stopped if previously
+        Faulting; flush MFIFO, invalidate thread cache. DMAEND(manager): Executing->Stopped, flush MFIFO, invalidate
+        cache. DMAKILL(debug-only): channel -> Killing, wait AXI ID==channel complete, invalidate channel cache,
+        purge MFIFO/read-buf/write-buf queues, -> Stopped; manager -> invalidate cache -> Stopped (no Killing).
+        Killing/Completing terminate to Stopped, Faulting completing terminates to Faulting, each only after AXI
+        signals outstanding-completion. DMAKILL is rejected if sourced from a channel program.'
+    fsm_exec_hub:
+      requirement: REQ_PL330_FSM_005, REQ_PL330_FSM_006
+      obligation: OBL_PL330_FSM_EXECHUB
+      rule: 'In Stopped: PC invalid, fetch_enable=0; only architected entry events leave Stopped (channel: manager
+        DMAGO while Stopped; manager: debug instruction). In Executing: PC valid, arbitration_eligible=1; permitted
+        next states are exactly the documented Executing-edge set per thread kind {Stopped,Cache miss,Updating PC,Waiting
+        for event,At barrier,Waiting for peripheral,Killing,Faulting completing,Faulting,Completing for channel}.
+        Any other transition is illegal.'
+    fsm_fault:
+      requirement: REQ_PL330_FSM_013, REQ_PL330_FSM_014
+      obligation: OBL_PL330_FSM_FAULT
+      rule: 'Transfer-time AXI error: channel Executing/transfer -> Faulting completing -> Faulting. Fetch-time
+        AXI error or undefined/invalid-operand instruction: thread -> Faulting directly. Record cause in FSM(0x030)/FSC(0x034)
+        bitmap and FTM(0x038)/FTCn(0x040+0x4n) bits {undef_instr[0],operand_invalid[1],dmago_err[4],mgr_evnt_err[5]};
+        assert irq_abort. Faulting is an indefinite stall: exit only on debug DMAEND/DMAKILL -> Stopped, never autonomously.
+        Security: NS manager DMAGO ns=0 -> no channel start, execute NOP, set FSM+FTM.dmago_err[4], manager->Faulting;
+        NS manager DMAWFE on secure event or DMASEV creating secure event -> set FTM.mgr_evnt_err[5], manager->Faulting.'
+    fsm_reset_state:
+      requirement: REQ_PL330_FSM_004
+      obligation: OBL_PL330_FSM_RESET
+      rule: At reset deassertion set every configured channel FSM := Stopped with CSn=0x0 and CNS=Secure. Manager
+        FSM := Stopped (DSR=0x0) if boot_from_pc(DEC_FSM_BOOT_FROM_PC)==LOW, else Executing with DPC := tied-off
+        boot PC.
+    fsm_state_encoding:
+      requirement: REQ_PL330_FSM_002, REQ_PL330_FSM_003, REQ_PL330_FSM_018
+      obligation: OBL_PL330_FSM_ENCODING
+      rule: 'Map channel state -> CSn[3:0] from the 12-code table (Stopped=0000,Executing=0001,Cache miss=0010,Updating
+        PC=0011,Waiting for event=0100,At barrier=0101,Queue busy=0110,Waiting for peripheral=0111,Killing=1000,Completing=1001,Faulting
+        completing=1110,Faulting=1111); codes 1010..1101 are unreachable. Map manager state -> DSR[3:0] only over
+        {0000,0001,0010,0011,0100,1111}; channel-only encodings forbidden for the manager. Status bits: CSn[21]
+        CNS := DMAGO ns operand, valid only when channel != Stopped; DSR[9] DNS := boot_manager_ns tie-off; CSn[15]
+        dmawfp_periph and CSn[14] dmawfp_b_ns := last DMAWFP operand form (p, s vs b).'
+    fsm_structure:
+      requirement: REQ_PL330_FSM_001, REQ_PL330_FSM_015
+      obligation: OBL_PL330_FSM_STRUCTURE
+      rule: 'Model 9 independent thread FSMs: 1 manager + 8 channels, with manager and channel as distinct kinds
+        owning distinct legal-state sets. Maintain DPC for the manager and CPCn (0x104+0x8n) per channel. CPCn =
+        invalid sentinel while channel state == Stopped; on DMAGO, CPCn := immediate program address; during fetch/execute,
+        CPCn advances monotonically. Assert channel-count == 8 and kind distinctness.'
+    irq_abort:
+      requirement: REQ_PL330_IRQ_016, REQ_PL330_IRQ_017
+      obligation: OBL_PL330_IRQ_ABORT
+      rule: 'Abort oracle: irq_abort = OR over all threads of (state==Faulting OR state==FaultingCompleting). A
+        channel abort sets FSC[ch] and moves channel ch through Faulting completing to Faulting; a manager abort
+        sets FSM[0] and moves manager to Faulting. A faulting thread leaves the faulting state (and contributes
+        0 to irq_abort) only after a DMAKILL is issued to it via DBGINST0/DBGCMD.'
+    irq_event_range:
+      requirement: REQ_PL330_IRQ_006
+      obligation: OBL_PL330_IRQ_EVENT_RANGE
+      rule: 'On DMASEV(N) or DMAWFE(N): if N>=NUM_EVENTS, move the executing thread to Faulting completing then
+        Faulting and assert no event/irq for N; else process normally. With NUM_EVENTS=32 every N in 0..31 is in-range
+        and never faults on this rule.'
+    irq_event_security:
+      requirement: REQ_PL330_IRQ_020, REQ_PL330_IRQ_023
+      obligation: OBL_PL330_IRQ_EVENT_SECURITY
+      rule: 'Security oracle: per the locked event-security partition (DEC_IRQ_005), if a Non-secure manager thread
+        executes DMAWFE on a secure event or DMASEV creating a secure event/interrupt, set FTM[5] (mgr_evnt_err),
+        move manager to Faulting (FSM[0]=1), and assert irq_abort. All event/interrupt/fault registers return 0
+        (RAZ) to non-secure APB accesses while manager_secure=1.'
+    irq_fault_regs:
+      requirement: REQ_PL330_IRQ_018, REQ_PL330_IRQ_019
+      obligation: OBL_PL330_IRQ_FAULT_REGS
+      rule: 'Fault register oracle: FSM.fs_mgr[0]=manager_faulting, [31:1]=0; FSC[N]=channel_N_faulting for N in
+        0..7, [31:8]=0; FTM bits {0:undef_instr,1:operand_invalid,4:dmago_err,5:mgr_evnt_err,16:instr_fetch_err,30:dbg_instr}
+        encode manager fault cause; FTCn encodes channel n fault cause; all RO reset 0, 8 FTCn present.'
+    irq_reg_map:
+      requirement: REQ_PL330_IRQ_010, REQ_PL330_IRQ_011, REQ_PL330_IRQ_012, REQ_PL330_IRQ_013
+      obligation: OBL_PL330_IRQ_REGS
+      rule: 'Register oracle: INTEN R/W reset 0 (bit N: 0=event,1=interrupt); ES[N] = event_active[N] OR irq[N];
+        INTSTATUS[N] = irq[N] AND INTEN[N] (0 when INTEN[N]=0); INTCLR WO write-1-to-clear: for each bit N written
+        1, if INTEN[N]=1 set irq[N]=0 else leave unchanged, bits written 0 leave irq[N] unchanged. All RO/WO and
+        RAZ-non-secure under secure manager.'
+    irq_sev_mode:
+      requirement: REQ_PL330_IRQ_003, REQ_PL330_IRQ_004, REQ_PL330_IRQ_005, REQ_PL330_IRQ_022
+      obligation: OBL_PL330_IRQ_SEV_MODE
+      rule: 'On DMASEV(N): sample mode=INTEN[N] at execution; if mode==0 set event_active[N] (broadcast) and leave
+        irq[N] unchanged; if mode==1 set irq[N]=1 and do not broadcast. A later INTEN[N]:1->0 transition does not
+        clear an already-set irq[N]; irq[N] persists until INTCLR. event_num must be 0..31.'
+    irq_status_clear:
+      requirement: REQ_PL330_IRQ_014, REQ_PL330_IRQ_021
+      obligation: OBL_PL330_IRQ_STATUS_CLEAR
+      rule: 'Clearing oracle: if INTEN[N]=1, irq[N] is cleared only by INTCLR write-1 to N and DMAWFE(N) does not
+        change irq[N]; if INTEN[N]=0, a consuming DMAWFE(N) clears event_active[N] (or one-cycle auto-clear if no
+        waiter) and INTCLR does not clear event_active[N]. ES[N] is always event_active[N] OR irq[N].'
+    irq_subsys_config:
+      requirement: REQ_PL330_IRQ_001, REQ_PL330_IRQ_002
+      obligation: OBL_PL330_IRQ_SUBSYS_CONFIG
+      rule: Model holds NUM_EVENTS=32 and NUM_IRQ=32 constants; CR0.num_events read returns b11111 = NUM_EVENTS-1
+        encoded as (field+1); INTEN/ES/INTSTATUS/INTCLR are modeled as 32-bit vectors; CR0 and these registers return
+        0 on any non-secure read while manager_secure=1.
+    isa_decode_stream:
+      requirement: REQ_PL330_ISA_001
+      obligation: OBL_PL330_ISA_DECODE
+      rule: ISS-lite maintains a PC over the program byte stream; for each fetch it matches opcode = byte0 & opmask
+        against the locked PL330 opcode/opmask table, reassembles multi-byte immediates little-endian, consumes
+        exactly size[opcode] bytes, and advances PC by size[opcode]; manager-thread vs channel-thread class is tracked
+        per program.
+    isa_illegal:
+      requirement: REQ_PL330_ISA_021
+      obligation: OBL_PL330_ISA_ILLEGAL
+      rule: ISS-lite classifies any encoding not matching a defined opcode/opmask entry, or any reserved/out-of-range
+        operand (DMAMOV rd in {3..7}; DMAGO/DMAWFP/DMALDP/DMASTP/DMAFLUSHP/DMASEV/DMAWFE id beyond configured count),
+        as illegal and emits the deterministic instance policy response (abort/fault-event/ignore), asserting that
+        no unrelated defined operation is executed.
+    isa_loop:
+      requirement: REQ_PL330_ISA_006
+      obligation: OBL_PL330_ISA_LOOP
+      rule: ISS-lite maintains LC0/LC1; DMALP sets LC[lc]=byte1+1 (1..256); DMALPEND nf=0 decrements LC[lc] and
+        jumps back byte1 bytes while non-zero (falls through at 0), nf=1 jumps back unconditionally subject to bs/cond
+        no-op; LC0 and LC1 are independent to support nesting.
+    isa_mem2mem:
+      requirement: REQ_PL330_ISA_020
+      obligation: OBL_PL330_ISA_MEM2MEM
+      rule: ISS-lite executes a fixed-ISA mem2mem program and computes bytes_per_body=burst_size_bytes*burst_len
+        and total=bytes_per_body*loop_count; it asserts mem_dst[0..total)==mem_src[0..total) and that no peripheral-handshake
+        instruction was required, confirming autonomous transfer correctness.
+    isa_register_move:
+      requirement: REQ_PL330_ISA_002
+      obligation: OBL_PL330_ISA_REGMOVE
+      rule: ISS-lite models SAR/CCR/DAR registers; DMAMOV writes imm32 LE to reg[rd] for rd in {0,1,2}; DMAADDH
+        computes reg[ra]=(reg[ra]+zeroext(imm16)) mod 2^32; DMAADNH computes reg[ra]=(reg[ra]+signext(imm16)) mod
+        2^32; CCR decode produces src/dst inc, burst_size=1<<field bytes, burst_len=field+1 beats, prot/ns/ia/cache/endian_swap
+        fields per the locked bit layout.
+    isa_thread_control:
+      requirement: REQ_PL330_ISA_008
+      obligation: OBL_PL330_ISA_THREADCTRL
+      rule: ISS-lite models per-channel PC and state plus manager thread; DMAGO sets channel[cn].PC=imm32 LE, state=Executing,
+        ns flag, requiring cn<configured channel count; DMAEND sets state=Stopped and releases resources; DMAKILL
+        sets the active thread to Killed/aborted immediately; DMANOP advances PC with no state change.
+    isa_transfer:
+      requirement: REQ_PL330_ISA_004
+      obligation: OBL_PL330_ISA_XFER
+      rule: ISS-lite models MFIFO and memory; DMALD moves CCR-shaped beats SAR->MFIFO, DMAST drains MFIFO->DAR,
+        DMASTZ writes zeros to DAR; for bs/cond=opcode&0x3, ALWAYS always executes while S/B execute only if form==recorded_dmawfp_type
+        else no-op; recorded type persists until DMAWFP update or DMAFLUSHP/reset clear.
+    reg_chan_context:
+      requirement: REQ_PL330_REG_012, REQ_PL330_REG_013, REQ_PL330_REG_014, REQ_PL330_REG_027
+      obligation: OBL_PL330_REG_CHAN_CTX
+      rule: 'For n in [0,num_chnls-1] model channel context written by channel-thread execution (DMAMOV/loop): CSRn={channel_status[3:0]
+        full enum, wakeup_number[8:4], DMAWFP burst[14]/periph[15], dns[21]} with status reset Stopped; CPCn=channel
+        PC reset 0; SARn/DARn/CCRn (no reset value, set by DMAMOV) and LC0n/LC1n (reset 0, set by loop execution)
+        at 0x400+n*0x20 +0/+4/+8/+0xC/+0x10. All RO via APB. Channel indices >= num_chnls are unmapped. Oracle predicts
+        expected APB read of every context field from modeled channel execution, independent of DUT outputs.'
+    reg_config_id:
+      requirement: REQ_PL330_REG_019, REQ_PL330_REG_020, REQ_PL330_REG_021, REQ_PL330_REG_022, REQ_PL330_REG_023,
+        REQ_PL330_REG_024, REQ_PL330_REG_025, REQ_PL330_REG_026
+      obligation: OBL_PL330_REG_CONFIG
+      rule: 'Hold the locked as-built configuration and emit expected RO read values: CR0 (num_events=32 via [21:17]+1,
+        num_periph_req=32 via [16:12]+1, num_chnls=8 via [6:4]+1, mgr_ns_at_rst[2], boot_en[1], periph_req[0]=1);
+        CR1 (num_i-cache_lines=16 via [7:4]+1, i-cache_len[2:0]=32B enum); CR2=boot_addr (default 0); CR3=INS per
+        boot_irq_ns (bits>=num_events 0); CR4=PNS per boot_periph_ns (bits>=num_periph_req 0); CRD (data_buffer_dep=1024
+        via [29:20]+1, rd_q_dep=16 via [19:16]+1, rd_cap=8 via [14:12]+1, wr_q_dep=16 via [11:8]+1, wr_cap=8 via
+        [6:4]+1, data_width=128b via [2:0] enum). Count fields decode raw+1; data_width and i-cache_len use explicit
+        enums. pcell_id[0..3] assemble 0xB105F00D; periph_id[0..3] return locked DDI0424A r0p0 part-number/revision
+        bytes. All RO.'
+    reg_fault_status:
+      requirement: REQ_PL330_REG_009, REQ_PL330_REG_010, REQ_PL330_REG_011
+      obligation: OBL_PL330_REG_FAULT
+      rule: Track manager and per-channel fault state. FSRC[n]=1 iff channel n is Faulting or Faulting-completing
+        over num_chnls bits; FTRD encodes the active manager fault cause set (undef instr, operand invalid, DMAGO
+        security, instr-fetch error, debug instr, etc.); FTRn (0x040+n*4) encodes channel n fault cause. Addresses
+        for n>=num_chnls are unmapped. Reset all 0. Predicts expected read values consistent with the modeled fault
+        machine.
+    reg_mgr_status:
+      requirement: REQ_PL330_REG_002, REQ_PL330_REG_003, REQ_PL330_REG_008
+      obligation: OBL_PL330_REG_DSR_STATUS
+      rule: ISS-lite models the manager thread state machine and exposes DSR={dma_status[3:0] in {0=Stopped,1=Executing,2=CacheMiss,3=UpdatingPC,4=WaitingEvent,15=Faulting},
+        wakeup_event[8:4], dns[9]}, DPC=current manager instruction address, FSRD[0]=manager-Faulting flag. At reset
+        dma_status=0, DPC=0, FSRD=0, dns=boot_manager_ns. Predicts expected APB read data for 0x000/0x004/0x030;
+        all RO so APB writes do not change model state.
+    fs_005_behavior:
+      requirement: REQ_PL330_FS_012
+      obligation: OBL_PL330_FS_005
+      rule: On entering Faulting/Faulting-completing the PL330 asserts irq_abort, sets the FSRD/FSRC bit, and latches
+        FTRD/FTRn; irq_abort remains asserted while one or more threads are faulting and deasserts only when none
+        remain; a faulting thread st
+    fs_007_behavior:
+      requirement: REQ_PL330_FS_016
+      obligation: OBL_PL330_FS_007
+      rule: At/after reset the manager and all channels are Stopped, FSRD=0, FSRC=0, FTRD=0, all FTRn=0, irq_abort
+        deasserted, and DSR.DNS equals CR0.MGR_NS_AT_RST; the manager begins execution only via a DBGCMD/DMAGO on
+        the debug interface, or autonom
+    isa_event_behavior:
+      requirement: REQ_PL330_ISA_014
+      obligation: OBL_PL330_ISA_EVENT
+      rule: DMAWFE stalls the channel until event event_num=byte1>>3 is signalled, honoring invalidate flag i; DMASEV
+        signals event byte1>>3 and, if that event bit is set in INTEN, asserts the corresponding irq output; ids
+        beyond configured count are i
+    axi_error_response_behavior:
+      requirement: REQ_PL330_AXI_0024
+      obligation: OBL_PL330_AXI_ERROR_RESPONSE
+      rule: On observing RRESP or BRESP = SLVERR or DECERR for a channel transaction, the DMAC aborts the affected
+        channel via the abort/interrupt mechanism and never silently retries the failed access.
+    axi_fixed_align_behavior:
+      requirement: REQ_PL330_AXI_0026
+      obligation: OBL_PL330_AXI_FIXED_ALIGN
+      rule: When the fixed-burst address is aligned to the programmed burst_size the burst is emitted normally;
+        when the address is not aligned to burst_size the channel is aborted as a programming restriction and the
+        misaligned fixed burst is not emit
+    axi_cache_guard_behavior:
+      requirement: REQ_PL330_AXI_0027
+      obligation: OBL_PL330_AXI_CACHE_GUARD
+      rule: The master never drives ARCACHE with ARCACHE[2:1]=b10 while ARCACHE[3]=0, and never drives AWCACHE with
+        {AWCACHE[3],AWCACHE[1]}=b10 while AWCACHE[2]=0; such CCR-derived illegal combinations are guarded (corrected
+        or rejected) so no protocol
+    axi_ccr_reset_behavior:
+      requirement: REQ_PL330_AXI_0030
+      obligation: OBL_PL330_AXI_CCR_RESET
+      rule: CC_n reads 0x0 at reset, decoding to burst_size=1 byte, burst_len=1 beat, endian_swap=none, src_inc=0,
+        dst_inc=0, prot=0, cache=0; the silicon reset state is independent of any assembler DMAMOV CCR default.
+    reg_int_behavior:
+      requirement: REQ_PL330_REG_004
+      obligation: OBL_PL330_REG_INT
+      rule: INT_EVENT_RIS[n] tracks raw pre-mask event status; INTMIS[n]=RIS[n] AND INTEN[n]; irq[n] asserts iff
+        INTMIS[n]=1; writing 1 to INTCLR[n] de-asserts latched INTMIS[n] and irq[n] while writing 0 is a no-op;
+        bits >= num_events read 0; reset al
+    reg_debug_security_behavior:
+      requirement: REQ_PL330_REG_018
+      obligation: OBL_PL330_REG_DEBUG_SECURITY
+      rule: 'The security-violating debug instruction is rejected: its architectural effect is NOT applied, and
+        the corresponding manager fault (FSRD/FTRD) or channel fault (FSRC/FTRn) is raised.'
+    reg_security_perm_behavior:
+      requirement: REQ_PL330_REG_028
+      obligation: OBL_PL330_REG_SECURITY_PERM
+      rule: Effective write/modify permission is the conjunction of accessing-port security state and CR3/CR4/DNS
+        ownership; a Non-secure access shall NOT modify a Secure-owned channel, IRQ, peripheral resource, or the
+        Secure manager (no state change o
+    reg_reset_boot_behavior:
+      requirement: REQ_PL330_REG_029
+      obligation: OBL_PL330_REG_RESET_BOOT
+      rule: 'At reset exit: boot_en(CR0[1])=0 -> manager Stopped (DSR[3:0]=0) awaiting DMAGO; boot_en=1 -> manager
+        Executing from CR2 boot_addr (DSR[3:0]=Executing); both modes implemented, default boot_from_pc=0. Manager
+        security follows boot_manager_n'
+cycle_rules:
+  pl330:
+    axi_cache_illegal_guard:
+      requirement: REQ_PL330_AXI_0027
+      obligation: OBL_PL330_AXI_CACHE_GUARD
+      rule: Given ARCACHE[3]=0 and AWCACHE[2]=0 tie-offs, the oracle asserts the master never drives ARCACHE with
+        ARCACHE[2:1]=b10 (i.e. ARCACHE[2]=1,ARCACHE[1]=0,ARCACHE[3]=0) nor AWCACHE with {AWCACHE[3],AWCACHE[1]}=b10
+        while AWCACHE[2]=0; CCR-derived combinations producing these illegal encodings must be guarded (corrected
+        or rejected). Emitting such an AxCACHE is a violation.
+    axi_ccr_reset:
+      requirement: REQ_PL330_AXI_0030
+      obligation: OBL_PL330_AXI_CCR_RESET
+      rule: After reset deassertion and before any DMAMOV CCR on channel n, the oracle asserts CC_n reads 0x0, decoding
+        to burst_size=1 byte, burst_len=1 beat, endian_swap=none, src_inc=0, dst_inc=0, prot=0, cache=0; the reset
+        state must be independent of any assembler DMAMOV CCR default.
+    axi_config_regs_timing:
+      requirement: ''
+      obligation: ''
+      rule: PL330 DDI0424A behavior for axi_config_regs_timing
+    axi_error_abort:
+      requirement: REQ_PL330_AXI_0024
+      obligation: OBL_PL330_AXI_ERROR_RESPONSE
+      rule: 'When the oracle observes RRESP or BRESP = SLVERR (b10) or DECERR (b11) on a channel transaction, it
+        requires the DMAC to abort that channel via the abort/interrupt mechanism within the defined response window
+        and requires that no silent retry of the failed access occurs. Negative scenario: error response with no
+        abort or with a silent retry is a violation.'
+    axi_fixed_align_abort:
+      requirement: REQ_PL330_AXI_0026
+      obligation: OBL_PL330_AXI_FIXED_ALIGN
+      rule: 'For a fixed-address burst (src_inc=0 or dst_inc=0) the oracle checks the corresponding SA_n/DA_n against
+        the programmed burst_size: if (address mod burst_size_bytes) != 0 the channel must abort as a programming
+        restriction and the misaligned fixed burst must not be emitted; aligned fixed bursts proceed normally.'
+    axi_memory_barriers:
+      requirement: REQ_PL330_AXI_0022, REQ_PL330_AXI_0023
+      obligation: OBL_PL330_AXI_BARRIERS
+      rule: 'The cycle oracle tracks per-channel pre-barrier outstanding sets. For DMARMB: no dependent read / use
+        of read data may be issued until every read issued before the DMARMB has received RLAST. For DMAWMB: the
+        channel may not proceed past the barrier (completion signaling or dependent writes) until every write issued
+        before the DMAWMB has received its B-channel response. Early release is a violation.'
+    axi_port_timing:
+      requirement: ''
+      obligation: ''
+      rule: PL330 DDI0424A behavior for axi_port_timing
+    axi_round_robin_issue:
+      requirement: REQ_PL330_AXI_0020
+      obligation: OBL_PL330_AXI_ARBITRATION
+      rule: The cycle oracle asserts at most one instruction issues per aclk cycle across all channel threads plus
+        the manager thread, that selection among ready threads follows a round-robin order (no starvation across
+        a full rotation), and that a thread with pending outstanding AXI reads/writes does not issue an AXI-dependent
+        instruction until those complete.
+    axi_tieoff_burst_lock:
+      requirement: REQ_PL330_AXI_0003, REQ_PL330_AXI_0004
+      obligation: OBL_PL330_AXI_TIEOFFS
+      rule: On every cycle an AR/AWVALID is asserted, the cycle-accurate checker samples ARBURST[1], AWBURST[1],
+        ARLOCK, AWLOCK and asserts they are 0; this protocol invariant holds on the handshake cycle of each transaction.
+    axi_wstrb_and_4kb:
+      requirement: REQ_PL330_AXI_0016
+      obligation: OBL_PL330_AXI_WSTRB_4KB
+      rule: On each AR/AW handshake the cycle checker first forms the size-aligned container base Aligned_Address
+        = AxADDR - (AxADDR mod (2^AxSIZE)) (equivalently AxADDR & ~((1<<AxSIZE)-1)), then computes (Aligned_Address
+        mod 4096) + (beats * bytes_per_beat for INCR, or bytes_per_beat for FIXED) and asserts the burst does not
+        cross a 4KB boundary (equivalently floor(Aligned_Address / 4096) == floor((Aligned_Address + beats * bytes_per_beat
+        - 1) / 4096)); the AXI4 4KB rule is evaluated over the size-aligned transfer container, not the raw start
+        address, so size-unaligned INCR starts are not falsely flagged; WSTRB is checked per write-data beat for
+        correct active-lane masking.
+    flow_da_handshake:
+      requirement: REQ_PL330_FLOW_007
+      obligation: OBL_PL330_FLOW_DA_CHANNEL
+      rule: A da acknowledge transfer is counted complete at an aclk rising edge iff (davalid_x==1 AND daready_x==1).
+        davalid_x==1 asserts datype_x[1:0] is valid. Exactly one acknowledge is delivered per such edge.
+    flow_da_stability:
+      requirement: REQ_PL330_FLOW_010
+      obligation: OBL_PL330_FLOW_DA_CHANNEL
+      rule: 'Stability invariants per cycle: davalid_x may go 0->1 any cycle but may go 1->0 only when daready_x==1;
+        datype_x[1:0] may change only when (daready_x==1 OR davalid_x==0); all da signals evaluated only on aclk
+        edges.'
+    flow_dr_handshake:
+      requirement: REQ_PL330_FLOW_004
+      obligation: OBL_PL330_FLOW_DR_PROTOCOL
+      rule: A dr request transfer is counted complete at an aclk rising edge iff (drvalid_x==1 AND drready_x==1).
+        Exactly one request is consumed per such edge. No request is consumed when either signal is low.
+    flow_dr_sample:
+      requirement: REQ_PL330_FLOW_003,REQ_PL330_FLOW_005
+      obligation: OBL_PL330_FLOW_DR_CHANNEL
+      rule: 'At each aclk rising edge: if drvalid_x==1 then drtype_x and drlast_x are sampled in the SAME cycle;
+        decode drtype map {00->single,01->burst,10->flush_ack,11->reserved} as level (re-evaluated every cycle,
+        not edge-triggered on the peripheral signal). If drvalid_x==0, no request control is sampled this cycle.'
+    flow_dr_stability:
+      requirement: REQ_PL330_FLOW_009
+      obligation: OBL_PL330_FLOW_DR_PROTOCOL
+      rule: 'Stability invariants per cycle: drvalid_x may go 0->1 any cycle but may go 1->0 only in a cycle where
+        drready_x==1; drtype_x[1:0] and drlast_x may change only when (drready_x==1 OR drvalid_x==0); all dr signals
+        are evaluated only on aclk edges. Flag any violation while the bound thread is active (not Stopped).'
+    flow_flush_handshake:
+      requirement: REQ_PL330_FLOW_015
+      obligation: OBL_PL330_FLOW_FLUSH
+      rule: 'Flush handshake ordering: DMAC drives datype_x=b10 with davalid_x; transfer completes when daready_x=1;
+        peripheral then drives drtype_x=b10 with drvalid_x; this dr transfer completes when drready_x=1 and re-establishes
+        the interface level status. Both legs occur on aclk edges.'
+    flow_no_handshake_on_abort:
+      requirement: REQ_PL330_FLOW_020
+      obligation: OBL_PL330_FLOW_NEGATIVE
+      rule: On an out-of-range peripheral[4:0] abort, no davalid_x assertion, no datype_x change, and no acceptance
+        of drvalid_x occurs for the aborted instruction across all subsequent cycles attributable to it; the abort
+        is signaled without any dr/da edge activity.
+    flow_request_fifo:
+      requirement: REQ_PL330_FLOW_019
+      obligation: OBL_PL330_FLOW_BINDING
+      rule: Per-interface outstanding-request count must never exceed configured depth D and accepted requests must
+        equal requests later serviced (no loss). When occupancy==D, drready_x must be deasserted (back-pressure)
+        rather than dropping a request.
+    flow_stp_ack_after_wresp:
+      requirement: REQ_PL330_FLOW_014
+      obligation: OBL_PL330_FLOW_LDP_STP
+      rule: 'For DMASTP, the da acknowledge (datype drive with davalid) must NOT precede reception of the buffered
+        AXI write response for the store; temporally: store_issue -> last_beat -> bresp_received -> datype_ack.
+        Flag any datype acknowledge asserted before bresp_received.'
+    fs_001_timing:
+      requirement: ''
+      obligation: ''
+      rule: PL330 DDI0424A behavior for fs_001_timing
+    fs_006_timing:
+      requirement: ''
+      obligation: ''
+      rule: PL330 DDI0424A behavior for fs_006_timing
+    fs_dmago_periph_event_security:
+      requirement: REQ_PL330_FS_009,REQ_PL330_FS_011
+      obligation: OBL_PL330_FS_004
+      rule: 'Cycle/protocol side of DMAGO and peripheral/event security: the security/start decision and the resulting
+        fault latch are evaluated in the cycle the offending instruction commits, and no channel start nor peripheral/event
+        access side effect occurs in the same or later cycle once the security check fails (registered fault, in-cycle
+        decode of the violation).'
+    fs_fault_irq_recovery:
+      requirement: REQ_PL330_FS_012,REQ_PL330_FS_013
+      obligation: OBL_PL330_FS_005
+      rule: 'ISS-lite temporal rule: in the cycle a thread enters Faulting/Faulting-completing, irq_abort asserts
+        and the FSR bit + FTR cause latch; irq_abort = OR over all threads in a faulting state and deasserts only
+        when that OR is 0. A faulting thread issues no further transactions. DMAKILL by Nonsecure at a Secure target
+        itself faults and clears nothing; DMAKILL of equal-or-higher privilege clears Faulting, the FSR bit, and
+        the FTR cause, returning the thread to Stopped on the kill-complete cycle.'
+    fs_reset_state:
+      requirement: REQ_PL330_FS_016
+      obligation: OBL_PL330_FS_007
+      rule: 'ISS-lite reset rule: while/after reset, manager_state=Stopped, all ch_state[n]=Stopped, FSRD=FSRC=FTRD=all
+        FTRn=0, irq_abort=0, and DSR.DNS=CR0.MGR_NS_AT_RST. No transfer/state change occurs until the first start
+        event, which may only be a DBGCMD/DMAGO on the debug interface or, when CR0.BOOT_EN=1, an autonomous fetch
+        from the configured boot address.'
+    fsm_arbitration:
+      requirement: REQ_PL330_FSM_016
+      obligation: OBL_PL330_FSM_ARB
+      rule: 'Eligibility set = threads currently in Executing (manager + channels); stall/wait/drain states excluded.
+        Instruction-issue grant rotates round-robin over the eligible set (pointer advances past the last granted
+        eligible thread). Liveness: any thread that remains continuously eligible is granted within at most |eligible_set|
+        arbitration rounds; no indefinite starvation.'
+    fsm_debug_path:
+      requirement: REQ_PL330_FSM_017
+      obligation: OBL_PL330_FSM_DEBUG
+      rule: 'Debug-issue handshake: host writes DBGINST0 (thread bit 0=mgr/1=chan + opcode), writes DBGINST1 (imm32
+        for DMAGO), polls DBGSTATUS.dbgstatus until 0 (idle), writes 0 to DBGCMD to execute; DUT sets dbgstatus=1
+        while executing and clears to 0 on completion. APB real-time issuable instruction set is exactly {DMAGO,DMASEV,DMAKILL};
+        an instruction presented on the security-incorrect (secure vs non-secure) APB interface is ignored (no state
+        change).'
+    fsm_dmago_sequence:
+      requirement: REQ_PL330_FSM_009
+      obligation: OBL_PL330_FSM_GO
+      rule: 'The DMAGO actions are ordered and atomic with respect to channel observability: CPCn load and CNS set
+        are committed no later than the Stopped->Executing transition cycle; the channel is not observable in Executing
+        with a stale CPCn or unset CNS.'
+    fsm_reset_timing:
+      requirement: REQ_PL330_FSM_004
+      obligation: OBL_PL330_FSM_RESET
+      rule: The reset state is established and observable on the first cycle after reset deassertion; no intermediate
+        non-reset state may be observed between reset deassertion and the architected reset state.
+    fsm_transient_release:
+      requirement: REQ_PL330_FSM_007, REQ_PL330_FSM_008
+      obligation: OBL_PL330_FSM_TRANSIENT
+      rule: Cache miss -> Executing on cache-fill-done; Updating PC -> Executing on pc-computed; each may instead
+        go to Faulting on an in-progress-access fault, and to no other state. Waiting for event -> Executing on
+        matching DMASEV/event index Wakeup[8:4]; At barrier -> Executing when awaited AXI transactions complete;
+        Waiting for peripheral -> Executing when peripheral provides data index Wakeup[8:4]. Exactly one release
+        transition per state; At barrier and Waiting for peripheral are channel-only; no autonomous exit.
+    irq_apb_access:
+      requirement: REQ_PL330_IRQ_010, REQ_PL330_IRQ_011, REQ_PL330_IRQ_012, REQ_PL330_IRQ_013, REQ_PL330_IRQ_018,
+        REQ_PL330_IRQ_019, REQ_PL330_IRQ_020, REQ_PL330_IRQ_023
+      obligation: OBL_PL330_IRQ_REGS
+      rule: 'APB cycle oracle: each register access at its mapped offset (INTEN 0x020, ES 0x024, INTSTATUS 0x028,
+        INTCLR 0x02C, FSM 0x030, FSC 0x034, FTM 0x038, FTC0..FTC7 0x040..0x05C) returns the modeled value on PREADY;
+        non-secure access while manager_secure=1 returns 0 (RAZ); register reset values are 0x0.'
+    irq_event_pulse:
+      requirement: REQ_PL330_IRQ_007, REQ_PL330_IRQ_008, REQ_PL330_IRQ_009
+      obligation: OBL_PL330_IRQ_EVENT_WAIT
+      rule: 'Cycle oracle: a DMASEV(N) in event mode pulses event[N] for exactly one cycle, auto-cleared the next
+        cycle unless one or more threads are pre-armed (already waiting) on N. Any thread with wfe_pending[N] at
+        the DMASEV cycle is unstalled that cycle; all such threads unstall together. A DMAWFE(N) issued after the
+        pulse cycle observes event[N]=0 and remains stalled until the next DMASEV(N).'
+    irq_output_level:
+      requirement: REQ_PL330_IRQ_015, REQ_PL330_IRQ_024
+      obligation: OBL_PL330_IRQ_OUTPUT_LEVEL
+      rule: 'Output cycle oracle: irq[N] is active-HIGH and level-held; once set HIGH by DMASEV(N) with INTEN[N]=1
+        it stays HIGH each cycle until INTCLR clears bit N. irq[31:0] and irq_abort change as single-domain level
+        transitions only (at most one logical level change per event), with no internal CDC synchronization modeled.'
+    isa_barrier:
+      requirement: REQ_PL330_ISA_012
+      obligation: OBL_PL330_ISA_BARRIER
+      rule: ISS-lite tracks outstanding read and write counts per channel; DMARMB blocks PC advance until outstanding_reads==0;
+        DMAWMB blocks until outstanding_writes==0; the temporal property G(barrier_active -> pc_held U prior_accesses_drained)
+        holds and post-barrier accesses observe completion of pre-barrier accesses.
+    isa_decode_stream:
+      requirement: REQ_PL330_ISA_001
+      obligation: OBL_PL330_ISA_DECODE
+      rule: ISS-lite asserts that per fetch the consumed_byte_count equals the per-instruction size and pc'==pc+size,
+        with no partial or overlapping consumption across instruction boundaries.
+    isa_event:
+      requirement: REQ_PL330_ISA_014
+      obligation: OBL_PL330_ISA_EVENT
+      rule: ISS-lite models event signals and INTEN; DMAWFE stalls the channel until event_num=byte1>>3 is signalled
+        (honoring invalidate flag i); DMASEV asserts event[ev] and, when INTEN[ev]==1, asserts irq[ev]; event/interrupt
+        ids must be < configured event/interrupt count.
+    isa_illegal:
+      requirement: REQ_PL330_ISA_021
+      obligation: OBL_PL330_ISA_ILLEGAL
+      rule: 'ISS-lite asserts the cycle-level determinism property: for a fixed illegal encoding and instance policy,
+        the channel/manager produces the same response sequence every time and never advances into executing an
+        unrelated defined opcode.'
+    isa_loop:
+      requirement: REQ_PL330_ISA_007
+      obligation: OBL_PL330_ISA_LOOP
+      rule: ISS-lite asserts that a finite DMALP/DMALPEND pair executes its body exactly byte1+1 times and that
+        the forever (nf=1) form repeats until terminated by DMAKILL or a conditional no-op, with the backward jump
+        landing on the loop body start address.
+    isa_peripheral:
+      requirement: REQ_PL330_ISA_013
+      obligation: OBL_PL330_ISA_PERIPH
+      rule: ISS-lite models peripheral request/ack handshake; DMAWFP stalls until peripheral periph=byte1>>3 asserts
+        a request matching bs (S/B/P) then records request_type; DMALDP/DMASTP perform the load/store only when
+        form matches recorded_type and pulse the peripheral notify/ack; DMAFLUSHP clears the request state and resyncs
+        the handshake; all periph ids must be < configured peripheral-request count.
+    isa_thread_control:
+      requirement: REQ_PL330_ISA_009
+      obligation: OBL_PL330_ISA_THREADCTRL
+      rule: 'ISS-lite asserts the cycle-level state transitions: DMAGO transitions the target channel into Executing
+        and loads its PC before its first instruction issues; DMAEND transitions to Stopped after resource release;
+        DMAKILL forces termination within the kill latency without issuing further instructions of the aborted program.'
+    reg_apb_protocol:
+      requirement: REQ_PL330_REG_001, REQ_PL330_REG_015
+      obligation: OBL_PL330_REG_APB_PROTOCOL
+      rule: 'Model the APB access protocol over the 0x1000 map exposed identically on Secure and Non-secure ports:
+        read at a mapped offset returns the modeled current register value; write to a writable register updates
+        model state; RO offsets ignore writes; WO offsets (INTCLR/DBGCMD/DBGINST0/DBGINST1) ignore reads (read-data
+        undefined/0 per policy); unmapped or out-of-range offsets produce the locked APB error-response (or defined
+        ignore) outcome. Oracle gives expected PRDATA and error/side-effect outcome per transaction class and port.'
+    reg_debug_issue:
+      requirement: REQ_PL330_REG_016, REQ_PL330_REG_017
+      obligation: OBL_PL330_REG_DEBUG
+      rule: 'Model the debug issue sequence: DBGINST0 supplies thread-select[0] (0 manager/1 channel), channel number[10:8],
+        instr[7:0] in [23:16], instr[15:8] in [31:24]; DBGINST1[31:0] supplies instr[47:16]. On DBGCMD=0b00 write,
+        assemble the 6-byte instruction and inject it into the selected manager or channel thread; DBGSTATUS[0]
+        transitions Idle(0)->Busy(1) during issue then returns to Idle. Reset DBGSTATUS=Idle. Oracle predicts DBGSTATUS
+        timing and the issued instruction''s target thread/opcode.'
+    reg_debug_security_reject:
+      requirement: REQ_PL330_REG_018
+      obligation: OBL_PL330_REG_DEBUG_SECURITY
+      rule: 'When a debug-injected instruction''s security context is illegal (issuing-port ns not permitted for
+        the target, e.g. Non-secure-issued DMAGO targeting a Secure channel, or an instruction the port may not
+        run), the model rejects it: no architectural effect is applied AND it raises the matching fault (manager:
+        FSRD set + FTRD DMAGO-security/debug-instruction cause; channel: FSRC[n] set + FTRn cause). Oracle predicts
+        that the targeted state is unchanged and the corresponding fault registers assert.'
+    reg_int_mask_clear:
+      requirement: REQ_PL330_REG_004, REQ_PL330_REG_005, REQ_PL330_REG_006, REQ_PL330_REG_007
+      obligation: OBL_PL330_REG_INT
+      rule: 'Per event n in [0,num_events-1]: maintain RIS[n]=raw event/interrupt status, INTEN[n]=routing select;
+        compute INTMIS[n]=RIS[n] AND INTEN[n] and irq[n]=INTMIS[n] (irq asserts iff INTMIS=1). INTCLR write-1 to
+        bit n clears latched INTMIS[n] and irq[n] on the next registered cycle; INTCLR write-0 leaves bit n unchanged.
+        Bits >= num_events read 0; reset all 0. Oracle gives expected irq[n] timing and INTMIS/RIS read values cycle-by-cycle.'
+    reg_reset_boot:
+      requirement: REQ_PL330_REG_029, REQ_PL330_REG_030
+      obligation: OBL_PL330_REG_RESET_BOOT
+      rule: 'At reset exit set manager initial state from tie-offs: boot_en(CR0[1])=boot_from_pc; boot_en=0 -> dma_status=Stopped(0)
+        awaiting DMAGO, boot_en=1 -> dma_status=Executing from PC=CR2 boot_addr. Set manager security from boot_manager_ns
+        -> CR0[2] mgr_ns_at_rst and DSR[9] dns (default Secure). Defaults: boot_from_pc=0, Secure manager. Oracle
+        predicts DSR[3:0], DSR[9], CR0[1:2], and whether the manager begins executing from CR2 after reset deassertion.'
+    reg_security_perm:
+      requirement: REQ_PL330_REG_028
+      obligation: OBL_PL330_REG_SECURITY_PERM
+      rule: 'Compute effective per-register write/modify permission as accessing-port-security AND resource-ownership,
+        where ownership is derived from CR3 (per-IRQ ns), CR4 (per-peripheral ns), and per-channel/manager DNS.
+        A Non-secure access to a Secure-owned channel, IRQ, peripheral resource, or the Secure manager is denied:
+        model state does not change. Oracle predicts, for each (port-security, target-ownership) pair, whether the
+        write applies and the resulting register state.'
+approved_equivalent_oracles: []

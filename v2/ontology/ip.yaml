@@ -1,0 +1,16 @@
+schema: ip_object.v1
+id: pl330
+name: pl330
+owner: codex
+status: draft
+created_at: 2026-06-23T13:09:44Z
+stages:
+  - req
+  - rtl
+  - tb
+  - sim
+  - lint
+  - cov
+  - formal
+  - syn
+  - signoff

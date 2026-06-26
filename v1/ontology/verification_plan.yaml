@@ -1,0 +1,3916 @@
+schema_version: oag_verification_plan.v1
+ip: pl330_mem2mem_channel
+strategy_policy:
+  owner_role: oag-verification-strategy-agent
+  tb_writer_may_define_strategy: false
+  canonical_tb_methodology_file: ontology/tb_methodology.yaml
+planned_scenarios:
+- id: SCN_PL330_FS_001
+  obligations:
+  - OBL_PL330_FS_001
+  contracts:
+  - CONTRACT_PL330_FS_001
+  expected_scoreboard_rows:
+  - EVT_PL330_FS_001
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.fs_status_security_regs
+    - cycle_rules.pl330.fs_001_timing
+- id: SCN_PL330_FS_002
+  obligations:
+  - OBL_PL330_FS_002
+  contracts:
+  - CONTRACT_PL330_FS_002
+  expected_scoreboard_rows:
+  - EVT_PL330_FS_002
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.fs_fault_status_cause_regs
+- id: SCN_PL330_FS_003
+  obligations:
+  - OBL_PL330_FS_003
+  contracts:
+  - CONTRACT_PL330_FS_003
+  expected_scoreboard_rows:
+  - EVT_PL330_FS_003
+  expected_source:
+    kind: behavior_model
+    refs: &id001
+    - behavior_model.pl330.fs_fault_sources
+- id: SCN_PL330_FS_003_NEG
+  obligations:
+  - OBL_PL330_FS_003
+  contracts:
+  - CONTRACT_PL330_FS_003
+  expected_scoreboard_rows:
+  - EVT_PL330_FS_003
+  expected_source:
+    kind: behavior_model
+    refs: *id001
+- id: SCN_PL330_FS_004
+  obligations:
+  - OBL_PL330_FS_004
+  contracts:
+  - CONTRACT_PL330_FS_004
+  expected_scoreboard_rows:
+  - EVT_PL330_FS_004
+  expected_source:
+    kind: behavior_model
+    refs: &id002
+    - cycle_rules.pl330.fs_dmago_periph_event_security
+    - behavior_model.pl330.fs_dmago_periph_event_security
+- id: SCN_PL330_FS_004_NEG
+  obligations:
+  - OBL_PL330_FS_004
+  contracts:
+  - CONTRACT_PL330_FS_004
+  expected_scoreboard_rows:
+  - EVT_PL330_FS_004
+  expected_source:
+    kind: behavior_model
+    refs: *id002
+- id: SCN_PL330_FS_005
+  obligations:
+  - OBL_PL330_FS_005
+  contracts:
+  - CONTRACT_PL330_FS_005
+  expected_scoreboard_rows:
+  - EVT_PL330_FS_005
+  expected_source:
+    kind: cycle_rules
+    refs: &id003
+    - cycle_rules.pl330.fs_fault_irq_recovery
+- id: SCN_PL330_FS_005_NEG
+  obligations:
+  - OBL_PL330_FS_005
+  contracts:
+  - CONTRACT_PL330_FS_005
+  expected_scoreboard_rows:
+  - EVT_PL330_FS_005
+  expected_source:
+    kind: cycle_rules
+    refs: *id003
+- id: SCN_PL330_FS_006
+  obligations:
+  - OBL_PL330_FS_006
+  contracts:
+  - CONTRACT_PL330_FS_006
+  expected_scoreboard_rows:
+  - EVT_PL330_FS_006
+  expected_source:
+    kind: behavior_model
+    refs: &id004
+    - behavior_model.pl330.fs_apb_axi_security_boundary
+    - cycle_rules.pl330.fs_006_timing
+- id: SCN_PL330_FS_006_NEG
+  obligations:
+  - OBL_PL330_FS_006
+  contracts:
+  - CONTRACT_PL330_FS_006
+  expected_scoreboard_rows:
+  - EVT_PL330_FS_006
+  expected_source:
+    kind: behavior_model
+    refs: *id004
+- id: SCN_PL330_FS_007
+  obligations:
+  - OBL_PL330_FS_007
+  contracts:
+  - CONTRACT_PL330_FS_007
+  expected_scoreboard_rows:
+  - EVT_PL330_FS_007
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.fs_reset_state
+- id: SCN_PL330_ISA_DECODE
+  obligations:
+  - OBL_PL330_ISA_DECODE
+  contracts:
+  - CONTRACT_PL330_ISA_DECODE
+  expected_scoreboard_rows:
+  - EVT_PL330_ISA_DECODE
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.isa_decode_stream
+    - cycle_rules.pl330.isa_decode_stream
+- id: SCN_PL330_ISA_REGMOVE
+  obligations:
+  - OBL_PL330_ISA_REGMOVE
+  contracts:
+  - CONTRACT_PL330_ISA_REGMOVE
+  expected_scoreboard_rows:
+  - EVT_PL330_ISA_REGMOVE
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.isa_register_move
+- id: SCN_PL330_ISA_XFER
+  obligations:
+  - OBL_PL330_ISA_XFER
+  contracts:
+  - CONTRACT_PL330_ISA_XFER
+  expected_scoreboard_rows:
+  - EVT_PL330_ISA_XFER
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.isa_transfer
+- id: SCN_PL330_ISA_LOOP
+  obligations:
+  - OBL_PL330_ISA_LOOP
+  contracts:
+  - CONTRACT_PL330_ISA_LOOP
+  expected_scoreboard_rows:
+  - EVT_PL330_ISA_LOOP
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.isa_loop
+    - cycle_rules.pl330.isa_loop
+- id: SCN_PL330_ISA_THREADCTRL
+  obligations:
+  - OBL_PL330_ISA_THREADCTRL
+  contracts:
+  - CONTRACT_PL330_ISA_THREADCTRL
+  expected_scoreboard_rows:
+  - EVT_PL330_ISA_THREADCTRL
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.isa_thread_control
+    - cycle_rules.pl330.isa_thread_control
+- id: SCN_PL330_ISA_BARRIER
+  obligations:
+  - OBL_PL330_ISA_BARRIER
+  contracts:
+  - CONTRACT_PL330_ISA_BARRIER
+  expected_scoreboard_rows:
+  - EVT_PL330_ISA_BARRIER
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.isa_barrier
+- id: SCN_PL330_ISA_PERIPH
+  obligations:
+  - OBL_PL330_ISA_PERIPH
+  contracts:
+  - CONTRACT_PL330_ISA_PERIPH
+  expected_scoreboard_rows:
+  - EVT_PL330_ISA_PERIPH
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.isa_peripheral
+- id: SCN_PL330_ISA_EVENT
+  obligations:
+  - OBL_PL330_ISA_EVENT
+  contracts:
+  - CONTRACT_PL330_ISA_EVENT
+  expected_scoreboard_rows:
+  - EVT_PL330_ISA_EVENT
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.isa_event
+- id: SCN_PL330_ISA_MEM2MEM
+  obligations:
+  - OBL_PL330_ISA_MEM2MEM
+  contracts:
+  - CONTRACT_PL330_ISA_MEM2MEM
+  expected_scoreboard_rows:
+  - EVT_PL330_ISA_MEM2MEM
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.isa_mem2mem
+- id: SCN_PL330_ISA_ILLEGAL
+  obligations:
+  - OBL_PL330_ISA_ILLEGAL
+  contracts:
+  - CONTRACT_PL330_ISA_ILLEGAL
+  expected_scoreboard_rows:
+  - EVT_PL330_ISA_ILLEGAL
+  expected_source:
+    kind: behavior_model
+    refs: &id005
+    - behavior_model.pl330.isa_illegal
+    - cycle_rules.pl330.isa_illegal
+- id: SCN_PL330_ISA_ILLEGAL_NEG
+  obligations:
+  - OBL_PL330_ISA_ILLEGAL
+  contracts:
+  - CONTRACT_PL330_ISA_ILLEGAL
+  expected_scoreboard_rows:
+  - EVT_PL330_ISA_ILLEGAL
+  expected_source:
+    kind: behavior_model
+    refs: *id005
+- id: SCN_PL330_FLOW_1
+  obligations:
+  - OBL_PL330_FLOW_DR_CHANNEL
+  contracts:
+  - CONTRACT_PL330_FLOW_DR_CHANNEL
+  expected_scoreboard_rows:
+  - EVT_PL330_FLOW_DR_CHANNEL
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.flow_dr_channel
+    - cycle_rules.pl330.flow_dr_sample
+- id: SCN_PL330_FLOW_2
+  obligations:
+  - OBL_PL330_FLOW_DR_PROTOCOL
+  contracts:
+  - CONTRACT_PL330_FLOW_DR_PROTOCOL
+  expected_scoreboard_rows:
+  - EVT_PL330_FLOW_DR_PROTOCOL
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.flow_dr_handshake
+    - cycle_rules.pl330.flow_dr_stability
+- id: SCN_PL330_FLOW_3
+  obligations:
+  - OBL_PL330_FLOW_DA_CHANNEL
+  contracts:
+  - CONTRACT_PL330_FLOW_DA_CHANNEL
+  expected_scoreboard_rows:
+  - EVT_PL330_FLOW_DA_CHANNEL
+  expected_source:
+    kind: behavior_model
+    refs:
+    - cycle_rules.pl330.flow_da_handshake
+    - cycle_rules.pl330.flow_da_stability
+    - behavior_model.pl330.flow_da_decode
+- id: SCN_PL330_FLOW_4
+  obligations:
+  - OBL_PL330_FLOW_WFP
+  contracts:
+  - CONTRACT_PL330_FLOW_WFP
+  expected_scoreboard_rows:
+  - EVT_PL330_FLOW_WFP
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.flow_wfp_request_flag
+- id: SCN_PL330_FLOW_5
+  obligations:
+  - OBL_PL330_FLOW_LDP_STP
+  contracts:
+  - CONTRACT_PL330_FLOW_LDP_STP
+  expected_scoreboard_rows:
+  - EVT_PL330_FLOW_LDP_STP
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.flow_ldp_stp_ack
+    - cycle_rules.pl330.flow_stp_ack_after_wresp
+- id: SCN_PL330_FLOW_6
+  obligations:
+  - OBL_PL330_FLOW_FLUSH
+  contracts:
+  - CONTRACT_PL330_FLOW_FLUSH
+  expected_scoreboard_rows:
+  - EVT_PL330_FLOW_FLUSH
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.flow_flush_realign
+    - cycle_rules.pl330.flow_flush_handshake
+- id: SCN_PL330_FLOW_7
+  obligations:
+  - OBL_PL330_FLOW_BINDING
+  contracts:
+  - CONTRACT_PL330_FLOW_BINDING
+  expected_scoreboard_rows:
+  - EVT_PL330_FLOW_BINDING
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.flow_binding_fifo
+    - cycle_rules.pl330.flow_request_fifo
+- id: SCN_PL330_FLOW_8
+  obligations:
+  - OBL_PL330_FLOW_SECURITY
+  contracts:
+  - CONTRACT_PL330_FLOW_SECURITY
+  expected_scoreboard_rows:
+  - EVT_PL330_FLOW_SECURITY
+  expected_source:
+    kind: behavior_model
+    refs: &id006
+    - behavior_model.pl330.flow_security_abort
+- id: SCN_PL330_FLOW_8_NS_SECURE_ABORT
+  obligations:
+  - OBL_PL330_FLOW_SECURITY
+  contracts:
+  - CONTRACT_PL330_FLOW_SECURITY
+  expected_scoreboard_rows:
+  - EVT_PL330_FLOW_SECURITY
+  expected_source:
+    kind: behavior_model
+    refs: *id006
+- id: SCN_PL330_FLOW_9
+  obligations:
+  - OBL_PL330_FLOW_NEGATIVE
+  contracts:
+  - CONTRACT_PL330_FLOW_NEGATIVE
+  expected_scoreboard_rows:
+  - EVT_PL330_FLOW_NEGATIVE
+  expected_source:
+    kind: behavior_model
+    refs: &id007
+    - behavior_model.pl330.flow_negative_reject
+    - cycle_rules.pl330.flow_no_handshake_on_abort
+- id: SCN_PL330_FLOW_9_OOR_RESERVED
+  obligations:
+  - OBL_PL330_FLOW_NEGATIVE
+  contracts:
+  - CONTRACT_PL330_FLOW_NEGATIVE
+  expected_scoreboard_rows:
+  - EVT_PL330_FLOW_NEGATIVE
+  expected_source:
+    kind: behavior_model
+    refs: *id007
+- id: SCN_PL330_FSM_STRUCTURE
+  obligations:
+  - OBL_PL330_FSM_STRUCTURE
+  contracts:
+  - CONTRACT_PL330_FSM_STRUCTURE
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_STRUCTURE
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.fsm_structure
+- id: SCN_PL330_FSM_ENCODING
+  obligations:
+  - OBL_PL330_FSM_ENCODING
+  contracts:
+  - CONTRACT_PL330_FSM_ENCODING
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_ENCODING
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.fsm_state_encoding
+- id: SCN_PL330_FSM_RESET
+  obligations:
+  - OBL_PL330_FSM_RESET
+  contracts:
+  - CONTRACT_PL330_FSM_RESET
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_RESET
+  expected_source:
+    kind: behavior_model
+    refs:
+    - cycle_rules.pl330.fsm_reset_timing
+    - behavior_model.pl330.fsm_reset_state
+- id: SCN_PL330_FSM_EXECHUB
+  obligations:
+  - OBL_PL330_FSM_EXECHUB
+  contracts:
+  - CONTRACT_PL330_FSM_EXECHUB
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_EXECHUB
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.fsm_exec_hub
+- id: SCN_PL330_FSM_TRANSIENT
+  obligations:
+  - OBL_PL330_FSM_TRANSIENT
+  contracts:
+  - CONTRACT_PL330_FSM_TRANSIENT
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_TRANSIENT
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.fsm_transient_release
+- id: SCN_PL330_FSM_GO
+  obligations:
+  - OBL_PL330_FSM_GO
+  contracts:
+  - CONTRACT_PL330_FSM_GO
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_GO
+  expected_source:
+    kind: behavior_model
+    refs: &id008
+    - cycle_rules.pl330.fsm_dmago_sequence
+    - behavior_model.pl330.fsm_dmago
+- id: SCN_PL330_FSM_GO_NEG
+  obligations:
+  - OBL_PL330_FSM_GO
+  contracts:
+  - CONTRACT_PL330_FSM_GO
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_GO
+  expected_source:
+    kind: behavior_model
+    refs: *id008
+- id: SCN_PL330_FSM_DRAIN
+  obligations:
+  - OBL_PL330_FSM_DRAIN
+  contracts:
+  - CONTRACT_PL330_FSM_DRAIN
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_DRAIN
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.fsm_drain_terminate
+- id: SCN_PL330_FSM_FAULT
+  obligations:
+  - OBL_PL330_FSM_FAULT
+  contracts:
+  - CONTRACT_PL330_FSM_FAULT
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_FAULT
+  expected_source:
+    kind: behavior_model
+    refs: &id009
+    - behavior_model.pl330.fsm_fault
+- id: SCN_PL330_FSM_FAULT_NEG
+  obligations:
+  - OBL_PL330_FSM_FAULT
+  contracts:
+  - CONTRACT_PL330_FSM_FAULT
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_FAULT
+  expected_source:
+    kind: behavior_model
+    refs: *id009
+- id: SCN_PL330_FSM_ARB
+  obligations:
+  - OBL_PL330_FSM_ARB
+  contracts:
+  - CONTRACT_PL330_FSM_ARB
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_ARB
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.fsm_arbitration
+- id: SCN_PL330_FSM_DEBUG
+  obligations:
+  - OBL_PL330_FSM_DEBUG
+  contracts:
+  - CONTRACT_PL330_FSM_DEBUG
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_DEBUG
+  expected_source:
+    kind: cycle_rules
+    refs: &id010
+    - cycle_rules.pl330.fsm_debug_path
+- id: SCN_PL330_FSM_DEBUG_NEG
+  obligations:
+  - OBL_PL330_FSM_DEBUG
+  contracts:
+  - CONTRACT_PL330_FSM_DEBUG
+  expected_scoreboard_rows:
+  - EVT_PL330_FSM_DEBUG
+  expected_source:
+    kind: cycle_rules
+    refs: *id010
+- id: SCN_PL330_AXI_PORT
+  obligations:
+  - OBL_PL330_AXI_PORT
+  contracts:
+  - CONTRACT_PL330_AXI_PORT
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_PORT
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.axi_port_structure
+    - cycle_rules.pl330.axi_port_timing
+- id: SCN_PL330_AXI_TIEOFFS
+  obligations:
+  - OBL_PL330_AXI_TIEOFFS
+  contracts:
+  - CONTRACT_PL330_AXI_TIEOFFS
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_TIEOFFS
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.axi_tieoff_burst_lock
+    - cycle_rules.pl330.axi_tieoff_burst_lock
+- id: SCN_PL330_AXI_ADDR_REGS
+  obligations:
+  - OBL_PL330_AXI_ADDR_REGS
+  contracts:
+  - CONTRACT_PL330_AXI_ADDR_REGS
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_ADDR_REGS
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.axi_addr_reg_increment
+- id: SCN_PL330_AXI_CCR_SHAPING
+  obligations:
+  - OBL_PL330_AXI_CCR_SHAPING
+  contracts:
+  - CONTRACT_PL330_AXI_CCR_SHAPING
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_CCR_SHAPING
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.axi_ccr_burst_shaping
+- id: SCN_PL330_AXI_ID_IFETCH
+  obligations:
+  - OBL_PL330_AXI_ID_IFETCH
+  contracts:
+  - CONTRACT_PL330_AXI_ID_IFETCH
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_ID_IFETCH
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.axi_id_and_ifetch
+- id: SCN_PL330_AXI_WSTRB_4KB
+  obligations:
+  - OBL_PL330_AXI_WSTRB_4KB
+  contracts:
+  - CONTRACT_PL330_AXI_WSTRB_4KB
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_WSTRB_4KB
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.axi_wstrb_and_4kb
+    - cycle_rules.pl330.axi_wstrb_and_4kb
+- id: SCN_PL330_AXI_OUTSTANDING_BUFFERS
+  obligations:
+  - OBL_PL330_AXI_OUTSTANDING_BUFFERS
+  contracts:
+  - CONTRACT_PL330_AXI_OUTSTANDING_BUFFERS
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_OUTSTANDING_BUFFERS
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.axi_outstanding_and_buffers
+- id: SCN_PL330_AXI_ARBITRATION
+  obligations:
+  - OBL_PL330_AXI_ARBITRATION
+  contracts:
+  - CONTRACT_PL330_AXI_ARBITRATION
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_ARBITRATION
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.axi_round_robin_issue
+- id: SCN_PL330_AXI_ORDERING
+  obligations:
+  - OBL_PL330_AXI_ORDERING
+  contracts:
+  - CONTRACT_PL330_AXI_ORDERING
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_ORDERING
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.axi_per_channel_ordering
+- id: SCN_PL330_AXI_BARRIERS
+  obligations:
+  - OBL_PL330_AXI_BARRIERS
+  contracts:
+  - CONTRACT_PL330_AXI_BARRIERS
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_BARRIERS
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.axi_memory_barriers
+- id: SCN_PL330_AXI_ERROR_RESPONSE
+  obligations:
+  - OBL_PL330_AXI_ERROR_RESPONSE
+  contracts:
+  - CONTRACT_PL330_AXI_ERROR_RESPONSE
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_ERROR_RESPONSE
+  expected_source:
+    kind: cycle_rules
+    refs: &id011
+    - cycle_rules.pl330.axi_error_abort
+- id: SCN_PL330_AXI_ERROR_RESPONSE_NEG
+  obligations:
+  - OBL_PL330_AXI_ERROR_RESPONSE
+  contracts:
+  - CONTRACT_PL330_AXI_ERROR_RESPONSE
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_ERROR_RESPONSE
+  expected_source:
+    kind: cycle_rules
+    refs: *id011
+- id: SCN_PL330_AXI_ENDIAN_SWAP
+  obligations:
+  - OBL_PL330_AXI_ENDIAN_SWAP
+  contracts:
+  - CONTRACT_PL330_AXI_ENDIAN_SWAP
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_ENDIAN_SWAP
+  expected_source:
+    kind: behavior_model
+    refs: &id012
+    - behavior_model.pl330.axi_endian_swap
+- id: SCN_PL330_AXI_ENDIAN_SWAP_NEG
+  obligations:
+  - OBL_PL330_AXI_ENDIAN_SWAP
+  contracts:
+  - CONTRACT_PL330_AXI_ENDIAN_SWAP
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_ENDIAN_SWAP
+  expected_source:
+    kind: behavior_model
+    refs: *id012
+- id: SCN_PL330_AXI_FIXED_ALIGN
+  obligations:
+  - OBL_PL330_AXI_FIXED_ALIGN
+  contracts:
+  - CONTRACT_PL330_AXI_FIXED_ALIGN
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_FIXED_ALIGN
+  expected_source:
+    kind: cycle_rules
+    refs: &id013
+    - cycle_rules.pl330.axi_fixed_align_abort
+- id: SCN_PL330_AXI_FIXED_ALIGN_NEG
+  obligations:
+  - OBL_PL330_AXI_FIXED_ALIGN
+  contracts:
+  - CONTRACT_PL330_AXI_FIXED_ALIGN
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_FIXED_ALIGN
+  expected_source:
+    kind: cycle_rules
+    refs: *id013
+- id: SCN_PL330_AXI_CACHE_GUARD
+  obligations:
+  - OBL_PL330_AXI_CACHE_GUARD
+  contracts:
+  - CONTRACT_PL330_AXI_CACHE_GUARD
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_CACHE_GUARD
+  expected_source:
+    kind: cycle_rules
+    refs: &id014
+    - cycle_rules.pl330.axi_cache_illegal_guard
+- id: SCN_PL330_AXI_CACHE_GUARD_NEG
+  obligations:
+  - OBL_PL330_AXI_CACHE_GUARD
+  contracts:
+  - CONTRACT_PL330_AXI_CACHE_GUARD
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_CACHE_GUARD
+  expected_source:
+    kind: cycle_rules
+    refs: *id014
+- id: SCN_PL330_AXI_LENGTH_CONSERVATION
+  obligations:
+  - OBL_PL330_AXI_LENGTH_CONSERVATION
+  contracts:
+  - CONTRACT_PL330_AXI_LENGTH_CONSERVATION
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_LENGTH_CONSERVATION
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.axi_length_conservation
+- id: SCN_PL330_AXI_CONFIG_REGS
+  obligations:
+  - OBL_PL330_AXI_CONFIG_REGS
+  contracts:
+  - CONTRACT_PL330_AXI_CONFIG_REGS
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_CONFIG_REGS
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.axi_config_registers
+    - cycle_rules.pl330.axi_config_regs_timing
+- id: SCN_PL330_AXI_CCR_RESET
+  obligations:
+  - OBL_PL330_AXI_CCR_RESET
+  contracts:
+  - CONTRACT_PL330_AXI_CCR_RESET
+  expected_scoreboard_rows:
+  - EVT_PL330_AXI_CCR_RESET
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.axi_ccr_reset
+- id: SCN_PL330_IRQ_SUBSYS_CONFIG
+  obligations:
+  - OBL_PL330_IRQ_SUBSYS_CONFIG
+  contracts:
+  - CONTRACT_PL330_IRQ_SUBSYS_CONFIG
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_SUBSYS_CONFIG
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.irq_subsys_config
+- id: SCN_PL330_IRQ_SEV_MODE
+  obligations:
+  - OBL_PL330_IRQ_SEV_MODE
+  contracts:
+  - CONTRACT_PL330_IRQ_SEV_MODE
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_SEV_MODE
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.irq_sev_mode
+- id: SCN_PL330_IRQ_EVENT_WAIT
+  obligations:
+  - OBL_PL330_IRQ_EVENT_WAIT
+  contracts:
+  - CONTRACT_PL330_IRQ_EVENT_WAIT
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_EVENT_WAIT
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.irq_event_pulse
+- id: SCN_PL330_IRQ_EVENT_RANGE
+  obligations:
+  - OBL_PL330_IRQ_EVENT_RANGE
+  contracts:
+  - CONTRACT_PL330_IRQ_EVENT_RANGE
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_EVENT_RANGE
+  expected_source:
+    kind: behavior_model
+    refs: &id015
+    - behavior_model.pl330.irq_event_range
+- id: SCN_PL330_IRQ_EVENT_RANGE_OOR
+  obligations:
+  - OBL_PL330_IRQ_EVENT_RANGE
+  contracts:
+  - CONTRACT_PL330_IRQ_EVENT_RANGE
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_EVENT_RANGE
+  expected_source:
+    kind: behavior_model
+    refs: *id015
+- id: SCN_PL330_IRQ_REGS
+  obligations:
+  - OBL_PL330_IRQ_REGS
+  contracts:
+  - CONTRACT_PL330_IRQ_REGS
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_REGS
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.irq_reg_map
+    - cycle_rules.pl330.irq_apb_access
+- id: SCN_PL330_IRQ_STATUS_CLEAR
+  obligations:
+  - OBL_PL330_IRQ_STATUS_CLEAR
+  contracts:
+  - CONTRACT_PL330_IRQ_STATUS_CLEAR
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_STATUS_CLEAR
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.irq_status_clear
+- id: SCN_PL330_IRQ_OUTPUT_LEVEL
+  obligations:
+  - OBL_PL330_IRQ_OUTPUT_LEVEL
+  contracts:
+  - CONTRACT_PL330_IRQ_OUTPUT_LEVEL
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_OUTPUT_LEVEL
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.irq_output_level
+- id: SCN_PL330_IRQ_ABORT
+  obligations:
+  - OBL_PL330_IRQ_ABORT
+  contracts:
+  - CONTRACT_PL330_IRQ_ABORT
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_ABORT
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.irq_abort
+- id: SCN_PL330_IRQ_FAULT_REGS
+  obligations:
+  - OBL_PL330_IRQ_FAULT_REGS
+  contracts:
+  - CONTRACT_PL330_IRQ_FAULT_REGS
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_FAULT_REGS
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.irq_fault_regs
+    - cycle_rules.pl330.irq_apb_access
+- id: SCN_PL330_IRQ_EVENT_SECURITY
+  obligations:
+  - OBL_PL330_IRQ_EVENT_SECURITY
+  contracts:
+  - CONTRACT_PL330_IRQ_EVENT_SECURITY
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_EVENT_SECURITY
+  expected_source:
+    kind: behavior_model
+    refs: &id016
+    - behavior_model.pl330.irq_event_security
+    - cycle_rules.pl330.irq_apb_access
+- id: SCN_PL330_IRQ_EVENT_SECURITY_VIOL
+  obligations:
+  - OBL_PL330_IRQ_EVENT_SECURITY
+  contracts:
+  - CONTRACT_PL330_IRQ_EVENT_SECURITY
+  expected_scoreboard_rows:
+  - EVT_PL330_IRQ_EVENT_SECURITY
+  expected_source:
+    kind: behavior_model
+    refs: *id016
+- id: SCN_PL330_REG_1
+  obligations:
+  - OBL_PL330_REG_DSR_STATUS
+  contracts:
+  - CONTRACT_PL330_REG_MGR_STATUS
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_MGR_STATUS
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.reg_mgr_status
+- id: SCN_PL330_REG_2
+  obligations:
+  - OBL_PL330_REG_INT
+  contracts:
+  - CONTRACT_PL330_REG_INT
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_INT
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.reg_int_mask_clear
+- id: SCN_PL330_REG_3
+  obligations:
+  - OBL_PL330_REG_FAULT
+  contracts:
+  - CONTRACT_PL330_REG_FAULT
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_FAULT
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.reg_fault_status
+- id: SCN_PL330_REG_4
+  obligations:
+  - OBL_PL330_REG_CHAN_CTX
+  contracts:
+  - CONTRACT_PL330_REG_CHAN_CTX
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_CHAN_CTX
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.reg_chan_context
+- id: SCN_PL330_REG_5
+  obligations:
+  - OBL_PL330_REG_APB_PROTOCOL
+  contracts:
+  - CONTRACT_PL330_REG_APB_PROTOCOL
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_APB_PROTOCOL
+  expected_source:
+    kind: cycle_rules
+    refs: &id017
+    - cycle_rules.pl330.reg_apb_protocol
+- id: 'SCN_PL330_REG_5_NEG: read/write to an unmapped or out-of-range offset, write to an RO register, and read
+    of a WO register; expect no side effect and locked error-response/ignore behavior.'
+  obligations:
+  - OBL_PL330_REG_APB_PROTOCOL
+  contracts:
+  - CONTRACT_PL330_REG_APB_PROTOCOL
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_APB_PROTOCOL
+  expected_source:
+    kind: cycle_rules
+    refs: *id017
+- id: SCN_PL330_REG_6
+  obligations:
+  - OBL_PL330_REG_DEBUG
+  contracts:
+  - CONTRACT_PL330_REG_DEBUG
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_DEBUG
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.reg_debug_issue
+- id: SCN_PL330_REG_7
+  obligations:
+  - OBL_PL330_REG_DEBUG_SECURITY
+  contracts:
+  - CONTRACT_PL330_REG_DEBUG_SECURITY
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_DEBUG_SECURITY
+  expected_source:
+    kind: cycle_rules
+    refs: &id018
+    - cycle_rules.pl330.reg_debug_security_reject
+- id: 'SCN_PL330_REG_7_NEG: Non-secure-issued DMAGO targets a Secure channel (and a debug instruction the issuing
+    port may not run); expect no effect applied and FSRD/FTRD or FSRC/FTRn fault asserted.'
+  obligations:
+  - OBL_PL330_REG_DEBUG_SECURITY
+  contracts:
+  - CONTRACT_PL330_REG_DEBUG_SECURITY
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_DEBUG_SECURITY
+  expected_source:
+    kind: cycle_rules
+    refs: *id018
+- id: SCN_PL330_REG_8
+  obligations:
+  - OBL_PL330_REG_CONFIG
+  contracts:
+  - CONTRACT_PL330_REG_CONFIG
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_CONFIG
+  expected_source:
+    kind: behavior_model
+    refs:
+    - behavior_model.pl330.reg_config_id
+- id: SCN_PL330_REG_9
+  obligations:
+  - OBL_PL330_REG_SECURITY_PERM
+  contracts:
+  - CONTRACT_PL330_REG_SECURITY_PERM
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_SECURITY_PERM
+  expected_source:
+    kind: cycle_rules
+    refs: &id019
+    - cycle_rules.pl330.reg_security_perm
+- id: 'SCN_PL330_REG_9_NEG: Non-secure APB write attempts to modify a Secure-owned channel/IRQ/peripheral/manager;
+    expect the write to have no effect on Secure-owned state.'
+  obligations:
+  - OBL_PL330_REG_SECURITY_PERM
+  contracts:
+  - CONTRACT_PL330_REG_SECURITY_PERM
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_SECURITY_PERM
+  expected_source:
+    kind: cycle_rules
+    refs: *id019
+- id: SCN_PL330_REG_10
+  obligations:
+  - OBL_PL330_REG_RESET_BOOT
+  contracts:
+  - CONTRACT_PL330_REG_RESET_BOOT
+  expected_scoreboard_rows:
+  - EVT_PL330_REG_RESET_BOOT
+  expected_source:
+    kind: cycle_rules
+    refs:
+    - cycle_rules.pl330.reg_reset_boot
+coverage_goals:
+- id: COV_PL330_FS_001
+  contract: CONTRACT_PL330_FS_001
+  obligation: OBL_PL330_FS_001
+  requirement: REQ_PL330_FS_001
+  description: Cover CONTRACT_PL330_FS_001 for passing checks.
+- id: COV_PL330_FS_002
+  contract: CONTRACT_PL330_FS_002
+  obligation: OBL_PL330_FS_002
+  requirement: REQ_PL330_FS_004
+  description: Cover CONTRACT_PL330_FS_002 for passing checks.
+- id: COV_PL330_FS_003
+  contract: CONTRACT_PL330_FS_003
+  obligation: OBL_PL330_FS_003
+  requirement: REQ_PL330_FS_008
+  description: Cover CONTRACT_PL330_FS_003 for passing checks.
+- id: COV_PL330_FS_004
+  contract: CONTRACT_PL330_FS_004
+  obligation: OBL_PL330_FS_004
+  requirement: REQ_PL330_FS_009
+  description: Cover CONTRACT_PL330_FS_004 for passing checks.
+- id: COV_PL330_FS_005
+  contract: CONTRACT_PL330_FS_005
+  obligation: OBL_PL330_FS_005
+  requirement: REQ_PL330_FS_012
+  description: Cover CONTRACT_PL330_FS_005 for passing checks.
+- id: COV_PL330_FS_006
+  contract: CONTRACT_PL330_FS_006
+  obligation: OBL_PL330_FS_006
+  requirement: REQ_PL330_FS_014
+  description: Cover CONTRACT_PL330_FS_006 for passing checks.
+- id: COV_PL330_FS_007
+  contract: CONTRACT_PL330_FS_007
+  obligation: OBL_PL330_FS_007
+  requirement: REQ_PL330_FS_016
+  description: Cover CONTRACT_PL330_FS_007 for passing checks.
+- id: COV_PL330_ISA_DECODE
+  contract: CONTRACT_PL330_ISA_DECODE
+  obligation: OBL_PL330_ISA_DECODE
+  requirement: REQ_PL330_ISA_001
+  description: Cover CONTRACT_PL330_ISA_DECODE for passing checks.
+- id: COV_PL330_ISA_REGMOVE
+  contract: CONTRACT_PL330_ISA_REGMOVE
+  obligation: OBL_PL330_ISA_REGMOVE
+  requirement: REQ_PL330_ISA_002
+  description: Cover CONTRACT_PL330_ISA_REGMOVE for passing checks.
+- id: COV_PL330_ISA_XFER
+  contract: CONTRACT_PL330_ISA_XFER
+  obligation: OBL_PL330_ISA_XFER
+  requirement: REQ_PL330_ISA_004
+  description: Cover CONTRACT_PL330_ISA_XFER for passing checks.
+- id: COV_PL330_ISA_LOOP
+  contract: CONTRACT_PL330_ISA_LOOP
+  obligation: OBL_PL330_ISA_LOOP
+  requirement: REQ_PL330_ISA_006
+  description: Cover CONTRACT_PL330_ISA_LOOP for passing checks.
+- id: COV_PL330_ISA_THREADCTRL
+  contract: CONTRACT_PL330_ISA_THREADCTRL
+  obligation: OBL_PL330_ISA_THREADCTRL
+  requirement: REQ_PL330_ISA_008
+  description: Cover CONTRACT_PL330_ISA_THREADCTRL for passing checks.
+- id: COV_PL330_ISA_BARRIER
+  contract: CONTRACT_PL330_ISA_BARRIER
+  obligation: OBL_PL330_ISA_BARRIER
+  requirement: REQ_PL330_ISA_012
+  description: Cover CONTRACT_PL330_ISA_BARRIER for passing checks.
+- id: COV_PL330_ISA_PERIPH
+  contract: CONTRACT_PL330_ISA_PERIPH
+  obligation: OBL_PL330_ISA_PERIPH
+  requirement: REQ_PL330_ISA_013
+  description: Cover CONTRACT_PL330_ISA_PERIPH for passing checks.
+- id: COV_PL330_ISA_EVENT
+  contract: CONTRACT_PL330_ISA_EVENT
+  obligation: OBL_PL330_ISA_EVENT
+  requirement: REQ_PL330_ISA_014
+  description: Cover CONTRACT_PL330_ISA_EVENT for passing checks.
+- id: COV_PL330_ISA_MEM2MEM
+  contract: CONTRACT_PL330_ISA_MEM2MEM
+  obligation: OBL_PL330_ISA_MEM2MEM
+  requirement: REQ_PL330_ISA_020
+  description: Cover CONTRACT_PL330_ISA_MEM2MEM for passing checks.
+- id: COV_PL330_ISA_ILLEGAL
+  contract: CONTRACT_PL330_ISA_ILLEGAL
+  obligation: OBL_PL330_ISA_ILLEGAL
+  requirement: REQ_PL330_ISA_021
+  description: Cover CONTRACT_PL330_ISA_ILLEGAL for passing checks.
+- id: COV_PL330_FLOW_DR_CHANNEL
+  contract: CONTRACT_PL330_FLOW_DR_CHANNEL
+  obligation: OBL_PL330_FLOW_DR_CHANNEL
+  requirement: REQ_PL330_FLOW_001
+  description: Cover CONTRACT_PL330_FLOW_DR_CHANNEL for passing checks.
+- id: COV_PL330_FLOW_DR_PROTOCOL
+  contract: CONTRACT_PL330_FLOW_DR_PROTOCOL
+  obligation: OBL_PL330_FLOW_DR_PROTOCOL
+  requirement: REQ_PL330_FLOW_004
+  description: Cover CONTRACT_PL330_FLOW_DR_PROTOCOL for passing checks.
+- id: COV_PL330_FLOW_DA_CHANNEL
+  contract: CONTRACT_PL330_FLOW_DA_CHANNEL
+  obligation: OBL_PL330_FLOW_DA_CHANNEL
+  requirement: REQ_PL330_FLOW_007
+  description: Cover CONTRACT_PL330_FLOW_DA_CHANNEL for passing checks.
+- id: COV_PL330_FLOW_WFP
+  contract: CONTRACT_PL330_FLOW_WFP
+  obligation: OBL_PL330_FLOW_WFP
+  requirement: REQ_PL330_FLOW_011
+  description: Cover CONTRACT_PL330_FLOW_WFP for passing checks.
+- id: COV_PL330_FLOW_LDP_STP
+  contract: CONTRACT_PL330_FLOW_LDP_STP
+  obligation: OBL_PL330_FLOW_LDP_STP
+  requirement: REQ_PL330_FLOW_013
+  description: Cover CONTRACT_PL330_FLOW_LDP_STP for passing checks.
+- id: COV_PL330_FLOW_FLUSH
+  contract: CONTRACT_PL330_FLOW_FLUSH
+  obligation: OBL_PL330_FLOW_FLUSH
+  requirement: REQ_PL330_FLOW_015
+  description: Cover CONTRACT_PL330_FLOW_FLUSH for passing checks.
+- id: COV_PL330_FLOW_BINDING
+  contract: CONTRACT_PL330_FLOW_BINDING
+  obligation: OBL_PL330_FLOW_BINDING
+  requirement: REQ_PL330_FLOW_017
+  description: Cover CONTRACT_PL330_FLOW_BINDING for passing checks.
+- id: COV_PL330_FLOW_SECURITY
+  contract: CONTRACT_PL330_FLOW_SECURITY
+  obligation: OBL_PL330_FLOW_SECURITY
+  requirement: REQ_PL330_FLOW_018
+  description: Cover CONTRACT_PL330_FLOW_SECURITY for passing checks.
+- id: COV_PL330_FLOW_NEGATIVE
+  contract: CONTRACT_PL330_FLOW_NEGATIVE
+  obligation: OBL_PL330_FLOW_NEGATIVE
+  requirement: REQ_PL330_FLOW_020
+  description: Cover CONTRACT_PL330_FLOW_NEGATIVE for passing checks.
+- id: COV_PL330_FSM_STRUCTURE
+  contract: CONTRACT_PL330_FSM_STRUCTURE
+  obligation: OBL_PL330_FSM_STRUCTURE
+  requirement: REQ_PL330_FSM_001
+  description: Cover CONTRACT_PL330_FSM_STRUCTURE for passing checks.
+- id: COV_PL330_FSM_ENCODING
+  contract: CONTRACT_PL330_FSM_ENCODING
+  obligation: OBL_PL330_FSM_ENCODING
+  requirement: REQ_PL330_FSM_002
+  description: Cover CONTRACT_PL330_FSM_ENCODING for passing checks.
+- id: COV_PL330_FSM_RESET
+  contract: CONTRACT_PL330_FSM_RESET
+  obligation: OBL_PL330_FSM_RESET
+  requirement: REQ_PL330_FSM_004
+  description: Cover CONTRACT_PL330_FSM_RESET for passing checks.
+- id: COV_PL330_FSM_EXECHUB
+  contract: CONTRACT_PL330_FSM_EXECHUB
+  obligation: OBL_PL330_FSM_EXECHUB
+  requirement: REQ_PL330_FSM_005
+  description: Cover CONTRACT_PL330_FSM_EXECHUB for passing checks.
+- id: COV_PL330_FSM_TRANSIENT
+  contract: CONTRACT_PL330_FSM_TRANSIENT
+  obligation: OBL_PL330_FSM_TRANSIENT
+  requirement: REQ_PL330_FSM_007
+  description: Cover CONTRACT_PL330_FSM_TRANSIENT for passing checks.
+- id: COV_PL330_FSM_GO
+  contract: CONTRACT_PL330_FSM_GO
+  obligation: OBL_PL330_FSM_GO
+  requirement: REQ_PL330_FSM_009
+  description: Cover CONTRACT_PL330_FSM_GO for passing checks.
+- id: COV_PL330_FSM_DRAIN
+  contract: CONTRACT_PL330_FSM_DRAIN
+  obligation: OBL_PL330_FSM_DRAIN
+  requirement: REQ_PL330_FSM_010
+  description: Cover CONTRACT_PL330_FSM_DRAIN for passing checks.
+- id: COV_PL330_FSM_FAULT
+  contract: CONTRACT_PL330_FSM_FAULT
+  obligation: OBL_PL330_FSM_FAULT
+  requirement: REQ_PL330_FSM_013
+  description: Cover CONTRACT_PL330_FSM_FAULT for passing checks.
+- id: COV_PL330_FSM_ARB
+  contract: CONTRACT_PL330_FSM_ARB
+  obligation: OBL_PL330_FSM_ARB
+  requirement: REQ_PL330_FSM_016
+  description: Cover CONTRACT_PL330_FSM_ARB for passing checks.
+- id: COV_PL330_FSM_DEBUG
+  contract: CONTRACT_PL330_FSM_DEBUG
+  obligation: OBL_PL330_FSM_DEBUG
+  requirement: REQ_PL330_FSM_017
+  description: Cover CONTRACT_PL330_FSM_DEBUG for passing checks.
+- id: COV_PL330_AXI_PORT
+  contract: CONTRACT_PL330_AXI_PORT
+  obligation: OBL_PL330_AXI_PORT
+  requirement: REQ_PL330_AXI_0001
+  description: Cover CONTRACT_PL330_AXI_PORT for passing checks.
+- id: COV_PL330_AXI_TIEOFFS
+  contract: CONTRACT_PL330_AXI_TIEOFFS
+  obligation: OBL_PL330_AXI_TIEOFFS
+  requirement: REQ_PL330_AXI_0003
+  description: Cover CONTRACT_PL330_AXI_TIEOFFS for passing checks.
+- id: COV_PL330_AXI_ADDR_REGS
+  contract: CONTRACT_PL330_AXI_ADDR_REGS
+  obligation: OBL_PL330_AXI_ADDR_REGS
+  requirement: REQ_PL330_AXI_0005
+  description: Cover CONTRACT_PL330_AXI_ADDR_REGS for passing checks.
+- id: COV_PL330_AXI_CCR_SHAPING
+  contract: CONTRACT_PL330_AXI_CCR_SHAPING
+  obligation: OBL_PL330_AXI_CCR_SHAPING
+  requirement: REQ_PL330_AXI_0007
+  description: Cover CONTRACT_PL330_AXI_CCR_SHAPING for passing checks.
+- id: COV_PL330_AXI_ID_IFETCH
+  contract: CONTRACT_PL330_AXI_ID_IFETCH
+  obligation: OBL_PL330_AXI_ID_IFETCH
+  requirement: REQ_PL330_AXI_0013
+  description: Cover CONTRACT_PL330_AXI_ID_IFETCH for passing checks.
+- id: COV_PL330_AXI_WSTRB_4KB
+  contract: CONTRACT_PL330_AXI_WSTRB_4KB
+  obligation: OBL_PL330_AXI_WSTRB_4KB
+  requirement: REQ_PL330_AXI_0015
+  description: Cover CONTRACT_PL330_AXI_WSTRB_4KB for passing checks.
+- id: COV_PL330_AXI_OUTSTANDING_BUFFERS
+  contract: CONTRACT_PL330_AXI_OUTSTANDING_BUFFERS
+  obligation: OBL_PL330_AXI_OUTSTANDING_BUFFERS
+  requirement: REQ_PL330_AXI_0017
+  description: Cover CONTRACT_PL330_AXI_OUTSTANDING_BUFFERS for passing checks.
+- id: COV_PL330_AXI_ARBITRATION
+  contract: CONTRACT_PL330_AXI_ARBITRATION
+  obligation: OBL_PL330_AXI_ARBITRATION
+  requirement: REQ_PL330_AXI_0020
+  description: Cover CONTRACT_PL330_AXI_ARBITRATION for passing checks.
+- id: COV_PL330_AXI_ORDERING
+  contract: CONTRACT_PL330_AXI_ORDERING
+  obligation: OBL_PL330_AXI_ORDERING
+  requirement: REQ_PL330_AXI_0021
+  description: Cover CONTRACT_PL330_AXI_ORDERING for passing checks.
+- id: COV_PL330_AXI_BARRIERS
+  contract: CONTRACT_PL330_AXI_BARRIERS
+  obligation: OBL_PL330_AXI_BARRIERS
+  requirement: REQ_PL330_AXI_0022
+  description: Cover CONTRACT_PL330_AXI_BARRIERS for passing checks.
+- id: COV_PL330_AXI_ERROR_RESPONSE
+  contract: CONTRACT_PL330_AXI_ERROR_RESPONSE
+  obligation: OBL_PL330_AXI_ERROR_RESPONSE
+  requirement: REQ_PL330_AXI_0024
+  description: Cover CONTRACT_PL330_AXI_ERROR_RESPONSE for passing checks.
+- id: COV_PL330_AXI_ENDIAN_SWAP
+  contract: CONTRACT_PL330_AXI_ENDIAN_SWAP
+  obligation: OBL_PL330_AXI_ENDIAN_SWAP
+  requirement: REQ_PL330_AXI_0025
+  description: Cover CONTRACT_PL330_AXI_ENDIAN_SWAP for passing checks.
+- id: COV_PL330_AXI_FIXED_ALIGN
+  contract: CONTRACT_PL330_AXI_FIXED_ALIGN
+  obligation: OBL_PL330_AXI_FIXED_ALIGN
+  requirement: REQ_PL330_AXI_0026
+  description: Cover CONTRACT_PL330_AXI_FIXED_ALIGN for passing checks.
+- id: COV_PL330_AXI_CACHE_GUARD
+  contract: CONTRACT_PL330_AXI_CACHE_GUARD
+  obligation: OBL_PL330_AXI_CACHE_GUARD
+  requirement: REQ_PL330_AXI_0027
+  description: Cover CONTRACT_PL330_AXI_CACHE_GUARD for passing checks.
+- id: COV_PL330_AXI_LENGTH_CONSERVATION
+  contract: CONTRACT_PL330_AXI_LENGTH_CONSERVATION
+  obligation: OBL_PL330_AXI_LENGTH_CONSERVATION
+  requirement: REQ_PL330_AXI_0028
+  description: Cover CONTRACT_PL330_AXI_LENGTH_CONSERVATION for passing checks.
+- id: COV_PL330_AXI_CONFIG_REGS
+  contract: CONTRACT_PL330_AXI_CONFIG_REGS
+  obligation: OBL_PL330_AXI_CONFIG_REGS
+  requirement: REQ_PL330_AXI_0029
+  description: Cover CONTRACT_PL330_AXI_CONFIG_REGS for passing checks.
+- id: COV_PL330_AXI_CCR_RESET
+  contract: CONTRACT_PL330_AXI_CCR_RESET
+  obligation: OBL_PL330_AXI_CCR_RESET
+  requirement: REQ_PL330_AXI_0030
+  description: Cover CONTRACT_PL330_AXI_CCR_RESET for passing checks.
+- id: COV_PL330_IRQ_SUBSYS_CONFIG
+  contract: CONTRACT_PL330_IRQ_SUBSYS_CONFIG
+  obligation: OBL_PL330_IRQ_SUBSYS_CONFIG
+  requirement: REQ_PL330_IRQ_001
+  description: Cover CONTRACT_PL330_IRQ_SUBSYS_CONFIG for passing checks.
+- id: COV_PL330_IRQ_SEV_MODE
+  contract: CONTRACT_PL330_IRQ_SEV_MODE
+  obligation: OBL_PL330_IRQ_SEV_MODE
+  requirement: REQ_PL330_IRQ_003
+  description: Cover CONTRACT_PL330_IRQ_SEV_MODE for passing checks.
+- id: COV_PL330_IRQ_EVENT_WAIT
+  contract: CONTRACT_PL330_IRQ_EVENT_WAIT
+  obligation: OBL_PL330_IRQ_EVENT_WAIT
+  requirement: REQ_PL330_IRQ_007
+  description: Cover CONTRACT_PL330_IRQ_EVENT_WAIT for passing checks.
+- id: COV_PL330_IRQ_EVENT_RANGE
+  contract: CONTRACT_PL330_IRQ_EVENT_RANGE
+  obligation: OBL_PL330_IRQ_EVENT_RANGE
+  requirement: REQ_PL330_IRQ_006
+  description: Cover CONTRACT_PL330_IRQ_EVENT_RANGE for passing checks.
+- id: COV_PL330_IRQ_REGS
+  contract: CONTRACT_PL330_IRQ_REGS
+  obligation: OBL_PL330_IRQ_REGS
+  requirement: REQ_PL330_IRQ_010
+  description: Cover CONTRACT_PL330_IRQ_REGS for passing checks.
+- id: COV_PL330_IRQ_STATUS_CLEAR
+  contract: CONTRACT_PL330_IRQ_STATUS_CLEAR
+  obligation: OBL_PL330_IRQ_STATUS_CLEAR
+  requirement: REQ_PL330_IRQ_014
+  description: Cover CONTRACT_PL330_IRQ_STATUS_CLEAR for passing checks.
+- id: COV_PL330_IRQ_OUTPUT_LEVEL
+  contract: CONTRACT_PL330_IRQ_OUTPUT_LEVEL
+  obligation: OBL_PL330_IRQ_OUTPUT_LEVEL
+  requirement: REQ_PL330_IRQ_015
+  description: Cover CONTRACT_PL330_IRQ_OUTPUT_LEVEL for passing checks.
+- id: COV_PL330_IRQ_ABORT
+  contract: CONTRACT_PL330_IRQ_ABORT
+  obligation: OBL_PL330_IRQ_ABORT
+  requirement: REQ_PL330_IRQ_016
+  description: Cover CONTRACT_PL330_IRQ_ABORT for passing checks.
+- id: COV_PL330_IRQ_FAULT_REGS
+  contract: CONTRACT_PL330_IRQ_FAULT_REGS
+  obligation: OBL_PL330_IRQ_FAULT_REGS
+  requirement: REQ_PL330_IRQ_018
+  description: Cover CONTRACT_PL330_IRQ_FAULT_REGS for passing checks.
+- id: COV_PL330_IRQ_EVENT_SECURITY
+  contract: CONTRACT_PL330_IRQ_EVENT_SECURITY
+  obligation: OBL_PL330_IRQ_EVENT_SECURITY
+  requirement: REQ_PL330_IRQ_020
+  description: Cover CONTRACT_PL330_IRQ_EVENT_SECURITY for passing checks.
+- id: COV_PL330_REG_MGR_STATUS
+  contract: CONTRACT_PL330_REG_MGR_STATUS
+  obligation: OBL_PL330_REG_DSR_STATUS
+  requirement: REQ_PL330_REG_002
+  description: Cover CONTRACT_PL330_REG_MGR_STATUS for passing checks.
+- id: COV_PL330_REG_INT
+  contract: CONTRACT_PL330_REG_INT
+  obligation: OBL_PL330_REG_INT
+  requirement: REQ_PL330_REG_004
+  description: Cover CONTRACT_PL330_REG_INT for passing checks.
+- id: COV_PL330_REG_FAULT
+  contract: CONTRACT_PL330_REG_FAULT
+  obligation: OBL_PL330_REG_FAULT
+  requirement: REQ_PL330_REG_009
+  description: Cover CONTRACT_PL330_REG_FAULT for passing checks.
+- id: COV_PL330_REG_CHAN_CTX
+  contract: CONTRACT_PL330_REG_CHAN_CTX
+  obligation: OBL_PL330_REG_CHAN_CTX
+  requirement: REQ_PL330_REG_012
+  description: Cover CONTRACT_PL330_REG_CHAN_CTX for passing checks.
+- id: COV_PL330_REG_APB_PROTOCOL
+  contract: CONTRACT_PL330_REG_APB_PROTOCOL
+  obligation: OBL_PL330_REG_APB_PROTOCOL
+  requirement: REQ_PL330_REG_001
+  description: Cover CONTRACT_PL330_REG_APB_PROTOCOL for passing checks.
+- id: COV_PL330_REG_DEBUG
+  contract: CONTRACT_PL330_REG_DEBUG
+  obligation: OBL_PL330_REG_DEBUG
+  requirement: REQ_PL330_REG_016
+  description: Cover CONTRACT_PL330_REG_DEBUG for passing checks.
+- id: COV_PL330_REG_DEBUG_SECURITY
+  contract: CONTRACT_PL330_REG_DEBUG_SECURITY
+  obligation: OBL_PL330_REG_DEBUG_SECURITY
+  requirement: REQ_PL330_REG_018
+  description: Cover CONTRACT_PL330_REG_DEBUG_SECURITY for passing checks.
+- id: COV_PL330_REG_CONFIG
+  contract: CONTRACT_PL330_REG_CONFIG
+  obligation: OBL_PL330_REG_CONFIG
+  requirement: REQ_PL330_REG_019
+  description: Cover CONTRACT_PL330_REG_CONFIG for passing checks.
+- id: COV_PL330_REG_SECURITY_PERM
+  contract: CONTRACT_PL330_REG_SECURITY_PERM
+  obligation: OBL_PL330_REG_SECURITY_PERM
+  requirement: REQ_PL330_REG_028
+  description: Cover CONTRACT_PL330_REG_SECURITY_PERM for passing checks.
+- id: COV_PL330_REG_RESET_BOOT
+  contract: CONTRACT_PL330_REG_RESET_BOOT
+  obligation: OBL_PL330_REG_RESET_BOOT
+  requirement: REQ_PL330_REG_029
+  description: Cover CONTRACT_PL330_REG_RESET_BOOT for passing checks.
+verification_objectives:
+- id: VOBJ_PL330_FS_001
+  status: ready
+  requirement: REQ_PL330_FS_001
+  obligation: OBL_PL330_FS_001
+  contract: CONTRACT_PL330_FS_001
+  intent: DSR returns DMA_STATUS[3:0] with encodings {Stopped=0x0,Executing=0x1,Cache-miss=0x2,Updating-PC=0x3,WFE=0x4,Completing=0x9,Faulting=0xF},
+    WAKEUP_EVENT[8:4], DNS[9]=manager NS; CSRn returns CHANNEL_ST
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FS_001
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FS_001
+  assertion_candidates:
+  - ASRT_PL330_FS_status_readonly
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FS_001
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FS_002
+  status: ready
+  requirement: REQ_PL330_FS_004
+  obligation: OBL_PL330_FS_002
+  contract: CONTRACT_PL330_FS_002
+  intent: FSRD[0]=1 iff manager Faulting else 0 (other bits reserved 0); FSRC[n]=1 iff channel n Faulting or Faulting-completing,
+    bits above NUM_CHNLS read 0; FTRD latches {undef_instr[0],operand_invalid[1],dma
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FS_002
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FS_002
+  assertion_candidates:
+  - ASRT_PL330_FS_cause_status_consistency
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FS_002
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FS_003
+  status: ready
+  requirement: REQ_PL330_FS_008
+  obligation: OBL_PL330_FS_003
+  contract: CONTRACT_PL330_FS_003
+  intent: 'AXI ERROR (any response other than OKAY/EXOKAY) faults the owning thread: instruction-fetch error sets
+    instr_fetch_err[16], DMALD read-data error sets FTRn.data_read_err[18], DMAST write-data error se'
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FS_003
+  negative_scenarios:
+  - SCN_PL330_FS_003_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_FS_003
+  assertion_candidates:
+  - ASRT_PL330_FS_axi_error_faults
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FS_003
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FS_004
+  status: ready
+  requirement: REQ_PL330_FS_009
+  obligation: OBL_PL330_FS_004
+  contract: CONTRACT_PL330_FS_004
+  intent: Started channel security = Non-secure when ns=1 else issuing manager's state; Non-secure manager issuing
+    DMAGO with ns=0 (Secure channel request) does not start the channel and faults manager with FTR
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FS_004
+  negative_scenarios:
+  - SCN_PL330_FS_004_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_FS_004
+  assertion_candidates:
+  - ASRT_PL330_FS_dmago_security_gate
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FS_004
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FS_005
+  status: ready
+  requirement: REQ_PL330_FS_012
+  obligation: OBL_PL330_FS_005
+  contract: CONTRACT_PL330_FS_005
+  intent: On entering Faulting/Faulting-completing the PL330 asserts irq_abort, sets the FSRD/FSRC bit, and latches
+    FTRD/FTRn; irq_abort remains asserted while one or more threads are faulting and deasserts onl
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FS_005
+  negative_scenarios:
+  - SCN_PL330_FS_005_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_FS_005
+  assertion_candidates:
+  - ASRT_PL330_FS_irq_abort_recovery
+  formal_candidates:
+  - FORMAL_PL330_FS_irq_abort_liveness
+  fault_models: []
+  residual_risks:
+  - id: RISK_FS_005
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FS_006
+  status: ready
+  requirement: REQ_PL330_FS_014
+  obligation: OBL_PL330_FS_006
+  contract: CONTRACT_PL330_FS_006
+  intent: Secure-only resources (Secure manager/channel registers, Secure-only configuration) are accessible only
+    via the Secure APB port; a Non-secure port access to a Secure-only resource is denied with no st
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FS_006
+  negative_scenarios:
+  - SCN_PL330_FS_006_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_FS_006
+  assertion_candidates:
+  - ASRT_PL330_FS_axprot_consistency
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FS_006
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FS_007
+  status: ready
+  requirement: REQ_PL330_FS_016
+  obligation: OBL_PL330_FS_007
+  contract: CONTRACT_PL330_FS_007
+  intent: At/after reset the manager and all channels are Stopped, FSRD=0, FSRC=0, FTRD=0, all FTRn=0, irq_abort
+    deasserted, and DSR.DNS equals CR0.MGR_NS_AT_RST; the manager begins execution only via a DBGCMD/
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FS_007
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FS_007
+  assertion_candidates:
+  - ASRT_PL330_FS_reset_clean_state
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FS_007
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_ISA_DECODE
+  status: ready
+  requirement: REQ_PL330_ISA_001
+  obligation: OBL_PL330_ISA_DECODE
+  contract: CONTRACT_PL330_ISA_DECODE
+  intent: opcode = byte0 & opmask matches exactly one defined entry; multi-byte immediates are reassembled little-endian;
+    the thread consumes exactly the per-instruction size and advances PC by that size; chann
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_ISA_DECODE
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_ISA_DECODE
+  assertion_candidates:
+  - ASRT_PL330_ISA_DECODE_PCADVANCE
+  formal_candidates:
+  - 'forall fetch: decode(stream) -> (matched_opcode AND consumed == size[opcode] AND pc'' == pc + size[opcode]
+    AND imm == LE(operand_bytes))'
+  fault_models: []
+  residual_risks:
+  - id: RISK_ISA_DECODE
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_ISA_REGMOVE
+  status: ready
+  requirement: REQ_PL330_ISA_002
+  obligation: OBL_PL330_ISA_REGMOVE
+  contract: CONTRACT_PL330_ISA_REGMOVE
+  intent: DMAMOV writes imm32 LE to register rd; CCR decode yields src/dst inc, burst_size=1<<field bytes, burst_len=field+1
+    beats, prot/cache/ns/ia/swap fields; DMAADDH adds zero-extended imm16, DMAADNH adds s
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ISA_REGMOVE
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_ISA_REGMOVE
+  assertion_candidates: []
+  formal_candidates:
+  - reg'[rd] == imm32; SAR'/DAR' == (reg + signext_or_zeroext(imm16)) mod 2^32; ccr_decode(CCR) == {burst_size:1<<f,
+    burst_len:f+1, ...}
+  fault_models: []
+  residual_risks:
+  - id: RISK_ISA_REGMOVE
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_ISA_XFER
+  status: ready
+  requirement: REQ_PL330_ISA_004
+  obligation: OBL_PL330_ISA_XFER
+  contract: CONTRACT_PL330_ISA_XFER
+  intent: 'DMALD loads CCR-shaped beats from SAR into MFIFO; DMAST drains MFIFO to DAR; DMASTZ writes zeros to DAR;
+    bs/cond=opcode&0x3 selects ALWAYS (always executes) vs S/B (executes only if matching recorded '
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ISA_XFER
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_ISA_XFER
+  assertion_candidates: []
+  formal_candidates:
+  - 'execute(LDS/LDB) == (recorded_type == form) ? real_load : noop; execute(LD ALWAYS) == real_load; same for ST/STZ'
+  fault_models: []
+  residual_risks:
+  - id: RISK_ISA_XFER
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_ISA_LOOP
+  status: ready
+  requirement: REQ_PL330_ISA_006
+  obligation: OBL_PL330_ISA_LOOP
+  contract: CONTRACT_PL330_ISA_LOOP
+  intent: DMALP loads LC[lc] = byte1+1 (range 1..256); DMALPEND nf=0 decrements LC[lc] and jumps back byte1 bytes
+    while LC[lc] != 0, falling through at 0; nf=1 jumps back unconditionally subject to bs/cond no-o
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ISA_LOOP
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_ISA_LOOP
+  assertion_candidates: []
+  formal_candidates:
+  - 'LC[lc]'' == byte1+1; loop_body_executions == byte1+1; nf=0: while LC[lc]!=0 { LC[lc]-- ; jump back }'
+  fault_models: []
+  residual_risks:
+  - id: RISK_ISA_LOOP
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_ISA_THREADCTRL
+  status: ready
+  requirement: REQ_PL330_ISA_008
+  obligation: OBL_PL330_ISA_THREADCTRL
+  contract: CONTRACT_PL330_ISA_THREADCTRL
+  intent: DMAGO sets channel[cn].PC=imm32 LE and state=Executing with ns flag, requiring cn < configured channel
+    count; DMAEND sets channel state=Stopped and releases MFIFO/resources; DMAKILL immediately aborts
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ISA_THREADCTRL
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_ISA_THREADCTRL
+  assertion_candidates: []
+  formal_candidates:
+  - 'DMAGO: ch[cn].pc''=imm32 AND ch[cn].state''=Executing AND cn<NCH; DMAEND: ch.state''=Stopped AND resources_released;
+    DMAKILL: thread.state''=Killed; DMANOP: pc''=pc+1 AND no_state_change'
+  fault_models: []
+  residual_risks:
+  - id: RISK_ISA_THREADCTRL
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_ISA_BARRIER
+  status: ready
+  requirement: REQ_PL330_ISA_012
+  obligation: OBL_PL330_ISA_BARRIER
+  contract: CONTRACT_PL330_ISA_BARRIER
+  intent: DMARMB stalls the channel (no PC advance, no subsequent dependent issue) until all prior reads/loads have
+    completed; DMAWMB stalls until all prior writes/stores have completed; ordering after the barr
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_ISA_BARRIER
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_ISA_BARRIER
+  assertion_candidates:
+  - ASRT_PL330_ISA_BARRIER_DRAIN
+  formal_candidates:
+  - G(DMARMB_active -> (pc_held U all_prior_reads_done)); G(DMAWMB_active -> (pc_held U all_prior_writes_done))
+  fault_models: []
+  residual_risks:
+  - id: RISK_ISA_BARRIER
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_ISA_PERIPH
+  status: ready
+  requirement: REQ_PL330_ISA_013
+  obligation: OBL_PL330_ISA_PERIPH
+  contract: CONTRACT_PL330_ISA_PERIPH
+  intent: DMAWFP stalls until peripheral periph=byte1>>3 asserts a request matching bs (S/B/P) and records that
+    request type; DMALDP/DMASTP perform the load/store with form matching the recorded type and assert
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_ISA_PERIPH
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_ISA_PERIPH
+  assertion_candidates:
+  - ASRT_PL330_ISA_WFP_HANDSHAKE
+  formal_candidates:
+  - 'DMAWFP: stall U periph_req[periph] AND recorded_type''=bs; DMALDP/DMASTP: (form==recorded_type) AND periph_ack
+    pulse; DMAFLUSHP: periph_req_state''=cleared'
+  fault_models: []
+  residual_risks:
+  - id: RISK_ISA_PERIPH
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_ISA_EVENT
+  status: ready
+  requirement: REQ_PL330_ISA_014
+  obligation: OBL_PL330_ISA_EVENT
+  contract: CONTRACT_PL330_ISA_EVENT
+  intent: DMAWFE stalls the channel until event event_num=byte1>>3 is signalled, honoring invalidate flag i; DMASEV
+    signals event byte1>>3 and, if that event bit is set in INTEN, asserts the corresponding irq o
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_ISA_EVENT
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_ISA_EVENT
+  assertion_candidates:
+  - ASRT_PL330_ISA_SEV_IRQ
+  formal_candidates:
+  - 'DMAWFE: stall U event_signalled[event_num]; DMASEV: event_signal[ev]=1 AND (INTEN[ev] -> irq[ev]=1)'
+  fault_models: []
+  residual_risks:
+  - id: RISK_ISA_EVENT
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_ISA_MEM2MEM
+  status: ready
+  requirement: REQ_PL330_ISA_020
+  obligation: OBL_PL330_ISA_MEM2MEM
+  contract: CONTRACT_PL330_ISA_MEM2MEM
+  intent: Per loop body the channel transfers burst_size_bytes*burst_len bytes; over the loop it transfers burst_size_bytes*burst_len*loop_count
+    bytes; destination region equals source region for the transferre
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ISA_MEM2MEM
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_ISA_MEM2MEM
+  assertion_candidates: []
+  formal_candidates:
+  - bytes_per_body == burst_size_bytes*burst_len; total_bytes == burst_size_bytes*burst_len*loop_count; mem_dst[0..total)
+    == mem_src[0..total)
+  fault_models: []
+  residual_risks:
+  - id: RISK_ISA_MEM2MEM
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_ISA_ILLEGAL
+  status: ready
+  requirement: REQ_PL330_ISA_021
+  obligation: OBL_PL330_ISA_ILLEGAL
+  contract: CONTRACT_PL330_ISA_ILLEGAL
+  intent: The decoder classifies the instruction as undefined/illegal and applies the instance's deterministic illegal-instruction
+    policy (abort, fault/event, or ignore); it never silently executes an unrelated
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_ISA_ILLEGAL
+  negative_scenarios:
+  - SCN_PL330_ISA_ILLEGAL_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_ISA_ILLEGAL
+  assertion_candidates:
+  - ASRT_PL330_ISA_ILLEGAL_NOEXEC
+  formal_candidates:
+  - 'forall enc not in opcode_table OR reserved(enc): classify(enc)==illegal AND response==policy AND NOT executes(any_unrelated_defined_op)'
+  fault_models: []
+  residual_risks:
+  - id: RISK_ISA_ILLEGAL
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FLOW_DR_CHANNEL
+  status: ready
+  requirement: REQ_PL330_FLOW_001
+  obligation: OBL_PL330_FLOW_DR_CHANNEL
+  contract: CONTRACT_PL330_FLOW_DR_CHANNEL
+  intent: 'For each interface x: CR0.periph_req[0]=1 and CR0.num_periph_req[16:12]=b11111 (=31); on every aclk edge
+    with drvalid_x=1 the DMAC samples drtype_x[1:0] and drlast_x atomically; drtype is decoded as a'
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FLOW_1
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FLOW_DR_CHANNEL
+  assertion_candidates:
+  - ASRT_PL330_FLOW_DR_DECODE
+  formal_candidates:
+  - ASRT_PL330_FLOW_DR_SAMPLE_ATOMIC
+  fault_models: []
+  residual_risks:
+  - id: RISK_FLOW_DR_CHANNEL
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FLOW_DR_PROTOCOL
+  status: ready
+  requirement: REQ_PL330_FLOW_004
+  obligation: OBL_PL330_FLOW_DR_PROTOCOL
+  contract: CONTRACT_PL330_FLOW_DR_PROTOCOL
+  intent: A dr request transfer completes iff drvalid_x=1 AND drready_x=1 on an aclk rising edge; drvalid_x changes
+    HIGH->LOW only in a cycle where drready_x=1 (LOW->HIGH allowed any cycle); drtype_x[1:0] and d
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FLOW_2
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FLOW_DR_PROTOCOL
+  assertion_candidates:
+  - ASRT_PL330_FLOW_DR_HANDSHAKE
+  formal_candidates:
+  - ASRT_PL330_FLOW_DR_VALID_STABLE
+  fault_models: []
+  residual_risks:
+  - id: RISK_FLOW_DR_PROTOCOL
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FLOW_DA_CHANNEL
+  status: ready
+  requirement: REQ_PL330_FLOW_007
+  obligation: OBL_PL330_FLOW_DA_CHANNEL
+  contract: CONTRACT_PL330_FLOW_DA_CHANNEL
+  intent: A da acknowledge transfer completes iff davalid_x=1 AND daready_x=1 on an aclk rising edge; datype_x is
+    driven only with {b00=single complete, b01=burst complete, b10=flush request} and never b11; dav
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FLOW_3
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FLOW_DA_CHANNEL
+  assertion_candidates:
+  - ASRT_PL330_FLOW_DA_HANDSHAKE
+  formal_candidates:
+  - ASRT_PL330_FLOW_DA_NO_B11
+  fault_models: []
+  residual_risks:
+  - id: RISK_FLOW_DA_CHANNEL
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FLOW_WFP
+  status: ready
+  requirement: REQ_PL330_FLOW_011
+  obligation: OBL_PL330_FLOW_WFP
+  contract: CONTRACT_PL330_FLOW_WFP
+  intent: 'DMAWFP halts the thread PC until a qualifying dr request arrives: WFPS (bs=0,p=0) resumes on single OR
+    burst and sets request_flag=Single; WFPB (bs=1,p=0) resumes only on burst (ignores singles) and s'
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FLOW_4
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FLOW_WFP
+  assertion_candidates:
+  - ASRT_PL330_FLOW_WFP_FLAG_GATE
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FLOW_WFP
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FLOW_LDP_STP
+  status: ready
+  requirement: REQ_PL330_FLOW_013
+  obligation: OBL_PL330_FLOW_LDP_STP
+  contract: CONTRACT_PL330_FLOW_LDP_STP
+  intent: 'DMALDPS loads via single transfer and DMALDPB via burst transfer, each only when request_flag matches
+    its form (else DMANOP), and after the last data item drives datype_x = b00 (single) / b01 (burst) '
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FLOW_5
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FLOW_LDP_STP
+  assertion_candidates:
+  - ASRT_PL330_FLOW_STP_AWLEN0
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FLOW_LDP_STP
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FLOW_FLUSH
+  status: ready
+  requirement: REQ_PL330_FLOW_015
+  obligation: OBL_PL330_FLOW_FLUSH
+  contract: CONTRACT_PL330_FLOW_FLUSH
+  intent: 'DMAFLUSHP clears the DMAC''s tracked request/level state for interface x and drives datype_x=b10 with
+    davalid_x; the model expects a drtype_x=b10 (drvalid_x) acknowledge that re-sends the peripheral''s '
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FLOW_6
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FLOW_FLUSH
+  assertion_candidates:
+  - ASRT_PL330_FLOW_FALLBACK_FLUSH
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FLOW_FLUSH
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FLOW_BINDING
+  status: ready
+  requirement: REQ_PL330_FLOW_017
+  obligation: OBL_PL330_FLOW_BINDING
+  contract: CONTRACT_PL330_FLOW_BINDING
+  intent: After DMAWFP the addressed interface x is dynamically bound to the executing DMA channel; per-accepted-request
+    data volume is determined solely by CCRn (src_burst_len/dst_burst_len and burst size), in
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FLOW_7
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FLOW_BINDING
+  assertion_candidates:
+  - ASRT_PL330_FLOW_FIFO_NO_LOSS
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FLOW_BINDING
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FLOW_SECURITY
+  status: ready
+  requirement: REQ_PL330_FLOW_018
+  obligation: OBL_PL330_FLOW_SECURITY
+  contract: CONTRACT_PL330_FLOW_SECURITY
+  intent: CR4.PNS[x] reports the Non-secure status of interface x consistent with boot_periph_ns[x] and is stable
+    between resets; a channel thread in the Non-secure state that executes DMAWFP/DMALDP/DMASTP/DMAF
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FLOW_8
+  negative_scenarios:
+  - SCN_PL330_FLOW_8_NS_SECURE_ABORT
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_FLOW_SECURITY
+  assertion_candidates:
+  - ASRT_PL330_FLOW_NS_SECURE_ABORT
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FLOW_SECURITY
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FLOW_NEGATIVE
+  status: ready
+  requirement: REQ_PL330_FLOW_020
+  obligation: OBL_PL330_FLOW_NEGATIVE
+  contract: CONTRACT_PL330_FLOW_NEGATIVE
+  intent: A DMAWFP/DMALDP/DMASTP/DMAFLUSHP with peripheral[4:0] addressing an interface index outside the configured
+    range (>=32 when 32 configured) is treated as an instruction abort and initiates NO dr/da han
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FLOW_9
+  negative_scenarios:
+  - SCN_PL330_FLOW_9_OOR_RESERVED
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_FLOW_NEGATIVE
+  assertion_candidates:
+  - ASRT_PL330_FLOW_NO_B11_DRIVEN
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FLOW_NEGATIVE
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FSM_STRUCTURE
+  status: ready
+  requirement: REQ_PL330_FSM_001
+  obligation: OBL_PL330_FSM_STRUCTURE
+  contract: CONTRACT_PL330_FSM_STRUCTURE
+  intent: Exactly one manager FSM and 8 channel FSMs exist as distinct FSM kinds with distinct legal-state sets;
+    each thread has one PC (DPC for manager, CPCn at 0x104+0x8n for channel n); CPCn reads invalid wh
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FSM_STRUCTURE
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FSM_STRUCTURE
+  assertion_candidates:
+  - ASRT_PL330_FSM_cpcn_invalid_when_stopped
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FSM_STRUCTURE
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FSM_ENCODING
+  status: ready
+  requirement: REQ_PL330_FSM_002
+  obligation: OBL_PL330_FSM_ENCODING
+  contract: CONTRACT_PL330_FSM_ENCODING
+  intent: CSn[3:0] read-back equals the active channel-state encoding from the full 12-code set and never returns
+    reserved b1010..b1101; DSR[3:0] read-back is confined to the manager-legal subset and never a ch
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FSM_ENCODING
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FSM_ENCODING
+  assertion_candidates:
+  - ASRT_PL330_FSM_no_reserved_encoding
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FSM_ENCODING
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FSM_RESET
+  status: ready
+  requirement: REQ_PL330_FSM_004
+  obligation: OBL_PL330_FSM_RESET
+  contract: CONTRACT_PL330_FSM_RESET
+  intent: At reset deassertion every configured channel FSM is Stopped with CSn=0x0 and CNS=Secure; the manager
+    FSM is Stopped (DSR=0x0) when boot_from_pc=LOW and Executing from the tied-off boot PC when boot_f
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FSM_RESET
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FSM_RESET
+  assertion_candidates:
+  - ASRT_PL330_FSM_reset_all_channels_stopped
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FSM_RESET
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FSM_EXECHUB
+  status: ready
+  requirement: REQ_PL330_FSM_005
+  obligation: OBL_PL330_FSM_EXECHUB
+  contract: CONTRACT_PL330_FSM_EXECHUB
+  intent: In Stopped the PC is invalid and no instruction fetch occurs; Stopped is left only by debug-issued instruction
+    (manager) or manager DMAGO targeting the channel while Stopped; in Executing the PC is va
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FSM_EXECHUB
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FSM_EXECHUB
+  assertion_candidates:
+  - ASRT_PL330_FSM_stopped_no_fetch
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FSM_EXECHUB
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FSM_TRANSIENT
+  status: ready
+  requirement: REQ_PL330_FSM_007
+  obligation: OBL_PL330_FSM_TRANSIENT
+  contract: CONTRACT_PL330_FSM_TRANSIENT
+  intent: Cache miss and Updating PC return to Executing on completion of the in-progress access with no exit other
+    than that return or a fault on the in-progress access; Waiting for event / At barrier / Waitin
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FSM_TRANSIENT
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FSM_TRANSIENT
+  assertion_candidates:
+  - ASRT_PL330_FSM_wait_release_unique
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FSM_TRANSIENT
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FSM_GO
+  status: ready
+  requirement: REQ_PL330_FSM_009
+  obligation: OBL_PL330_FSM_GO
+  contract: CONTRACT_PL330_FSM_GO
+  intent: When channel n is Stopped and present, DMAGO loads CPCn from the immediate address, sets CSn.CNS from
+    the ns operand per the security rule, then transitions channel n Stopped->Executing in that order;
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FSM_GO
+  negative_scenarios:
+  - SCN_PL330_FSM_GO_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_FSM_GO
+  assertion_candidates:
+  - ASRT_PL330_FSM_dmago_order
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FSM_GO
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FSM_DRAIN
+  status: ready
+  requirement: REQ_PL330_FSM_010
+  obligation: OBL_PL330_FSM_DRAIN
+  contract: CONTRACT_PL330_FSM_DRAIN
+  intent: DMAEND on a channel drains outstanding transfers through Completing to Stopped (or directly to Stopped
+    if previously Faulting) and on the manager goes Executing->Stopped, flushing the MFIFO and invali
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FSM_DRAIN
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FSM_DRAIN
+  assertion_candidates:
+  - ASRT_PL330_FSM_drain_waits_axi_complete
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FSM_DRAIN
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FSM_FAULT
+  status: ready
+  requirement: REQ_PL330_FSM_013
+  obligation: OBL_PL330_FSM_FAULT
+  contract: CONTRACT_PL330_FSM_FAULT
+  intent: A transfer-time AXI error drives the channel Faulting completing->Faulting; a fetch-time AXI error or
+    undefined/invalid-operand instruction drives the thread directly to Faulting; the cause is recorde
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FSM_FAULT
+  negative_scenarios:
+  - SCN_PL330_FSM_FAULT_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_FSM_FAULT
+  assertion_candidates:
+  - ASRT_PL330_FSM_faulting_no_autonomous_exit
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FSM_FAULT
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FSM_ARB
+  status: ready
+  requirement: REQ_PL330_FSM_016
+  obligation: OBL_PL330_FSM_ARB
+  contract: CONTRACT_PL330_FSM_ARB
+  intent: Instruction-issue grants among the currently-Executing eligible threads follow round-robin order, only
+    Executing threads are eligible (stall/wait/drain consume no slot), and over any window every cont
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FSM_ARB
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_FSM_ARB
+  assertion_candidates:
+  - ASRT_PL330_FSM_round_robin_no_starvation
+  formal_candidates:
+  - FORMAL_PL330_FSM_arb_liveness
+  fault_models: []
+  residual_risks:
+  - id: RISK_FSM_ARB
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_FSM_DEBUG
+  status: ready
+  requirement: REQ_PL330_FSM_017
+  obligation: OBL_PL330_FSM_DEBUG
+  contract: CONTRACT_PL330_FSM_DEBUG
+  intent: FSM control occurs only through the architected sequence write-DBGINST0 -> write-DBGINST1 -> poll DBGSTATUS.dbgstatus==0
+    -> write 0 to DBGCMD; dbgstatus is set to 1 while executing and cleared to 0 on
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_FSM_DEBUG
+  negative_scenarios:
+  - SCN_PL330_FSM_DEBUG_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_FSM_DEBUG
+  assertion_candidates:
+  - ASRT_PL330_FSM_dbgstatus_busy_semantics
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_FSM_DEBUG
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_PORT
+  status: ready
+  requirement: REQ_PL330_AXI_0001
+  obligation: OBL_PL330_AXI_PORT
+  contract: CONTRACT_PL330_AXI_PORT
+  intent: Exactly one AXI master port exists and presents the AXI3-class signal set (ARADDR/AWADDR[31:0], ARLEN/AWLEN[3:0],
+    ARSIZE/AWSIZE[2:0], ARBURST/AWBURST[1:0], ARPROT/AWPROT[2:0], ARCACHE/AWCACHE[3:0], AR
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_PORT
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_PORT
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_SINGLE_MASTER_SIGNAL_SET
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_PORT
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_TIEOFFS
+  status: ready
+  requirement: REQ_PL330_AXI_0003
+  obligation: OBL_PL330_AXI_TIEOFFS
+  contract: CONTRACT_PL330_AXI_TIEOFFS
+  intent: For every transaction ARBURST[1]=0 and AWBURST[1]=0 (no WRAP; only FIXED b00 or INCR b01) and ARLOCK[1:0]=0
+    and AWLOCK[1:0]=0 (no locked/exclusive access).
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_TIEOFFS
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_TIEOFFS
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_NO_WRAP_NO_LOCK
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_TIEOFFS
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_ADDR_REGS
+  status: ready
+  requirement: REQ_PL330_AXI_0005
+  obligation: OBL_PL330_AXI_ADDR_REGS
+  contract: CONTRACT_PL330_AXI_ADDR_REGS
+  intent: ARADDR for a channel-n read equals current SA_n and AWADDR for a channel-n write equals current DA_n;
+    after each DMALD SA_n += source-burst-bytes when src_inc=1 else unchanged; after each DMAST DA_n +
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_ADDR_REGS
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_ADDR_REGS
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_ADDR_POSTINC
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_ADDR_REGS
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_CCR_SHAPING
+  status: ready
+  requirement: REQ_PL330_AXI_0007
+  obligation: OBL_PL330_AXI_CCR_SHAPING
+  contract: CONTRACT_PL330_AXI_CCR_SHAPING
+  intent: Source read burst drives ARSIZE=CCR.src_burst_size, ARLEN=CCR.src_burst_len, ARBURST[0]=CCR.src_inc, ARCACHE[2:0]=CCR.src_cache_ctrl[13:11]
+    with ARCACHE[3]=0, ARPROT=CCR.src_prot_ctrl[10:8]; destinati
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_CCR_SHAPING
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_CCR_SHAPING
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_CCR_TO_AXSIGNALS
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_CCR_SHAPING
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_ID_IFETCH
+  status: ready
+  requirement: REQ_PL330_AXI_0013
+  obligation: OBL_PL330_AXI_ID_IFETCH
+  contract: CONTRACT_PL330_AXI_ID_IFETCH
+  intent: A channel-n payload access drives ARID/AWID/WID=n; a manager instruction fetch drives ARID=N; ID_MSB sized
+    from N; for instruction fetch, if line<=data width then ARLEN=0 and ARSIZE=line bytes else AR
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_ID_IFETCH
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_ID_IFETCH
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_ID_AND_IFETCH_SHAPE
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_ID_IFETCH
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_WSTRB_4KB
+  status: ready
+  requirement: REQ_PL330_AXI_0015
+  obligation: OBL_PL330_AXI_WSTRB_4KB
+  contract: CONTRACT_PL330_AXI_WSTRB_4KB
+  intent: Each write beat's WSTRB asserts exactly the active byte lanes determined by AWADDR, AWSIZE and beat index
+    (narrow-transfer and residue lanes deasserted); no emitted read or write burst crosses a 4KB a
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_WSTRB_4KB
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_WSTRB_4KB
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_NO_4KB_CROSS
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_WSTRB_4KB
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_OUTSTANDING_BUFFERS
+  status: ready
+  requirement: REQ_PL330_AXI_0017
+  obligation: OBL_PL330_AXI_OUTSTANDING_BUFFERS
+  contract: CONTRACT_PL330_AXI_OUTSTANDING_BUFFERS
+  intent: Outstanding AXI reads in flight <= rd_cap and outstanding AXI writes in flight <= wr_cap at all times;
+    DMALD instructions are buffered in a read instruction queue of the configured read depth and DMAS
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_OUTSTANDING_BUFFERS
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_OUTSTANDING_BUFFERS
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_OUTSTANDING_LE_CAP
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_OUTSTANDING_BUFFERS
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_ARBITRATION
+  status: ready
+  requirement: REQ_PL330_AXI_0020
+  obligation: OBL_PL330_AXI_ARBITRATION
+  contract: CONTRACT_PL330_AXI_ARBITRATION
+  intent: The engine issues at most one instruction per aclk cycle, selecting among ready threads in round-robin
+    order; a thread waiting on its outstanding AXI read/write completions stalls (issues no AXI-depen
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_ARBITRATION
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_ARBITRATION
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_ONE_ISSUE_PER_CYCLE
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_ARBITRATION
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_ORDERING
+  status: ready
+  requirement: REQ_PL330_AXI_0021
+  obligation: OBL_PL330_AXI_ORDERING
+  contract: CONTRACT_PL330_AXI_ORDERING
+  intent: For each channel the ordered byte stream written to the destination equals the ordered byte stream read
+    from the source; AXI reordering by ID across channels never alters a channel's intra-channel rea
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_ORDERING
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_ORDERING
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_PER_CHANNEL_INORDER
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_ORDERING
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_BARRIERS
+  status: ready
+  requirement: REQ_PL330_AXI_0022
+  obligation: OBL_PL330_AXI_BARRIERS
+  contract: CONTRACT_PL330_AXI_BARRIERS
+  intent: After DMARMB the channel issues no dependent read / use of read data until every read issued before the
+    DMARMB has received RLAST; after DMAWMB the channel does not proceed past the barrier (completio
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_BARRIERS
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_BARRIERS
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_BARRIER_DRAIN
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_BARRIERS
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_ERROR_RESPONSE
+  status: ready
+  requirement: REQ_PL330_AXI_0024
+  obligation: OBL_PL330_AXI_ERROR_RESPONSE
+  contract: CONTRACT_PL330_AXI_ERROR_RESPONSE
+  intent: On observing RRESP or BRESP = SLVERR or DECERR for a channel transaction, the DMAC aborts the affected
+    channel via the abort/interrupt mechanism and never silently retries the failed access.
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_ERROR_RESPONSE
+  negative_scenarios:
+  - SCN_PL330_AXI_ERROR_RESPONSE_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_AXI_ERROR_RESPONSE
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_ERROR_TRIGGERS_ABORT
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_ERROR_RESPONSE
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_ENDIAN_SWAP
+  status: ready
+  requirement: REQ_PL330_AXI_0025
+  obligation: OBL_PL330_AXI_ENDIAN_SWAP
+  contract: CONTRACT_PL330_AXI_ENDIAN_SWAP
+  intent: The datapath byte-swaps read data into write data within the window selected by endian_swap_size (none
+    for b000; 16/32/64/128-bit for b001..b100); b101/b110/b111 are treated as reserved/illegal; for a
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_ENDIAN_SWAP
+  negative_scenarios:
+  - SCN_PL330_AXI_ENDIAN_SWAP_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_AXI_ENDIAN_SWAP
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_SWAP_WINDOW
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_ENDIAN_SWAP
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_FIXED_ALIGN
+  status: ready
+  requirement: REQ_PL330_AXI_0026
+  obligation: OBL_PL330_AXI_FIXED_ALIGN
+  contract: CONTRACT_PL330_AXI_FIXED_ALIGN
+  intent: When the fixed-burst address is aligned to the programmed burst_size the burst is emitted normally; when
+    the address is not aligned to burst_size the channel is aborted as a programming restriction an
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_FIXED_ALIGN
+  negative_scenarios:
+  - SCN_PL330_AXI_FIXED_ALIGN_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_AXI_FIXED_ALIGN
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_FIXED_ALIGN_GUARD
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_FIXED_ALIGN
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_CACHE_GUARD
+  status: ready
+  requirement: REQ_PL330_AXI_0027
+  obligation: OBL_PL330_AXI_CACHE_GUARD
+  contract: CONTRACT_PL330_AXI_CACHE_GUARD
+  intent: The master never drives ARCACHE with ARCACHE[2:1]=b10 while ARCACHE[3]=0, and never drives AWCACHE with
+    {AWCACHE[3],AWCACHE[1]}=b10 while AWCACHE[2]=0; such CCR-derived illegal combinations are guarde
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_CACHE_GUARD
+  negative_scenarios:
+  - SCN_PL330_AXI_CACHE_GUARD_NEG
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_AXI_CACHE_GUARD
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_NO_ILLEGAL_AXCACHE
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_CACHE_GUARD
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_LENGTH_CONSERVATION
+  status: ready
+  requirement: REQ_PL330_AXI_0028
+  obligation: OBL_PL330_AXI_LENGTH_CONSERVATION
+  contract: CONTRACT_PL330_AXI_LENGTH_CONSERVATION
+  intent: Each emitted burst transfers exactly burst_size_bytes x burst_len_beats bytes (<=2048 B); aggregate transferred
+    bytes equal the sum implied by the channel microcode; asymmetric source/destination per-
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_LENGTH_CONSERVATION
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_LENGTH_CONSERVATION
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_BYTE_CONSERVATION
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_LENGTH_CONSERVATION
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_CONFIG_REGS
+  status: ready
+  requirement: REQ_PL330_AXI_0029
+  obligation: OBL_PL330_AXI_CONFIG_REGS
+  contract: CONTRACT_PL330_AXI_CONFIG_REGS
+  intent: APB reads of CR0-CR4 and CRDn return the configured values with documented encodings (CRDn.data_width[2:0]
+    b010/b011/b100 = 32/64/128 bit, wr_cap[6:4]=1..8, wr_q_dep[11:8]=1..16, rd_cap[14:12]=1..8, r
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_CONFIG_REGS
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_CONFIG_REGS
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_CONFIG_READONLY
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_CONFIG_REGS
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_AXI_CCR_RESET
+  status: ready
+  requirement: REQ_PL330_AXI_0030
+  obligation: OBL_PL330_AXI_CCR_RESET
+  contract: CONTRACT_PL330_AXI_CCR_RESET
+  intent: CC_n reads 0x0 at reset, decoding to burst_size=1 byte, burst_len=1 beat, endian_swap=none, src_inc=0,
+    dst_inc=0, prot=0, cache=0; the silicon reset state is independent of any assembler DMAMOV CCR de
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_CCR_RESET
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_AXI_CCR_RESET
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_AXI_CCR_RESET_ZERO
+  fault_models: []
+  residual_risks:
+  - id: RISK_AXI_CCR_RESET
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_IRQ_SUBSYS_CONFIG
+  status: ready
+  requirement: REQ_PL330_IRQ_001
+  obligation: OBL_PL330_IRQ_SUBSYS_CONFIG
+  contract: CONTRACT_PL330_IRQ_SUBSYS_CONFIG
+  intent: event[31:0]/irq[31:0] are present (32 slots/outputs); CR0.num_events is RO and reads b11111 encoding 32
+    outputs as (field+1); INTEN/ES/INTSTATUS/INTCLR are each 32 bits wide; CR0 is RO and RAZ to non-
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_IRQ_SUBSYS_CONFIG
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_IRQ_SUBSYS_CONFIG
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_IRQ_CR0_RO_RAZ
+  fault_models: []
+  residual_risks:
+  - id: RISK_IRQ_SUBSYS_CONFIG
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_IRQ_SEV_MODE
+  status: ready
+  requirement: REQ_PL330_IRQ_003
+  obligation: OBL_PL330_IRQ_SEV_MODE
+  contract: CONTRACT_PL330_IRQ_SEV_MODE
+  intent: If INTEN[N]=0 at DMASEV N execution, event N is broadcast to all threads and irq[N] remains LOW; if INTEN[N]=1,
+    irq[N] is asserted HIGH and no broadcast occurs; the action is determined by the mode sa
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_IRQ_SEV_MODE
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_IRQ_SEV_MODE
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_IRQ_SEV_MODE_STEER
+  fault_models: []
+  residual_risks:
+  - id: RISK_IRQ_SEV_MODE
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_IRQ_EVENT_WAIT
+  status: ready
+  requirement: REQ_PL330_IRQ_007
+  obligation: OBL_PL330_IRQ_EVENT_WAIT
+  contract: CONTRACT_PL330_IRQ_EVENT_WAIT
+  intent: A thread executing DMAWFE N stalls until a DMASEV N occurs then unstalls in a bounded cycle; all threads
+    pre-armed on N before the DMASEV cycle unstall together on that single DMASEV N; the event-mode
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_IRQ_EVENT_WAIT
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_IRQ_EVENT_WAIT
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_IRQ_EVENT_ONE_CYCLE_PULSE
+  fault_models: []
+  residual_risks:
+  - id: RISK_IRQ_EVENT_WAIT
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_IRQ_EVENT_RANGE
+  status: ready
+  requirement: REQ_PL330_IRQ_006
+  obligation: OBL_PL330_IRQ_EVENT_RANGE
+  contract: CONTRACT_PL330_IRQ_EVENT_RANGE
+  intent: For event_num >= num_events the executing thread is moved to Faulting completing then Faulting and no
+    broadcast or irq[N] assertion occurs for that event_num; for the full-feature 32-event configurati
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_IRQ_EVENT_RANGE
+  negative_scenarios:
+  - SCN_PL330_IRQ_EVENT_RANGE_OOR
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_IRQ_EVENT_RANGE
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_IRQ_OOR_EVENT_FAULT
+  fault_models: []
+  residual_risks:
+  - id: RISK_IRQ_EVENT_RANGE
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_IRQ_REGS
+  status: ready
+  requirement: REQ_PL330_IRQ_010
+  obligation: OBL_PL330_IRQ_REGS
+  contract: CONTRACT_PL330_IRQ_REGS
+  intent: 'INTEN resets to 0x0 (all event mode), is R/W, and bit N selects event(0)/interrupt(1) mode; ES is RO
+    reset 0 with bit N=1 iff event N active (event mode) or irq[N] HIGH (interrupt mode); INTSTATUS is '
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_IRQ_REGS
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_IRQ_REGS
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_IRQ_INTSTATUS_MASKED
+  fault_models: []
+  residual_risks:
+  - id: RISK_IRQ_REGS
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_IRQ_STATUS_CLEAR
+  status: ready
+  requirement: REQ_PL330_IRQ_014
+  obligation: OBL_PL330_IRQ_STATUS_CLEAR
+  contract: CONTRACT_PL330_IRQ_STATUS_CLEAR
+  intent: When INTEN[N]=1, only an INTCLR write to bit N deasserts irq[N] and a DMAWFE N has no clearing effect;
+    when INTEN[N]=0, a consuming DMAWFE N (or the one-cycle auto-clear if no waiter) clears the event
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_IRQ_STATUS_CLEAR
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_IRQ_STATUS_CLEAR
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_IRQ_WFE_NO_IRQ_CLEAR
+  fault_models: []
+  residual_risks:
+  - id: RISK_IRQ_STATUS_CLEAR
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_IRQ_OUTPUT_LEVEL
+  status: ready
+  requirement: REQ_PL330_IRQ_015
+  obligation: OBL_PL330_IRQ_OUTPUT_LEVEL
+  contract: CONTRACT_PL330_IRQ_OUTPUT_LEVEL
+  intent: 'irq[N] is active-HIGH and level-held: it is set HIGH by DMASEV N when INTEN[N]=1 and remains HIGH every
+    cycle until an INTCLR write to bit N clears it; irq[31:0] and irq_abort transition only as glitc'
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_IRQ_OUTPUT_LEVEL
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_IRQ_OUTPUT_LEVEL
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_IRQ_LEVEL_HOLD
+  fault_models: []
+  residual_risks:
+  - id: RISK_IRQ_OUTPUT_LEVEL
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_IRQ_ABORT
+  status: ready
+  requirement: REQ_PL330_IRQ_016
+  obligation: OBL_PL330_IRQ_ABORT
+  contract: CONTRACT_PL330_IRQ_ABORT
+  intent: 'irq_abort is active-HIGH and equals the OR of all thread faulting states: HIGH while any manager/channel
+    thread is in Faulting or Faulting completing and LOW only when no thread is faulting; a channel'
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_IRQ_ABORT
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_IRQ_ABORT
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_IRQ_ABORT_OR_REDUCE
+  fault_models: []
+  residual_risks:
+  - id: RISK_IRQ_ABORT
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_IRQ_FAULT_REGS
+  status: ready
+  requirement: REQ_PL330_IRQ_018
+  obligation: OBL_PL330_IRQ_FAULT_REGS
+  contract: CONTRACT_PL330_IRQ_FAULT_REGS
+  intent: 'FSM is RO reset 0 with fs_mgr[0] reflecting manager Faulting and [31:1] reserved 0; FSC is RO reset 0
+    with bit N reflecting channel N Faulting/Faulting completing for N in 0..7 and [31:8] reserved 0; '
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_IRQ_FAULT_REGS
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_IRQ_FAULT_REGS
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_IRQ_FAULT_REG_ENCODE
+  fault_models: []
+  residual_risks:
+  - id: RISK_IRQ_FAULT_REGS
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_IRQ_EVENT_SECURITY
+  status: ready
+  requirement: REQ_PL330_IRQ_020
+  obligation: OBL_PL330_IRQ_EVENT_SECURITY
+  contract: CONTRACT_PL330_IRQ_EVENT_SECURITY
+  intent: A non-secure manager DMAWFE on a secure event or DMASEV creating a secure event/interrupt sets FTM bit[5]
+    (mgr_evnt_err), aborts the manager, and asserts irq_abort; INTEN/ES/INTSTATUS/INTCLR/FSM/FSC/F
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_IRQ_EVENT_SECURITY
+  negative_scenarios:
+  - SCN_PL330_IRQ_EVENT_SECURITY_VIOL
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_IRQ_EVENT_SECURITY
+  assertion_candidates: []
+  formal_candidates:
+  - ASRT_PL330_IRQ_NS_RAZ
+  fault_models: []
+  residual_risks:
+  - id: RISK_IRQ_EVENT_SECURITY
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_REG_MGR_STATUS
+  status: ready
+  requirement: REQ_PL330_REG_002
+  obligation: OBL_PL330_REG_DSR_STATUS
+  contract: CONTRACT_PL330_REG_MGR_STATUS
+  intent: DSR returns dma_status[3:0] in {0,1,2,3,4,15}, wakeup_event[8:4], dns[9]; DPC returns the executing instruction
+    address; FSRD[0] reflects manager Faulting; at reset dma_status=0, DPC=0, FSRD=0, dns=bo
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_REG_1
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_REG_MGR_STATUS
+  assertion_candidates:
+  - ASRT_PL330_REG_DSR_RESET_STOPPED
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_REG_MGR_STATUS
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_REG_INT
+  status: ready
+  requirement: REQ_PL330_REG_004
+  obligation: OBL_PL330_REG_INT
+  contract: CONTRACT_PL330_REG_INT
+  intent: INT_EVENT_RIS[n] tracks raw pre-mask event status; INTMIS[n]=RIS[n] AND INTEN[n]; irq[n] asserts iff INTMIS[n]=1;
+    writing 1 to INTCLR[n] de-asserts latched INTMIS[n] and irq[n] while writing 0 is a no
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_REG_2
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_REG_INT
+  assertion_candidates:
+  - ASRT_PL330_REG_IRQ_EQ_INTMIS
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_REG_INT
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_REG_FAULT
+  status: ready
+  requirement: REQ_PL330_REG_009
+  obligation: OBL_PL330_REG_FAULT
+  contract: CONTRACT_PL330_REG_FAULT
+  intent: FSRC[n]=1 iff channel n is Faulting or Faulting-completing over num_chnls bits; FTRD encodes the manager
+    fault type cause set; FTRn (0x040+n*4) encodes channel n fault type; addresses for n>=num_chnls
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_REG_3
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_REG_FAULT
+  assertion_candidates:
+  - ASRT_PL330_REG_FSRC_MIRRORS_CHSTATE
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_REG_FAULT
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_REG_CHAN_CTX
+  status: ready
+  requirement: REQ_PL330_REG_012
+  obligation: OBL_PL330_REG_CHAN_CTX
+  contract: CONTRACT_PL330_REG_CHAN_CTX
+  intent: CSRn (0x100+n*8) reports channel_status[3:0] enum, wakeup_number[8:4], DMAWFP burst[14]/periph[15], dns[21],
+    status reset Stopped; CPCn (0x104+n*8) holds channel PC reset 0; context block (0x400+n*0x2
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_REG_4
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_REG_CHAN_CTX
+  assertion_candidates:
+  - ASRT_PL330_REG_CTX_RO_FROM_APB
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_REG_CHAN_CTX
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_REG_APB_PROTOCOL
+  status: ready
+  requirement: REQ_PL330_REG_001
+  obligation: OBL_PL330_REG_APB_PROTOCOL
+  contract: CONTRACT_PL330_REG_APB_PROTOCOL
+  intent: Both ports expose an identical 0x1000 offset map; a read at a mapped offset returns the register's current
+    value; a write to a writable register applies; RO registers ignore writes; WO registers (INTC
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_REG_5
+  negative_scenarios:
+  - 'SCN_PL330_REG_5_NEG: read/write to an unmapped or out-of-range offset, write to an RO register, and read of
+    a WO register; expect no side effect and locked error-response/ignore behavior.'
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_REG_APB_PROTOCOL
+  assertion_candidates:
+  - ASRT_PL330_REG_RO_WRITE_IGNORED
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_REG_APB_PROTOCOL
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_REG_DEBUG
+  status: ready
+  requirement: REQ_PL330_REG_016
+  obligation: OBL_PL330_REG_DEBUG
+  contract: CONTRACT_PL330_REG_DEBUG
+  intent: On DBGCMD=0b00 write the assembled instruction (from DBGINST0 thread-select[0]/channel[10:8]/instr[23:16]/instr[31:24]
+    and DBGINST1[31:0]=instr[47:16]) is issued into the selected manager or channel t
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_REG_6
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_REG_DEBUG
+  assertion_candidates:
+  - ASRT_PL330_REG_DBGSTATUS_BUSY_THEN_IDLE
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_REG_DEBUG
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_REG_DEBUG_SECURITY
+  status: ready
+  requirement: REQ_PL330_REG_018
+  obligation: OBL_PL330_REG_DEBUG_SECURITY
+  contract: CONTRACT_PL330_REG_DEBUG_SECURITY
+  intent: 'The security-violating debug instruction is rejected: its architectural effect is NOT applied, and the
+    corresponding manager fault (FSRD/FTRD) or channel fault (FSRC/FTRn) is raised.'
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_REG_7
+  negative_scenarios:
+  - 'SCN_PL330_REG_7_NEG: Non-secure-issued DMAGO targets a Secure channel (and a debug instruction the issuing
+    port may not run); expect no effect applied and FSRD/FTRD or FSRC/FTRn fault asserted.'
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_REG_DEBUG_SECURITY
+  assertion_candidates:
+  - ASRT_PL330_REG_DBG_SEC_VIOLATION_FAULTS
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_REG_DEBUG_SECURITY
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_REG_CONFIG
+  status: ready
+  requirement: REQ_PL330_REG_019
+  obligation: OBL_PL330_REG_CONFIG
+  contract: CONTRACT_PL330_REG_CONFIG
+  intent: CR0..CR4/CRD decode to the locked full-feature values (num_chnls=8, num_events=32, num_periph_req=32,
+    periph_req=1, num_i-cache_lines=16, i-cache_len=32B, data_buffer_dep=1024, rd_q_dep=16, wr_q_dep=1
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_REG_8
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_REG_CONFIG
+  assertion_candidates:
+  - ASRT_PL330_REG_CONFIG_CONSTANTS
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_REG_CONFIG
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_REG_SECURITY_PERM
+  status: ready
+  requirement: REQ_PL330_REG_028
+  obligation: OBL_PL330_REG_SECURITY_PERM
+  contract: CONTRACT_PL330_REG_SECURITY_PERM
+  intent: 'Effective write/modify permission is the conjunction of accessing-port security state and CR3/CR4/DNS
+    ownership; a Non-secure access shall NOT modify a Secure-owned channel, IRQ, peripheral resource, '
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_REG_9
+  negative_scenarios:
+  - 'SCN_PL330_REG_9_NEG: Non-secure APB write attempts to modify a Secure-owned channel/IRQ/peripheral/manager;
+    expect the write to have no effect on Secure-owned state.'
+  negative_rationale: Negative covered by listed scenario.
+  coverage_goals:
+  - COV_PL330_REG_SECURITY_PERM
+  assertion_candidates:
+  - ASRT_PL330_REG_NS_CANNOT_WRITE_SECURE
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_REG_SECURITY_PERM
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+- id: VOBJ_PL330_REG_RESET_BOOT
+  status: ready
+  requirement: REQ_PL330_REG_029
+  obligation: OBL_PL330_REG_RESET_BOOT
+  contract: CONTRACT_PL330_REG_RESET_BOOT
+  intent: 'At reset exit: boot_en(CR0[1])=0 -> manager Stopped (DSR[3:0]=0) awaiting DMAGO; boot_en=1 -> manager
+    Executing from CR2 boot_addr (DSR[3:0]=Executing); both modes implemented, default boot_from_pc=0.'
+  proof_methods:
+  - directed_sim
+  - scoreboard
+  - assertion
+  scenarios:
+  - SCN_PL330_REG_10
+  negative_scenarios: []
+  negative_rationale: Positive property proven by directed scenarios + independent ISS-lite oracle scoreboard.
+  coverage_goals:
+  - COV_PL330_REG_RESET_BOOT
+  assertion_candidates:
+  - ASRT_PL330_REG_RESET_BOOT_STATE
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_REG_RESET_BOOT
+    risk: None beyond draft for full-feature scope.
+    status: accepted
+open_strategy_blockers: []
+signoff_strategy:
+  schema_note: Persisted by Barrier-0 wavefront transcription of oag-verification-strategy-agent deliverable pl330_signoff_verification_strategy.md. Faithful transcription only; no strategy re-derivation. This block is additive sibling content and does NOT modify schema_version, strategy_policy, planned_scenarios, coverage_goals, verification_objectives, or open_strategy_blockers.
+  owner_role: oag-verification-strategy-agent
+  config: single-clock functional config, Fork B
+  source_deliverable: pl330_signoff_verification_strategy.md
+  transcribed_by: oag-ontology-curator-agent (Barrier-0 write hand)
+  may_claim_complete: false
+  closure_profile: development
+  signoff_gate_authority: Closure stays gate-owned; signoff requires closure_profile=signoff + human-approved policy transition + independent human review receipt + human-approved applicability decision receipts for residuals.
+  proof_tier_model:
+    T1_scoreboard: directed + constrained-random vs independent ISS-lite oracle, scoreboard_rows.v1, expected_source=behavior_model.*/cycle_rules.* (never observed DUT). Already exists (91 rows). Load-bearing for value/data/register correctness.
+    T2_assertion: SVA/concurrent properties in a SEPARATE tb/formal/pl330_props.sv bind file, never in SV-lite RTL (rtl-dialect-policy). Used in sim (iverilog/verilator) and as the property source for T3. Load-bearing for local protocol/temporal/handshake/reset invariants.
+    T3_formal: yosys read_verilog + sby with the same bind property file; bounded (mode bmc, depth named) or k-induction (mode prove) per property. Load-bearing for exhaustive/unbounded safety + liveness.
+    coverage_closure_rule: failed checks and failed scoreboard rows are EXCLUDED from coverage credit; coverage refs must resolve to contract-linked COV_PL330_* goal. Functional-coverage closure requires coverage_actual (cocotb-coverage 1.2.0 now installed; verilator --coverage alternative).
+    failed_tests_count_for_coverage: false
+  objective_proof_tiers:
+    description: Signoff verification objectives - 73 contracts grouped by subsystem A-H, one per contract/obligation, each mapped to existing REQ/OBL/CONTRACT and COV_PL330_*.
+    total_objectives: 73
+    subsystems:
+    - subsystem: A
+      name: Channel + Manager FSM
+      count: 12
+      objectives:
+      - contract: FSM_STRUCTURE
+        obligation: OBL_PL330_FSM_STRUCTURE
+        requirement: REQ_PL330_FSM_001
+        tier: T1+T3
+        escalation_note: 9 FSMs, CPCn invalid-in-Stopped invariant, k-induction
+      - contract: FSM_ENCODING
+        obligation: OBL_PL330_FSM_ENCODING
+        requirement: REQ_PL330_FSM_002
+        tier: T1+T3
+        escalation_note: reserved CS encodings b1010..b1101 never reached, unbounded prove
+      - contract: FSM_RESET
+        obligation: OBL_PL330_FSM_RESET
+        requirement: REQ_PL330_FSM_004
+        tier: T1+T2
+        escalation_note: post-reset CS=0x0, DSR per boot_from_pc; reset/X-prop covergroup
+      - contract: FSM_EXECHUB
+        obligation: OBL_PL330_FSM_EXECHUB
+        requirement: REQ_PL330_FSM_005
+        tier: T1+T3
+        escalation_note: no undocumented edge out of Executing, k-induction
+      - contract: FSM_TRANSIENT
+        obligation: OBL_PL330_FSM_TRANSIENT
+        requirement: REQ_PL330_FSM_007
+        tier: T1+T2
+        escalation_note: each transient/wait state exactly one architected release edge
+      - contract: FSM_GO
+        obligation: OBL_PL330_FSM_GO
+        requirement: REQ_PL330_FSM_009
+        tier: T1+T2(neg)
+        escalation_note: DMAGO-to-non-Stopped -> manager Faulting; SCN_PL330_FSM_GO_NEG
+      - contract: FSM_DRAIN
+        obligation: OBL_PL330_FSM_DRAIN
+        requirement: REQ_PL330_FSM_010
+        tier: T1+T3
+        escalation_note: 'liveness: DMAEND/DMAKILL drain reaches Stopped; bounded liveness + AXI-completion fairness'
+      - contract: FSM_FAULT
+        obligation: OBL_PL330_FSM_FAULT
+        requirement: REQ_PL330_FSM_013
+        tier: T1+T3
+        escalation_note: fault->Faulting persists until debug exit; + neg
+      - contract: FSM_ARB
+        obligation: OBL_PL330_FSM_ARB
+        requirement: REQ_PL330_FSM_016
+        tier: T1+T3
+        escalation_note: arbitration fairness/liveness; no starvation; see sec3
+      - contract: FSM_DEBUG
+        obligation: OBL_PL330_FSM_DEBUG
+        requirement: REQ_PL330_FSM_017
+        tier: T1+T2(neg)
+        escalation_note: DBGSTATUS handshake; only {DMAGO,DMASEV,DMAKILL}; security-mismatch ignore neg
+      - contract: FS_007(reset)
+        obligation: OBL_PL330_FS_007
+        requirement: REQ_PL330_FS_016
+        tier: T1+T2
+        escalation_note: reset-state invariant; overlaps FSM_RESET
+    - subsystem: B
+      name: Manager / Programmer-model / DBG status
+      count: 11
+      objectives:
+      - contract: FS_001
+        obligation: OBL_PL330_FS_001
+        requirement: REQ_PL330_FS_001
+        tier: T1
+        escalation_note: RO register field/encoding values
+      - contract: REG_MGR_STATUS
+        obligation: OBL_PL330_REG_DSR_STATUS
+        requirement: REQ_PL330_REG_002
+        tier: T1
+        escalation_note: DSR/DPC/FSRD layout+reset
+      - contract: REG_INT
+        obligation: OBL_PL330_REG_INT
+        requirement: REQ_PL330_REG_004
+        tier: T1+T2
+        escalation_note: INTEN/RIS/MIS/INTCLR W1C temporal
+      - contract: REG_FAULT
+        obligation: OBL_PL330_REG_FAULT
+        requirement: REQ_PL330_REG_009
+        tier: T1
+        escalation_note: FSRC/FTRD/FTRn encodings
+      - contract: REG_CHAN_CTX
+        obligation: OBL_PL330_REG_CHAN_CTX
+        requirement: REQ_PL330_REG_012
+        tier: T1
+        escalation_note: context block decode + unmapped-index
+      - contract: REG_APB_PROTOCOL
+        obligation: OBL_PL330_REG_APB_PROTOCOL
+        requirement: REQ_PL330_REG_001
+        tier: T1+T2(neg)
+        escalation_note: RO-write-ignore/WO-read-ignore/unmapped error; SCN_PL330_REG_5_NEG
+      - contract: REG_DEBUG
+        obligation: OBL_PL330_REG_DEBUG
+        requirement: REQ_PL330_REG_016
+        tier: T1+T2
+        escalation_note: DBGSTATUS Busy->Idle handshake
+      - contract: REG_DEBUG_SECURITY
+        obligation: OBL_PL330_REG_DEBUG_SECURITY
+        requirement: REQ_PL330_REG_018
+        tier: T1+T3(neg)
+        escalation_note: NS DMAGO->Secure channel rejected+fault; formal security; neg present
+      - contract: REG_CONFIG
+        obligation: OBL_PL330_REG_CONFIG
+        requirement: REQ_PL330_REG_019
+        tier: T1
+        escalation_note: as-built constants pcell_id 0xB105F00D etc.
+      - contract: REG_SECURITY_PERM
+        obligation: OBL_PL330_REG_SECURITY_PERM
+        requirement: REQ_PL330_REG_028
+        tier: T1+T3(neg)
+        escalation_note: NS write cannot modify Secure-owned state; formal no-state-change; neg present
+      - contract: REG_RESET_BOOT
+        obligation: OBL_PL330_REG_RESET_BOOT
+        requirement: REQ_PL330_REG_029
+        tier: T1+T2
+        escalation_note: boot-mode reset
+    - subsystem: C
+      name: AXI master / burst legality
+      count: 17
+      objectives:
+      - contract: AXI_PORT
+        obligation: OBL_PL330_AXI_PORT
+        requirement: REQ_PL330_AXI_0001
+        tier: T1
+        escalation_note: structural signal-set
+      - contract: AXI_TIEOFFS
+        obligation: OBL_PL330_AXI_TIEOFFS
+        requirement: REQ_PL330_AXI_0003
+        tier: T1+T3
+        escalation_note: 'ARBURST[1]=AWBURST[1]=0 always no WRAP; AxLOCK omitted -> residual #2'
+      - contract: AXI_ADDR_REGS
+        obligation: OBL_PL330_AXI_ADDR_REGS
+        requirement: REQ_PL330_AXI_0005
+        tier: T1
+        escalation_note: SAR/DAR increment values
+      - contract: AXI_CCR_SHAPING
+        obligation: OBL_PL330_AXI_CCR_SHAPING
+        requirement: REQ_PL330_AXI_0007
+        tier: T1+T2
+        escalation_note: 'ARSIZE/ARLEN/ARBURST observable+assertable; AxPROT/AxCACHE part -> residual #2'
+      - contract: AXI_ID_IFETCH
+        obligation: OBL_PL330_AXI_ID_IFETCH
+        requirement: REQ_PL330_AXI_0013
+        tier: T1+T2
+        escalation_note: 'ARID==channel index; AxPROT/AxCACHE-fetch attrs -> residual #2'
+      - contract: AXI_WSTRB_4KB
+        obligation: OBL_PL330_AXI_WSTRB_4KB
+        requirement: REQ_PL330_AXI_0015
+        tier: T1+T3
+        escalation_note: 4KB no-cross + WSTRB-lane legality; formal; RTL boundary adder pl330_axi_master.v:228
+      - contract: AXI_OUTSTANDING_BUFFERS
+        obligation: OBL_PL330_AXI_OUTSTANDING_BUFFERS
+        requirement: REQ_PL330_AXI_0017
+        tier: T1+T3
+        escalation_note: 'outstanding<=cap invariant k-induction; per-channel MFIFO isolation; OUTSTANDING=2 -> residual #4'
+      - contract: AXI_ARBITRATION
+        obligation: OBL_PL330_AXI_ARBITRATION
+        requirement: REQ_PL330_AXI_0020
+        tier: T1+T3
+        escalation_note: <=1 issue/cycle + round-robin liveness; formal
+      - contract: AXI_ORDERING
+        obligation: OBL_PL330_AXI_ORDERING
+        requirement: REQ_PL330_AXI_0021
+        tier: T1
+        escalation_note: per-channel read->write byte correspondence; data-equivalence scoreboard
+      - contract: AXI_BARRIERS
+        obligation: OBL_PL330_AXI_BARRIERS
+        requirement: REQ_PL330_AXI_0022
+        tier: T1+T3
+        escalation_note: DMARMB/DMAWMB ordering; no dependent issue before RLAST/BVALID; safety
+      - contract: AXI_ERROR_RESPONSE
+        obligation: OBL_PL330_AXI_ERROR_RESPONSE
+        requirement: REQ_PL330_AXI_0024
+        tier: T1+T2(neg)
+        escalation_note: SLVERR/DECERR->channel abort no silent retry; neg
+      - contract: AXI_ENDIAN_SWAP
+        obligation: OBL_PL330_AXI_ENDIAN_SWAP
+        requirement: REQ_PL330_AXI_0025
+        tier: T1
+        escalation_note: 'datapath swap via dest image; endian output not on port; bus-attr part -> residual #2'
+      - contract: AXI_FIXED_ALIGN
+        obligation: OBL_PL330_AXI_FIXED_ALIGN
+        requirement: REQ_PL330_AXI_0026
+        tier: T1+T2(neg)
+        escalation_note: unaligned FIXED->abort; neg
+      - contract: AXI_CACHE_GUARD
+        obligation: OBL_PL330_AXI_CACHE_GUARD
+        requirement: REQ_PL330_AXI_0027
+        tier: T1
+        escalation_note: 'illegal AxCACHE never driven; cannot prove at boundary; internal-signal partial; full closure waived; AxCACHE not on port -> residual #2'
+      - contract: AXI_LENGTH_CONSERVATION
+        obligation: OBL_PL330_AXI_LENGTH_CONSERVATION
+        requirement: REQ_PL330_AXI_0028
+        tier: T1+T3
+        escalation_note: byte-conservation invariant per channel, bounded
+      - contract: AXI_CONFIG_REGS
+        obligation: OBL_PL330_AXI_CONFIG_REGS
+        requirement: REQ_PL330_AXI_0029
+        tier: T1
+        escalation_note: CRDn field values
+      - contract: AXI_CCR_RESET
+        obligation: OBL_PL330_AXI_CCR_RESET
+        requirement: REQ_PL330_AXI_0030
+        tier: T1+T2
+        escalation_note: CC_n reset=0x0
+    - subsystem: D
+      name: MFIFO / outstanding buffers
+      count: 0
+      note: 'Covered jointly by AXI_OUTSTANDING_BUFFERS (per-channel MFIFO isolation, no cross-channel corruption, T3 invariant) and AXI_ORDERING (T1 data correspondence). Simplified shared-MFIFO allocation is residual #4.'
+      objectives: []
+    - subsystem: E
+      name: Events / IRQ
+      count: 11
+      objectives:
+      - contract: ISA_EVENT
+        obligation: OBL_PL330_ISA_EVENT
+        requirement: REQ_PL330_ISA_014
+        tier: T1+T2
+        escalation_note: DMAWFE stall / DMASEV / irq assert temporal
+      - contract: IRQ_SUBSYS_CONFIG
+        obligation: OBL_PL330_IRQ_SUBSYS_CONFIG
+        requirement: REQ_PL330_IRQ_001
+        tier: T1
+        escalation_note: width/RO config
+      - contract: IRQ_SEV_MODE
+        obligation: OBL_PL330_IRQ_SEV_MODE
+        requirement: REQ_PL330_IRQ_003
+        tier: T1+T2
+        escalation_note: mode-sampled-at-exec; no retroactive re-steer
+      - contract: IRQ_EVENT_WAIT
+        obligation: OBL_PL330_IRQ_EVENT_WAIT
+        requirement: REQ_PL330_IRQ_007
+        tier: T1+T2
+        escalation_note: one-cycle event pulse + multi-waiter wake
+      - contract: IRQ_EVENT_RANGE
+        obligation: OBL_PL330_IRQ_EVENT_RANGE
+        requirement: REQ_PL330_IRQ_006
+        tier: T1+T2(neg)
+        escalation_note: OOR event->abort; SCN_PL330_IRQ_EVENT_RANGE_OOR
+      - contract: IRQ_REGS
+        obligation: OBL_PL330_IRQ_REGS
+        requirement: REQ_PL330_IRQ_010
+        tier: T1+T2
+        escalation_note: INTEN/ES/INTSTATUS/INTCLR W1C
+      - contract: IRQ_STATUS_CLEAR
+        obligation: OBL_PL330_IRQ_STATUS_CLEAR
+        requirement: REQ_PL330_IRQ_014
+        tier: T1+T2
+        escalation_note: mode-specific clear
+      - contract: IRQ_OUTPUT_LEVEL
+        obligation: OBL_PL330_IRQ_OUTPUT_LEVEL
+        requirement: REQ_PL330_IRQ_015
+        tier: T1+T2
+        escalation_note: level-hold/glitch-free, single-domain
+      - contract: IRQ_ABORT
+        obligation: OBL_PL330_IRQ_ABORT
+        requirement: REQ_PL330_IRQ_016
+        tier: T1+T3
+        escalation_note: irq_abort=OR-reduce(faulting) invariant; fault->irq_abort formal
+      - contract: IRQ_FAULT_REGS
+        obligation: OBL_PL330_IRQ_FAULT_REGS
+        requirement: REQ_PL330_IRQ_018
+        tier: T1
+        escalation_note: FSM/FSC/FTM/FTC encodings
+      - contract: IRQ_EVENT_SECURITY
+        obligation: OBL_PL330_IRQ_EVENT_SECURITY
+        requirement: REQ_PL330_IRQ_020
+        tier: T1+T3(neg)
+        escalation_note: NS manager secure-event->FTM[5]+abort+RAZ; formal security; neg present
+    - subsystem: F
+      name: Peripheral flow-control
+      count: 9
+      objectives:
+      - contract: FLOW_DR_CHANNEL
+        obligation: OBL_PL330_FLOW_DR_CHANNEL
+        requirement: REQ_PL330_FLOW_001
+        tier: T1+T2
+        escalation_note: drtype decode level-request map
+      - contract: FLOW_DR_PROTOCOL
+        obligation: OBL_PL330_FLOW_DR_PROTOCOL
+        requirement: REQ_PL330_FLOW_004
+        tier: T1+T3
+        escalation_note: dr valid/ready handshake + signal stability; formal handshake liveness/stability
+      - contract: FLOW_DA_CHANNEL
+        obligation: OBL_PL330_FLOW_DA_CHANNEL
+        requirement: REQ_PL330_FLOW_007
+        tier: T1+T3
+        escalation_note: da handshake; datype never b11 safety + stability
+      - contract: FLOW_WFP
+        obligation: OBL_PL330_FLOW_WFP
+        requirement: REQ_PL330_FLOW_011
+        tier: T1+T2
+        escalation_note: request_flag gating of S/B opcodes
+      - contract: FLOW_LDP_STP
+        obligation: OBL_PL330_FLOW_LDP_STP
+        requirement: REQ_PL330_FLOW_013
+        tier: T1+T2
+        escalation_note: datype-after-store ack ordering
+      - contract: FLOW_FLUSH
+        obligation: OBL_PL330_FLOW_FLUSH
+        requirement: REQ_PL330_FLOW_015
+        tier: T1+T2
+        escalation_note: flush b10 / burst-to-single fallback
+      - contract: FLOW_BINDING
+        obligation: OBL_PL330_FLOW_BINDING
+        requirement: REQ_PL330_FLOW_017
+        tier: T1+T3
+        escalation_note: per-interface request-FIFO no-loss/no-merge invariant
+      - contract: FLOW_SECURITY
+        obligation: OBL_PL330_FLOW_SECURITY
+        requirement: REQ_PL330_FLOW_018
+        tier: T1+T3(neg)
+        escalation_note: NS channel->Secure periph->abort no dr/da activity; formal; neg present
+      - contract: FLOW_NEGATIVE
+        obligation: OBL_PL330_FLOW_NEGATIVE
+        requirement: REQ_PL330_FLOW_020
+        tier: T1+T2(neg)
+        escalation_note: OOR periph index + reserved b11 never valid; neg present
+    - subsystem: G
+      name: ISA / fault-abort (ISA 11 + fault FS 5)
+      count: 16
+      objectives:
+      - contract: ISA_DECODE
+        obligation: OBL_PL330_ISA_DECODE
+        requirement: REQ_PL330_ISA_001
+        tier: T1
+        escalation_note: opcode/opmask decode + pc advance
+      - contract: ISA_REGMOVE
+        obligation: OBL_PL330_ISA_REGMOVE
+        requirement: REQ_PL330_ISA_002
+        tier: T1
+        escalation_note: SAR/CCR/DAR write values
+      - contract: ISA_XFER
+        obligation: OBL_PL330_ISA_XFER
+        requirement: REQ_PL330_ISA_004
+        tier: T1+T2
+        escalation_note: S/B conditional no-op vs request-type
+      - contract: ISA_LOOP
+        obligation: OBL_PL330_ISA_LOOP
+        requirement: REQ_PL330_ISA_006
+        tier: T1
+        escalation_note: LC0/LC1 iteration counts
+      - contract: ISA_THREADCTRL
+        obligation: OBL_PL330_ISA_THREADCTRL
+        requirement: REQ_PL330_ISA_008
+        tier: T1
+        escalation_note: DMAGO/END/KILL/NOP transitions
+      - contract: ISA_BARRIER
+        obligation: OBL_PL330_ISA_BARRIER
+        requirement: REQ_PL330_ISA_012
+        tier: T1+T3
+        escalation_note: barrier stall-until-drained; overlaps AXI_BARRIERS
+      - contract: ISA_PERIPH
+        obligation: OBL_PL330_ISA_PERIPH
+        requirement: REQ_PL330_ISA_013
+        tier: T1+T2
+        escalation_note: WFP/LDP/STP/FLUSHP encodings + request record
+      - contract: ISA_MEM2MEM
+        obligation: OBL_PL330_ISA_MEM2MEM
+        requirement: REQ_PL330_ISA_020
+        tier: T1
+        escalation_note: end-to-end byte-count + src/dst equivalence
+      - contract: ISA_ILLEGAL
+        obligation: OBL_PL330_ISA_ILLEGAL
+        requirement: REQ_PL330_ISA_021
+        tier: T1+T2(neg)
+        escalation_note: unmatched opcode->deterministic illegal policy; neg present
+      - contract: FS_002
+        obligation: OBL_PL330_FS_002
+        requirement: REQ_PL330_FS_004
+        tier: T1
+        escalation_note: FSRD/FSRC/FTRD/FTRn latch+reset+hold-until-DMAKILL
+      - contract: FS_003
+        obligation: OBL_PL330_FS_003
+        requirement: REQ_PL330_FS_008
+        tier: T1+T2(neg)
+        escalation_note: fault sources->cause bits; neg present
+      - contract: FS_004
+        obligation: OBL_PL330_FS_004
+        requirement: REQ_PL330_FS_009
+        tier: T1+T3(neg)
+        escalation_note: DMAGO/periph/event security checks->fault; formal security; neg present
+      - contract: FS_005
+        obligation: OBL_PL330_FS_005
+        requirement: REQ_PL330_FS_012
+        tier: T1+T3
+        escalation_note: irq_abort assert/latch/recover-only-by-DMAKILL; overlaps IRQ_ABORT; neg present
+      - contract: FS_006
+        obligation: OBL_PL330_FS_006
+        requirement: REQ_PL330_FS_014
+        tier: T1
+        escalation_note: 'APB access matrix T1+T2; AxPROT[1] propagation not on port -> residual #2; neg present'
+    - subsystem: H
+      name: TrustZone security (cross-cutting)
+      count: 6
+      note: 'Enforced via FS_004, FS_006, FLOW_SECURITY, IRQ_EVENT_SECURITY, REG_DEBUG_SECURITY, REG_SECURITY_PERM (6 contracts). All carry T3 formal security-gating (property G-SEC sec3) + existing negative scenarios. AxPROT[1] bus-side propagation portion not boundary-observable -> residual #2, NOT silently closed.'
+      cross_cutting_contracts:
+      - FS_004
+      - FS_006
+      - FLOW_SECURITY
+      - IRQ_EVENT_SECURITY
+      - REG_DEBUG_SECURITY
+      - REG_SECURITY_PERM
+      objectives: []
+  functional_coverage_model:
+    tooling: cocotb-coverage 1.2.0 OR verilator --coverage
+    closure_goal: 100% of defined bins hit by PASSING checks only; failed rows/tests excluded (failed_tests_count_for_coverage:false). Each covergroup ties to its contract via existing COV_PL330_*.
+    out_of_coverage_scope_note: 'Bus-attribute cross-points with no port observable (endian/AxPROT/AxCACHE) are out-of-coverage-scope -> residual #2, not silently bin-filled.'
+    total_covergroups: 11
+    covergroups:
+    - name: CG_BURST_LEGALITY
+      bins_crosses: cp_burst_type{INCR,FIXED} x cp_size{1,2,4,8,16,32,64,128B} x cp_len{1..16} x cp_4kb_split{no_cross, crosses->split}
+      contract_links:
+      - AXI_WSTRB_4KB
+      - AXI_CCR_SHAPING
+      - AXI_TIEOFFS
+    - name: CG_WSTRB_LANES
+      bins_crosses: cp_narrow{full,narrow} x cp_beat_index x cp_residue{aligned,residue}
+      contract_links:
+      - AXI_WSTRB_4KB
+    - name: CG_CHAN_STATE_EVENT
+      bins_crosses: cp_chan_state{Stopped,Executing,WFE,AtBarrier,WFP,Completing,Faulting} x cp_event{DMASEV,DMAWFE,fault,AXIerr,DMAKILL,DMAEND}
+      contract_links:
+      - FSM_EXECHUB
+      - FSM_TRANSIENT
+      - FSM_FAULT
+    - name: CG_ARB
+      bins_crosses: cp_eligible_count{1..9} x cp_grant_thread{mgr,ch0..ch7}
+      contract_links:
+      - FSM_ARB
+      - AXI_ARBITRATION
+    - name: CG_SECURITY
+      bins_crosses: cp_port{S,NS} x cp_resource{S-owned,NS-owned} x cp_outcome{grant,deny-no-change,fault}
+      contract_links:
+      - FS_004
+      - FS_006
+      - FLOW_SECURITY
+      - IRQ_EVENT_SECURITY
+      - REG_DEBUG_SECURITY
+      - REG_SECURITY_PERM
+    - name: CG_FAULT_RECOVERY
+      bins_crosses: cp_fault_type{undef,operand,dmago_err,evnt_err,instr_fetch_err,data_read_err,data_write_err,mfifo_err,st_unavail,lockup} x cp_recovery{DMAKILL-ok, NS-DMAKILL-of-secure->fault, DMAEND}
+      contract_links:
+      - FS_002
+      - FS_003
+      - FS_005
+      - FSM_FAULT
+      - IRQ_ABORT
+      - AXI_ERROR_RESPONSE
+    - name: CG_PERIPH_FLOW
+      bins_crosses: cp_drtype{single,burst,flush-ack,reserved-b11} x cp_wfp_form{S,B,P} x cp_match{match->commit,mismatch->NOP}
+      contract_links:
+      - FLOW_DR_CHANNEL
+      - FLOW_WFP
+      - FLOW_LDP_STP
+      - FLOW_NEGATIVE
+    - name: CG_IRQ_MODE
+      bins_crosses: cp_inten{event,interrupt} x cp_action{broadcast,irq-assert} x cp_clear{INTCLR,DMAWFE,auto-1cyc}
+      contract_links:
+      - IRQ_SEV_MODE
+      - IRQ_REGS
+      - IRQ_STATUS_CLEAR
+    - name: CG_ISA_OPCODE
+      bins_crosses: cp_opcode{all defined PL330 opcodes} x cp_cond{ALWAYS,S,B} + illegal/reserved bins
+      contract_links:
+      - ISA_DECODE
+      - ISA_XFER
+      - ISA_ILLEGAL
+    - name: CG_RESET
+      bins_crosses: cp_reset_phase{assert,deassert} x cp_boot{boot_from_pc=0,=1} x cp_mgr_ns{S,NS}
+      contract_links:
+      - FSM_RESET
+      - FS_007
+      - REG_RESET_BOOT
+      - AXI_CCR_RESET
+    - name: CG_APB
+      bins_crosses: cp_access{R,W} x cp_offset{mapped-RW,RO,WO,unmapped} x cp_outcome{apply,ignore,error}
+      contract_links:
+      - REG_APB_PROTOCOL
+      - REG_CHAN_CTX
+  formal_property_candidates:
+    tooling: yosys 0.64 + sby
+    bind_file: tb/formal/pl330_props.sv bound via bind (never in SV-lite RTL)
+    total_properties: 13
+    proof_target_policy: Safety/invariant = unbounded prove (k-induction); liveness (deadlock, handshake-live, arb-fair, dmakill-recovery) = bounded BMC with named depth + explicit residual note (full unbounded liveness over 9 concurrent FSMs may exceed sby tractability -> residual, not closure claim).
+    properties:
+    - id: G-DEADLOCK
+      statement: channel in transient/wait with release met eventually advances.
+      bind_form: 'bind pl330_channel assert property(... (state==ST_LD_REQ && rd_done) |-> ##[1:$] (state!=ST_LD_REQ)) + fairness on rvalid.'
+      target: Bounded liveness (mode bmc depth=64) + cover.
+    - id: G-LIVELOCK
+      statement: no two-state oscillation without progress while eligible.
+      bind_form: reachability cover + assert PC strictly advances over window.
+      target: Bounded depth=32.
+    - id: G-4KB
+      statement: 'no emitted AR/AW burst crosses 4KB: (araddr&0xFFF)+((arlen+1)<<arsize)<=0x1000 for INCR (and AW). RTL adder pl330_axi_master.v:228.'
+      bind_form: combinational over launch.
+      target: Unbounded prove.
+    - id: G-BURST-LEGAL
+      statement: arlen<=15, arsize<=DW, arburst[1]==0 always.
+      bind_form: concurrent assert.
+      target: Unbounded prove.
+    - id: G-FIXED-INCR
+      statement: arburst in {00,01} only (no WRAP/reserved).
+      bind_form: concurrent assert.
+      target: Unbounded prove.
+    - id: G-HANDSHAKE-DR
+      statement: 'dr valid/ready stability: drvalid&&!drready |=> drvalid and drtype/drlast stable while stalled; AXI AR/AW valid held until ready, payload stable. $stable properties.'
+      bind_form: concurrent assert $stable.
+      target: Unbounded prove.
+    - id: G-HANDSHAKE-LIVE
+      statement: 'arvalid eventually accepted under arready fairness. assert(arvalid |-> ##[1:$] (arvalid&&arready)) + assume fairness.'
+      bind_form: concurrent assert + assume fairness.
+      target: Bounded liveness (bmc depth=48).
+    - id: G-SEC
+      statement: 'NS access (paddr_ns=1) can never modify Secure-owned state, and NS thread targeting Secure resource never starts/transfers (faults instead). bind pl330_top assert((paddr_ns&&pwrite&&is_secure_owned(paddr)) |-> $stable(secure_state)); channel NS->Secure-periph |-> fault && !dr_activity. AxPROT bus portion -> residual #2.'
+      bind_form: bind pl330_top assert.
+      target: Unbounded prove (k-induction).
+    - id: G-ARB-FAIR
+      statement: 'round-robin liveness: every continuously-eligible thread granted within <=9 grant slots (no starvation). bounded-window assert + cover each grant position.'
+      bind_form: bounded-window assert + cover.
+      target: Bounded prove (window=9*k).
+    - id: G-FAULT-IRQ
+      statement: irq_abort == OR-reduce(faulting); fault entry -> next-cycle irq_abort; deasserts only when no thread faulting. assert(irq_abort == |faulting_vec).
+      bind_form: concurrent assert.
+      target: Unbounded prove.
+    - id: G-FAULT-PERSIST
+      statement: Faulting cannot autonomously leave; only DMAKILL/DMAEND-via-debug clears. assert((state==ST_FAULTING && !dmakill_ok) |=> state==ST_FAULTING).
+      bind_form: concurrent assert.
+      target: Unbounded prove.
+    - id: G-OUTSTANDING
+      statement: 'outstanding_rd<=RD_CAP and wr<=WR_CAP always. bind pl330_axi_master assert(outstanding_rd<=RD_CAP). OUTSTANDING=2 -> residual #4.'
+      bind_form: bind pl330_axi_master assert.
+      target: Unbounded prove (k-induction).
+    - id: G-DMAKILL-REC
+      statement: 'DMAKILL on faulting/active channel drains AXI(ID=ch), purges MFIFO/queues, returns to Stopped. assert(dmakill_accepted |-> ##[1:$] (state==ST_STOPPED)) + AXI-completion fairness.'
+      bind_form: concurrent assert + AXI-completion fairness.
+      target: Bounded liveness (depth=64).
+  mutation_plan:
+    rule: kills must tie to a contract-linked fault_models entry; otherwise record mutation_not_required with rationale.
+    total_mutation_classes: 8
+    mutation_classes:
+    - mutation_class: Priority flip
+      injection: reverse round-robin pointer / swap grant priority
+      killing_scenario: killed by CG_ARB + G-ARB-FAIR + SCN_PL330_FSM_ARB
+      fault_model_contract_links:
+      - FSM_ARB
+      - AXI_ARBITRATION
+    - mutation_class: FSM next-state swap
+      injection: swap ST_LD_REQ<->ST_ST_REQ or Faulting->Stopped autonomous edge
+      killing_scenario: FSM scoreboard + G-FAULT-PERSIST + G-DEADLOCK
+      fault_model_contract_links:
+      - FSM_EXECHUB
+      - FSM_FAULT
+      - FSM_TRANSIENT
+    - mutation_class: Burst-boundary off-by-one
+      injection: +(1<<12) -> +(1<<12)-1, or <=0x1000 -> <0x1000
+      killing_scenario: G-4KB + CG_BURST_LEGALITY split bins
+      fault_model_contract_links:
+      - AXI_WSTRB_4KB
+    - mutation_class: Enable stuck
+      injection: tie src_inc/dst_inc or register write-enable stuck
+      killing_scenario: ISA_REGMOVE/AXI_ADDR_REGS scoreboard value rows
+      fault_model_contract_links:
+      - AXI_ADDR_REGS
+      - ISA_REGMOVE
+    - mutation_class: Security-bit bypass
+      injection: force NS->Secure check pass; force paddr_ns ignored
+      killing_scenario: G-SEC + CG_SECURITY deny/fault bins + 6 neg scenarios
+      fault_model_contract_links:
+      - FS_004
+      - FS_006
+      - FLOW_SECURITY
+      - REG_SECURITY_PERM
+      - REG_DEBUG_SECURITY
+      - IRQ_EVENT_SECURITY
+    - mutation_class: W1C clear-vs-set flip
+      injection: INTCLR clears wrong mode / DMAWFE clears irq
+      killing_scenario: CG_IRQ_MODE + IRQ_STATUS_CLEAR
+      fault_model_contract_links:
+      - IRQ_REGS
+      - IRQ_STATUS_CLEAR
+    - mutation_class: Outstanding-cap off-by-one
+      injection: <=RD_CAP -> <=RD_CAP+1
+      killing_scenario: G-OUTSTANDING
+      fault_model_contract_links:
+      - AXI_OUTSTANDING_BUFFERS
+    - mutation_class: Barrier early-release
+      injection: DMARMB/DMAWMB release before RLAST/BVALID
+      killing_scenario: G-BARRIER (AXI_BARRIERS)
+      fault_model_contract_links:
+      - AXI_BARRIERS
+      - ISA_BARRIER
+    mutation_not_required:
+      applies_to:
+      - REG_CONFIG
+      - AXI_CONFIG_REGS
+      - FS_001
+      - IRQ_SUBSYS_CONFIG
+      rationale: pure RO config-constant contracts where value scoreboard exhaustively pins every field.
+  extended_regression_plan:
+    seeds: '>=256 independent seeds over 5 declared constraints (CONSTRAINT_PL330_PROGRAM/BYTECOUNT/CHANNELS/PERIPH/OUTSTANDING).'
+    iteration_depth: raise from 400 to >=100k constrained-random programs accumulated; per-seed run to MFIFO/queue saturation + 8-channel concurrency.
+    coverage_accumulation: merge coverage across seeds. Signoff bar = 100% sec2 covergroup bins + 100% contract scoreboard rows passing + all sec3 unbounded formal prove PASS + bounded-liveness BMC PASS at named depth + all sec4 mutants killed.
+    cycle_target: '>=10M aggregate simulated cycles.'
+    gls_residual: Gate-level sim NOT in toolchain (no synth lib) -> residual, not claimed.
+  negative_scenario_coverage:
+    illegal_undefined_isa: SCN_PL330_ISA_ILLEGAL_NEG (unmatched opcode, reserved DMAMOV rd in {3..7}, OOR ids)
+    security: SCN_PL330_FS_004_NEG, FS_006_NEG, FLOW_8_NS_SECURE_ABORT, IRQ_EVENT_SECURITY_VIOL, REG_7_NEG (NS DMAGO->Secure), REG_9_NEG (NS write->Secure-owned)
+    axi_error_abort: 'SCN_PL330_AXI_ERROR_RESPONSE_NEG (SLVERR/DECERR), AXI_FIXED_ALIGN_NEG (unaligned FIXED), AXI_CACHE_GUARD_NEG (illegal AxCACHE - partial, residual #2)'
+    flow_oor_reserved: SCN_PL330_FLOW_9_OOR_RESERVED (periph index >=32, drtype b11), FLOW_NEGATIVE
+    event_oor: SCN_PL330_IRQ_EVENT_RANGE_OOR
+    apb_illegal: SCN_PL330_REG_5_NEG (unmapped/RO-write/WO-read)
+    dmago_fault: SCN_PL330_FSM_GO_NEG, FSM_FAULT_NEG, FSM_DEBUG_NEG
+    priority_overflow_timeout: 'request-FIFO full -> back-pressure (FLOW_BINDING), outstanding saturation (AXI_OUTSTANDING_BUFFERS) via CONSTRAINT_PL330_OUTSTANDING + G-OUTSTANDING. Timeout: WFP/WFE indefinite-stall release via G-DEADLOCK bounded liveness; wall-clock timeout is TB watchdog not a contract (rationale recorded).'
+  residual_risk_register_section:
+    policy: NOT closed; require human-approved applicability decision receipts under ontology/validations before signoff.
+    residual_risk_register:
+    - id: RESIDUAL_05_SINGLE_CLOCK_CDC
+      source_number: '#5'
+      title: Single-clock CDC limitation
+      detail: real PL330 async APB/peripheral clocks; CDC classification + static/formal CDC deferred. CDC CANNOT close from single-clock sim. Affects all crossing-sensitive (IRQ_OUTPUT_LEVEL, FLOW_DR/DA_PROTOCOL, all AXI) as integration risk.
+      linked_blocker_record_id: IKL_20260624T082737Z_SIGNOFF_BLOCKER_SINGLE_CLOCK_IMPLEMENTATION_MULT
+      status: open
+      disposition: requires_human_applicability_decision_receipt
+      disposition_detail: human applicability waiver + follow-on multi-clock domain_intent + static/formal CDC (release_requires_static_or_formal_cdc_rdc:true).
+    - id: RESIDUAL_02_AXI_ATTRIBUTE_OMISSION
+      source_number: '#2'
+      title: AXI-attribute omission
+      detail: no AxPROT/AxCACHE/AxLOCK/endian outputs -> bus-side security/cache/lock/endian not boundary-observable/provable. Affects AXI_CACHE_GUARD(full), AXI_CCR_SHAPING(AxPROT/AxCACHE part), AXI_ID_IFETCH(fetch attrs), AXI_TIEOFFS(AxLOCK), AXI_ENDIAN_SWAP(bus), FS_006(AxPROT[1]).
+      linked_blocker_record_id: IKL_20260624T082738Z_SIGNOFF_BLOCKER_AXI_ATTRIBUTE_INTERFACE_OMITS_AX
+      status: open
+      disposition: requires_human_applicability_decision_receipt
+      disposition_detail: human waiver OR extend AXI interface.
+    - id: RESIDUAL_04_MICROARCH_ABSTRACTION
+      source_number: '#4'
+      title: Microarchitecture abstraction
+      detail: OUTSTANDING=2, combinational per-channel program fetch, simplified shared-MFIFO, no i-cache/line-fill/cache-miss states, no QoS/interleave. Affects AXI_OUTSTANDING_BUFFERS, AXI_ID_IFETCH, FSM_EXECHUB, AXI_ARBITRATION.
+      linked_blocker_record_id: IKL_20260624T082737Z_SIGNOFF_BLOCKER_SIMPLIFIED_MICROARCHITECTURE_VS
+      status: open
+      disposition: requires_human_applicability_decision_receipt
+      disposition_detail: human waiver scoping functional-abstraction boundary.
+    - id: RESIDUAL_06_SELF_AUTHORED_ORACLE
+      source_number: '#6'
+      title: Self-authored oracle
+      detail: ISS-lite oracle + RTL share one DDI0424A interpretation. Affects ALL 73 T1 scoreboard objectives. sec3 formal partially mitigates (oracle-independent) but does not substitute.
+      linked_blocker_record_id: IKL_20260624T082737Z_SIGNOFF_BLOCKER_SELF_AUTHORED_ORACLE_IS_NOT_AN_A
+      status: open
+      disposition: requires_human_applicability_decision_receipt
+      disposition_detail: human waiver OR check vs ARM golden model/official conformance vectors.
+    process_gates_not_satisfiable_by_agent:
+    - id: PROCESS_GATE_NO_INDEPENDENT_HUMAN_REVIEW
+      source_number: 'blocker #1'
+      title: no independent human review
+      detail: signoff still requires closure_profile=signoff + human-approved policy transition + independent human review receipt; not satisfiable by any agent.
+      linked_blocker_record_id: IKL_20260624T082738Z_SIGNOFF_BLOCKER_NO_INDEPENDENT_HUMAN_REVIEW_SIGN
+      status: open
+      disposition: requires_human_applicability_decision_receipt
+    - id: PROCESS_GATE_CLOSURE_PROFILE_TRANSITION
+      source_number: process
+      title: closure_profile=development->signoff transition
+      detail: human-approved policy transition from development to signoff closure_profile; process gate, not satisfiable by any agent.
+      linked_blocker_record_id: IKL_20260624T082738Z_SIGNOFF_BLOCKER_NO_INDEPENDENT_HUMAN_REVIEW_SIGN
+      status: open
+      disposition: requires_human_applicability_decision_receipt
+    verification_depth_driver:
+      source_number: 'blocker #3'
+      detail: verification-depth blocker is the driver this plan addresses (sec1-6 escalations).
+      linked_blocker_record_id: IKL_20260624T082738Z_SIGNOFF_BLOCKER_VERIFICATION_DEPTH_IS_DEVELOPMEN
+  handoff: oag-tb-implementation-agent consumes this to extend tb/test_pl330_full.py + add tb/formal/pl330_props.sv (bind) + sby flow + coverage; it does not redefine this proof strategy. 73 objectives, 11 covergroups, 13 formal properties, 8 mutation classes, extended-regression + negative + 4-item residual-risk register.

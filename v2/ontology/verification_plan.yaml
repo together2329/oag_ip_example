@@ -1,0 +1,2811 @@
+schema_version: oag_verification_plan.v1
+ip: pl330
+strategy_policy:
+  owner_role: oag-verification-strategy-agent
+  tb_writer_may_define_strategy: false
+  canonical_tb_methodology_file: ontology/tb_methodology.yaml
+  coverage_model_split_pending: false
+verification_objectives:
+- id: VOBJ_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+  status: planned
+  requirement: REQ_PL330_PRODUCT_DDI0424D_R1P2
+  obligation: OBL_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+  contract: CONTRACT_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+  module: pl330_top
+  intent: Prove DDI0424D r1p2 product target against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  status: planned
+  requirement: REQ_PL330_AMBA_AXI3_APB3_COMPLIANCE
+  obligation: OBL_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  contract: CONTRACT_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  module: pl330_top
+  intent: Prove AMBA AXI3/APB3 compliance against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  assertion_candidates:
+  - ASSERT_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  formal_candidates:
+  - FORMAL_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE
+  obligation: OBL_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+  contract: CONTRACT_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+  module: pl330_manager_thread
+  intent: Prove Instruction-programmed DMA engine against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_TRANSFER_CLASSES_754C0A
+  status: planned
+  requirement: REQ_PL330_TRANSFER_CLASSES
+  obligation: OBL_PL330_TRANSFER_CLASSES_754C0A
+  contract: CONTRACT_PL330_TRANSFER_CLASSES_754C0A
+  module: pl330_manager_thread
+  intent: Prove DMA transfer classes against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_TRANSFER_CLASSES_754C0A
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_TRANSFER_CLASSES_754C0A
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_TRANSFER_CLASSES_754C0A
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_TRUSTZONE_MODEL_EBE87D
+  status: planned
+  requirement: REQ_PL330_TRUSTZONE_MODEL
+  obligation: OBL_PL330_TRUSTZONE_MODEL_EBE87D
+  contract: CONTRACT_PL330_TRUSTZONE_MODEL_EBE87D
+  module: pl330_security
+  intent: Prove TrustZone-aware operation against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - scoreboard
+  - security_negative_test
+  scenarios:
+  - SCN_PL330_TRUSTZONE_MODEL_EBE87D
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_TRUSTZONE_MODEL_EBE87D
+  assertion_candidates:
+  - ASSERT_PL330_TRUSTZONE_MODEL_EBE87D
+  formal_candidates: []
+  fault_models:
+  - FAULT_MODEL_TRUSTZONE_MODEL_EBE87D
+  residual_risks:
+  - id: RISK_PL330_TRUSTZONE_MODEL_EBE87D
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+  status: planned
+  requirement: REQ_PL330_CONFIGURABLE_RTL_OPTIONS
+  obligation: OBL_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+  contract: CONTRACT_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+  module: pl330_top
+  intent: Prove Configurable RTL options against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_EXTERNAL_INTERFACES_0E941A
+  status: planned
+  requirement: REQ_PL330_EXTERNAL_INTERFACES
+  obligation: OBL_PL330_EXTERNAL_INTERFACES_0E941A
+  contract: CONTRACT_PL330_EXTERNAL_INTERFACES_0E941A
+  module: pl330_top
+  intent: Prove External interface families against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_EXTERNAL_INTERFACES_0E941A
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_EXTERNAL_INTERFACES_0E941A
+  assertion_candidates:
+  - ASSERT_PL330_EXTERNAL_INTERFACES_0E941A
+  formal_candidates:
+  - FORMAL_PL330_EXTERNAL_INTERFACES_0E941A
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_EXTERNAL_INTERFACES_0E941A
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_TEST_FEATURES_5AC5E3
+  status: planned
+  requirement: REQ_PL330_TEST_FEATURES
+  obligation: OBL_PL330_TEST_FEATURES_5AC5E3
+  contract: CONTRACT_PL330_TEST_FEATURES_5AC5E3
+  module: pl330_top
+  intent: Prove TRM test features against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_TEST_FEATURES_5AC5E3
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_TEST_FEATURES_5AC5E3
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_TEST_FEATURES_5AC5E3
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+  status: planned
+  requirement: REQ_PL330_DMAC_BLOCK_OVERVIEW
+  obligation: OBL_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+  contract: CONTRACT_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+  module: pl330_manager_thread
+  intent: Prove DMAC block behavior against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+  status: planned
+  requirement: REQ_PL330_APB_SECURE_NONSECURE_ACCESS
+  obligation: OBL_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+  contract: CONTRACT_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+  module: pl330_apb_regblock
+  intent: Prove Secure and non-secure APB access against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  status: planned
+  requirement: REQ_PL330_AXI_MASTER_TRANSFER_CONTROL
+  obligation: OBL_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  contract: CONTRACT_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  module: pl330_axi_master
+  intent: Prove AXI master transfer control against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  assertion_candidates:
+  - ASSERT_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  formal_candidates:
+  - FORMAL_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  status: planned
+  requirement: REQ_PL330_PERIPHERAL_REQUEST_INTERFACES
+  obligation: OBL_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  contract: CONTRACT_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  module: pl330_periph_req
+  intent: Prove Peripheral request interfaces against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  assertion_candidates:
+  - ASSERT_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  formal_candidates:
+  - FORMAL_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INTERRUPT_INTERFACE_366E85
+  status: planned
+  requirement: REQ_PL330_INTERRUPT_INTERFACE
+  obligation: OBL_PL330_INTERRUPT_INTERFACE_366E85
+  contract: CONTRACT_PL330_INTERRUPT_INTERFACE_366E85
+  module: pl330_event_irq
+  intent: Prove Interrupt outputs against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INTERRUPT_INTERFACE_366E85
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INTERRUPT_INTERFACE_366E85
+  assertion_candidates:
+  - ASSERT_PL330_INTERRUPT_INTERFACE_366E85
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INTERRUPT_INTERFACE_366E85
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  status: planned
+  requirement: REQ_PL330_RESET_INITIALIZATION_INTERFACE
+  obligation: OBL_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  contract: CONTRACT_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  module: pl330_reset_boot
+  intent: Prove Reset initialization against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  assertion_candidates:
+  - ASSERT_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_MANAGER_CHANNEL_STATES_1E515F
+  status: planned
+  requirement: REQ_PL330_MANAGER_CHANNEL_STATES
+  obligation: OBL_PL330_MANAGER_CHANNEL_STATES_1E515F
+  contract: CONTRACT_PL330_MANAGER_CHANNEL_STATES_1E515F
+  module: pl330_channel_thread
+  intent: Prove Manager and channel operating states against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_MANAGER_CHANNEL_STATES_1E515F
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_MANAGER_CHANNEL_STATES_1E515F
+  assertion_candidates:
+  - ASSERT_PL330_MANAGER_CHANNEL_STATES_1E515F
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_MANAGER_CHANNEL_STATES_1E515F
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INITIALIZATION_SEQUENCE_716CFC
+  status: planned
+  requirement: REQ_PL330_INITIALIZATION_SEQUENCE
+  obligation: OBL_PL330_INITIALIZATION_SEQUENCE_716CFC
+  contract: CONTRACT_PL330_INITIALIZATION_SEQUENCE_716CFC
+  module: pl330_reset_boot
+  intent: Prove Initialization sequence against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INITIALIZATION_SEQUENCE_716CFC
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INITIALIZATION_SEQUENCE_716CFC
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INITIALIZATION_SEQUENCE_716CFC
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+  status: planned
+  requirement: REQ_PL330_APB_DEBUG_INSTRUCTION_ISSUE
+  obligation: OBL_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+  contract: CONTRACT_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+  module: pl330_apb_regblock
+  intent: Prove APB debug instruction issue against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  status: planned
+  requirement: REQ_PL330_PERIPHERAL_CHANNEL_MAPPING
+  obligation: OBL_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  contract: CONTRACT_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  module: pl330_periph_req
+  intent: Prove Peripheral-to-channel mapping against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  assertion_candidates:
+  - ASSERT_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  formal_candidates:
+  - FORMAL_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  status: planned
+  requirement: REQ_PL330_PERIPHERAL_HANDSHAKE_RULES
+  obligation: OBL_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  contract: CONTRACT_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  module: pl330_periph_req
+  intent: Prove Peripheral handshake rules against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  assertion_candidates:
+  - ASSERT_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  formal_candidates:
+  - FORMAL_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  status: planned
+  requirement: REQ_PL330_REQUEST_ACCEPTANCE_CAPABILITY
+  obligation: OBL_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  contract: CONTRACT_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  module: pl330_periph_req
+  intent: Prove Request acceptance capability against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  assertion_candidates:
+  - ASSERT_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  formal_candidates:
+  - FORMAL_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+  status: planned
+  requirement: REQ_PL330_PERIPHERAL_LENGTH_MANAGEMENT
+  obligation: OBL_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+  contract: CONTRACT_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+  module: pl330_periph_req
+  intent: Prove Peripheral length management against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+  status: planned
+  requirement: REQ_PL330_DMAC_LENGTH_MANAGEMENT
+  obligation: OBL_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+  contract: CONTRACT_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+  module: pl330_periph_req
+  intent: Prove DMAC length management against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_EVENT_RESTART_0592AC
+  status: planned
+  requirement: REQ_PL330_EVENT_RESTART
+  obligation: OBL_PL330_EVENT_RESTART_0592AC
+  contract: CONTRACT_PL330_EVENT_RESTART_0592AC
+  module: pl330_event_irq
+  intent: Prove Events restart waiting channels against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_EVENT_RESTART_0592AC
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_EVENT_RESTART_0592AC
+  assertion_candidates:
+  - ASSERT_PL330_EVENT_RESTART_0592AC
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_EVENT_RESTART_0592AC
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+  status: planned
+  requirement: REQ_PL330_INTERRUPT_EVENT_SELECTION
+  obligation: OBL_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+  contract: CONTRACT_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+  module: pl330_event_irq
+  intent: Prove Event versus interrupt selection against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_ABORT_TYPES_SOURCES_25EB4C
+  status: planned
+  requirement: REQ_PL330_ABORT_TYPES_SOURCES
+  obligation: OBL_PL330_ABORT_TYPES_SOURCES_25EB4C
+  contract: CONTRACT_PL330_ABORT_TYPES_SOURCES_25EB4C
+  module: pl330_fault_abort
+  intent: Prove Abort types and sources against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_negative_sim
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ABORT_TYPES_SOURCES_25EB4C
+  negative_scenarios:
+  - SCN_PL330_NEG_ABORT_TYPES_SOURCES_25EB4C
+  negative_rationale: ''
+  coverage_goals:
+  - COV_PL330_ABORT_TYPES_SOURCES_25EB4C
+  assertion_candidates:
+  - ASSERT_PL330_ABORT_TYPES_SOURCES_25EB4C
+  formal_candidates: []
+  fault_models:
+  - FAULT_MODEL_ABORT_TYPES_SOURCES_25EB4C
+  residual_risks:
+  - id: RISK_PL330_ABORT_TYPES_SOURCES_25EB4C
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_WATCHDOG_ABORT_011C9B
+  status: planned
+  requirement: REQ_PL330_WATCHDOG_ABORT
+  obligation: OBL_PL330_WATCHDOG_ABORT_011C9B
+  contract: CONTRACT_PL330_WATCHDOG_ABORT_011C9B
+  module: pl330_fault_abort
+  intent: Prove Watchdog abort against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_negative_sim
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_WATCHDOG_ABORT_011C9B
+  negative_scenarios:
+  - SCN_PL330_NEG_WATCHDOG_ABORT_011C9B
+  negative_rationale: ''
+  coverage_goals:
+  - COV_PL330_WATCHDOG_ABORT_011C9B
+  assertion_candidates:
+  - ASSERT_PL330_WATCHDOG_ABORT_011C9B
+  formal_candidates: []
+  fault_models:
+  - FAULT_MODEL_WATCHDOG_ABORT_011C9B
+  residual_risks:
+  - id: RISK_PL330_WATCHDOG_ABORT_011C9B
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_ABORT_HANDLING_8B8D7F
+  status: planned
+  requirement: REQ_PL330_ABORT_HANDLING
+  obligation: OBL_PL330_ABORT_HANDLING_8B8D7F
+  contract: CONTRACT_PL330_ABORT_HANDLING_8B8D7F
+  module: pl330_fault_abort
+  intent: Prove Abort handling against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ABORT_HANDLING_8B8D7F
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_ABORT_HANDLING_8B8D7F
+  assertion_candidates:
+  - ASSERT_PL330_ABORT_HANDLING_8B8D7F
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_ABORT_HANDLING_8B8D7F
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  status: planned
+  requirement: REQ_PL330_MANAGER_SECURITY_USAGE
+  obligation: OBL_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  contract: CONTRACT_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  module: pl330_security
+  intent: Prove Manager security usage against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - scoreboard
+  - security_negative_test
+  scenarios:
+  - SCN_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  assertion_candidates:
+  - ASSERT_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  formal_candidates: []
+  fault_models:
+  - FAULT_MODEL_MANAGER_SECURITY_USAGE_7D5DAD
+  residual_risks:
+  - id: RISK_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_CHANNEL_SECURITY_USAGE_A69731
+  status: planned
+  requirement: REQ_PL330_CHANNEL_SECURITY_USAGE
+  obligation: OBL_PL330_CHANNEL_SECURITY_USAGE_A69731
+  contract: CONTRACT_PL330_CHANNEL_SECURITY_USAGE_A69731
+  module: pl330_security
+  intent: Prove Channel security usage against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - scoreboard
+  - security_negative_test
+  scenarios:
+  - SCN_PL330_CHANNEL_SECURITY_USAGE_A69731
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_CHANNEL_SECURITY_USAGE_A69731
+  assertion_candidates:
+  - ASSERT_PL330_CHANNEL_SECURITY_USAGE_A69731
+  formal_candidates: []
+  fault_models:
+  - FAULT_MODEL_CHANNEL_SECURITY_USAGE_A69731
+  residual_risks:
+  - id: RISK_PL330_CHANNEL_SECURITY_USAGE_A69731
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  status: planned
+  requirement: REQ_PL330_CHANNEL_ARBITRATION_PRIORITY
+  obligation: OBL_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  contract: CONTRACT_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  module: pl330_arbiter
+  intent: Prove Channel arbitration and priority against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  assertion_candidates:
+  - ASSERT_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  formal_candidates:
+  - FORMAL_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_CACHE_LATENCY
+  obligation: OBL_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  contract: CONTRACT_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  module: pl330_instr_frontend
+  intent: Prove Instruction cache latency against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  assertion_candidates:
+  - ASSERT_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  status: planned
+  requirement: REQ_PL330_AXI_TRANSFER_SIZE_LIMITS
+  obligation: OBL_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  contract: CONTRACT_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  module: pl330_axi_master
+  intent: Prove AXI data transfer sizing against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  assertion_candidates:
+  - ASSERT_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  formal_candidates:
+  - FORMAL_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_AXI_4K_BOUNDARY_1C0985
+  status: planned
+  requirement: REQ_PL330_AXI_4K_BOUNDARY
+  obligation: OBL_PL330_AXI_4K_BOUNDARY_1C0985
+  contract: CONTRACT_PL330_AXI_4K_BOUNDARY_1C0985
+  module: pl330_axi_master
+  intent: Prove AXI 4KB boundary rule against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_4K_BOUNDARY_1C0985
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_AXI_4K_BOUNDARY_1C0985
+  assertion_candidates:
+  - ASSERT_PL330_AXI_4K_BOUNDARY_1C0985
+  formal_candidates:
+  - FORMAL_PL330_AXI_4K_BOUNDARY_1C0985
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_AXI_4K_BOUNDARY_1C0985
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_AXI_BURST_TYPES_41605B
+  status: planned
+  requirement: REQ_PL330_AXI_BURST_TYPES
+  obligation: OBL_PL330_AXI_BURST_TYPES_41605B
+  contract: CONTRACT_PL330_AXI_BURST_TYPES_41605B
+  module: pl330_axi_master
+  intent: Prove AXI burst type support against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_BURST_TYPES_41605B
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_AXI_BURST_TYPES_41605B
+  assertion_candidates:
+  - ASSERT_PL330_AXI_BURST_TYPES_41605B
+  formal_candidates:
+  - FORMAL_PL330_AXI_BURST_TYPES_41605B
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_AXI_BURST_TYPES_41605B
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  status: planned
+  requirement: REQ_PL330_AXI_WRITE_ADDRESS_DATA_ORDER
+  obligation: OBL_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  contract: CONTRACT_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  module: pl330_axi_master
+  intent: Prove AXI write address/data behavior against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  assertion_candidates:
+  - ASSERT_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  formal_candidates:
+  - FORMAL_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  status: planned
+  requirement: REQ_PL330_FIXED_UNALIGNED_RESTRICTIONS
+  obligation: OBL_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  contract: CONTRACT_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  module: pl330_fault_abort
+  intent: Prove Fixed unaligned burst restrictions against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_negative_sim
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  negative_scenarios:
+  - SCN_PL330_NEG_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  negative_rationale: ''
+  coverage_goals:
+  - COV_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  assertion_candidates:
+  - ASSERT_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  formal_candidates: []
+  fault_models:
+  - FAULT_MODEL_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  residual_risks:
+  - id: RISK_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+  status: planned
+  requirement: REQ_PL330_ENDIAN_SWAP_RESTRICTIONS
+  obligation: OBL_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+  contract: CONTRACT_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+  module: pl330_mfifo_datapath
+  intent: Prove Endian swap restrictions against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  status: planned
+  requirement: REQ_PL330_MID_CYCLE_REGISTER_UPDATE
+  obligation: OBL_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  contract: CONTRACT_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  module: pl330_apb_regblock
+  intent: Prove Mid-cycle register update behavior against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  assertion_candidates:
+  - ASSERT_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  status: planned
+  requirement: REQ_PL330_MFIFO_RESOURCE_SHARING
+  obligation: OBL_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  contract: CONTRACT_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  module: pl330_mfifo_datapath
+  intent: Prove MFIFO resource sharing against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  assertion_candidates:
+  - ASSERT_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  formal_candidates:
+  - FORMAL_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+  status: planned
+  requirement: REQ_PL330_PROGRAMMER_MODEL_GENERAL
+  obligation: OBL_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+  contract: CONTRACT_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+  module: pl330_apb_regblock
+  intent: Prove Programmer model general rules against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_MAP_SECTIONS_DB7287
+  status: planned
+  requirement: REQ_PL330_REGISTER_MAP_SECTIONS
+  obligation: OBL_PL330_REGISTER_MAP_SECTIONS_DB7287
+  contract: CONTRACT_PL330_REGISTER_MAP_SECTIONS_DB7287
+  module: pl330_apb_regblock
+  intent: Prove Register map sections against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_MAP_SECTIONS_DB7287
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_MAP_SECTIONS_DB7287
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_MAP_SECTIONS_DB7287
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+  status: planned
+  requirement: REQ_PL330_MFIFO_ALIGNED_TRANSFERS
+  obligation: OBL_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+  contract: CONTRACT_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+  module: pl330_mfifo_datapath
+  intent: Prove MFIFO aligned transfer examples against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+  status: planned
+  requirement: REQ_PL330_MFIFO_UNALIGNED_TRANSFERS
+  obligation: OBL_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+  contract: CONTRACT_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+  module: pl330_mfifo_datapath
+  intent: Prove MFIFO unaligned transfer examples against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+  status: planned
+  requirement: REQ_PL330_MFIFO_FIXED_TRANSFERS
+  obligation: OBL_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+  contract: CONTRACT_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+  module: pl330_mfifo_datapath
+  intent: Prove MFIFO fixed destination examples against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+  status: planned
+  requirement: REQ_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER
+  obligation: OBL_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+  contract: CONTRACT_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+  module: pl330_apb_regblock
+  intent: Prove DMA Manager Status Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+  status: planned
+  requirement: REQ_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER
+  obligation: OBL_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+  contract: CONTRACT_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+  module: pl330_apb_regblock
+  intent: Prove DMA Program Counter Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+  status: planned
+  requirement: REQ_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER
+  obligation: OBL_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+  contract: CONTRACT_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+  module: pl330_apb_regblock
+  intent: Prove Interrupt Enable Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+  status: planned
+  requirement: REQ_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER
+  obligation: OBL_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+  contract: CONTRACT_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+  module: pl330_apb_regblock
+  intent: Prove Event-Interrupt Raw Status Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+  status: planned
+  requirement: REQ_PL330_REGISTER_INTERRUPT_STATUS_REGISTER
+  obligation: OBL_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+  contract: CONTRACT_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+  module: pl330_apb_regblock
+  intent: Prove Interrupt Status Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+  status: planned
+  requirement: REQ_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER
+  obligation: OBL_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+  contract: CONTRACT_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+  module: pl330_apb_regblock
+  intent: Prove Interrupt Clear Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+  status: planned
+  requirement: REQ_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER
+  obligation: OBL_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+  contract: CONTRACT_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+  module: pl330_apb_regblock
+  intent: Prove Fault Status DMA Manager Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+  status: planned
+  requirement: REQ_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER
+  obligation: OBL_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+  contract: CONTRACT_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+  module: pl330_apb_regblock
+  intent: Prove Fault Status DMA Channel Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+  status: planned
+  requirement: REQ_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER
+  obligation: OBL_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+  contract: CONTRACT_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+  module: pl330_apb_regblock
+  intent: Prove Fault Type DMA Manager Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+  status: planned
+  requirement: REQ_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS
+  obligation: OBL_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+  contract: CONTRACT_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+  module: pl330_apb_regblock
+  intent: Prove Fault Type DMA Channel Registers against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+  status: planned
+  requirement: REQ_PL330_REGISTER_CHANNEL_STATUS_REGISTERS
+  obligation: OBL_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+  contract: CONTRACT_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+  module: pl330_apb_regblock
+  intent: Prove Channel Status Registers against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+  status: planned
+  requirement: REQ_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS
+  obligation: OBL_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+  contract: CONTRACT_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+  module: pl330_apb_regblock
+  intent: Prove Channel Program Counter Registers against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+  status: planned
+  requirement: REQ_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS
+  obligation: OBL_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+  contract: CONTRACT_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+  module: pl330_apb_regblock
+  intent: Prove Source Address Registers against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+  status: planned
+  requirement: REQ_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS
+  obligation: OBL_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+  contract: CONTRACT_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+  module: pl330_apb_regblock
+  intent: Prove Destination Address Registers against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+  status: planned
+  requirement: REQ_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS
+  obligation: OBL_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+  contract: CONTRACT_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+  module: pl330_apb_regblock
+  intent: Prove Channel Control Registers against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+  status: planned
+  requirement: REQ_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS
+  obligation: OBL_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+  contract: CONTRACT_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+  module: pl330_apb_regblock
+  intent: Prove Loop Counter 0 Registers against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+  status: planned
+  requirement: REQ_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS
+  obligation: OBL_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+  contract: CONTRACT_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+  module: pl330_apb_regblock
+  intent: Prove Loop Counter 1 Registers against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+  status: planned
+  requirement: REQ_PL330_REGISTER_DEBUG_STATUS_REGISTER
+  obligation: OBL_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+  contract: CONTRACT_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+  module: pl330_apb_regblock
+  intent: Prove Debug Status Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+  status: planned
+  requirement: REQ_PL330_REGISTER_DEBUG_COMMAND_REGISTER
+  obligation: OBL_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+  contract: CONTRACT_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+  module: pl330_apb_regblock
+  intent: Prove Debug Command Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+  status: planned
+  requirement: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER
+  obligation: OBL_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+  contract: CONTRACT_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+  module: pl330_apb_regblock
+  intent: Prove Debug Instruction-0 Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+  status: planned
+  requirement: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER
+  obligation: OBL_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+  contract: CONTRACT_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+  module: pl330_apb_regblock
+  intent: Prove Debug Instruction-1 Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+  status: planned
+  requirement: REQ_PL330_REGISTER_DMA_CONFIGURATION_REGISTER
+  obligation: OBL_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+  contract: CONTRACT_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+  module: pl330_apb_regblock
+  intent: Prove DMA Configuration Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+  status: planned
+  requirement: REQ_PL330_REGISTER_WATCHDOG_REGISTER
+  obligation: OBL_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+  contract: CONTRACT_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+  module: pl330_apb_regblock
+  intent: Prove Watchdog Register against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+  status: planned
+  requirement: REQ_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS
+  obligation: OBL_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+  contract: CONTRACT_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+  module: pl330_apb_regblock
+  intent: Prove Peripheral Identification Registers against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - register_model_test
+  - scoreboard
+  scenarios:
+  - SCN_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMAADDH_DE60F0
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMAADDH
+  obligation: OBL_PL330_INSTRUCTION_DMAADDH_DE60F0
+  contract: CONTRACT_PL330_INSTRUCTION_DMAADDH_DE60F0
+  module: pl330_instr_frontend
+  intent: Prove DMAADDH against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMAADDH_DE60F0
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMAADDH_DE60F0
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMAADDH_DE60F0
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMAADNH_0FA24A
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMAADNH
+  obligation: OBL_PL330_INSTRUCTION_DMAADNH_0FA24A
+  contract: CONTRACT_PL330_INSTRUCTION_DMAADNH_0FA24A
+  module: pl330_instr_frontend
+  intent: Prove DMAADNH against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMAADNH_0FA24A
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMAADNH_0FA24A
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMAADNH_0FA24A
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMAEND_AB1F8B
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMAEND
+  obligation: OBL_PL330_INSTRUCTION_DMAEND_AB1F8B
+  contract: CONTRACT_PL330_INSTRUCTION_DMAEND_AB1F8B
+  module: pl330_instr_frontend
+  intent: Prove DMAEND against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMAEND_AB1F8B
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMAEND_AB1F8B
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMAEND_AB1F8B
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMAFLUSHP
+  obligation: OBL_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+  contract: CONTRACT_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+  module: pl330_instr_frontend
+  intent: Prove DMAFLUSHP against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMAGO_C8BF71
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMAGO
+  obligation: OBL_PL330_INSTRUCTION_DMAGO_C8BF71
+  contract: CONTRACT_PL330_INSTRUCTION_DMAGO_C8BF71
+  module: pl330_instr_frontend
+  intent: Prove DMAGO against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMAGO_C8BF71
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMAGO_C8BF71
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMAGO_C8BF71
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMAKILL_BC113A
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMAKILL
+  obligation: OBL_PL330_INSTRUCTION_DMAKILL_BC113A
+  contract: CONTRACT_PL330_INSTRUCTION_DMAKILL_BC113A
+  module: pl330_instr_frontend
+  intent: Prove DMAKILL against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMAKILL_BC113A
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMAKILL_BC113A
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMAKILL_BC113A
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMALD_S_B_B1A653
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMALD_S_B
+  obligation: OBL_PL330_INSTRUCTION_DMALD_S_B_B1A653
+  contract: CONTRACT_PL330_INSTRUCTION_DMALD_S_B_B1A653
+  module: pl330_instr_frontend
+  intent: Prove DMALD[S|B] against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMALD_S_B_B1A653
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMALD_S_B_B1A653
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMALD_S_B_B1A653
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMALDP_S_B
+  obligation: OBL_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+  contract: CONTRACT_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+  module: pl330_instr_frontend
+  intent: Prove DMALDP<S|B> against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMALP_63C1AD
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMALP
+  obligation: OBL_PL330_INSTRUCTION_DMALP_63C1AD
+  contract: CONTRACT_PL330_INSTRUCTION_DMALP_63C1AD
+  module: pl330_instr_frontend
+  intent: Prove DMALP against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMALP_63C1AD
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMALP_63C1AD
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMALP_63C1AD
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMALPEND_S_B
+  obligation: OBL_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+  contract: CONTRACT_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+  module: pl330_instr_frontend
+  intent: Prove DMALPEND[S|B] against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMALPFE_6D04B4
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMALPFE
+  obligation: OBL_PL330_INSTRUCTION_DMALPFE_6D04B4
+  contract: CONTRACT_PL330_INSTRUCTION_DMALPFE_6D04B4
+  module: pl330_instr_frontend
+  intent: Prove DMALPFE against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMALPFE_6D04B4
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMALPFE_6D04B4
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMALPFE_6D04B4
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMAMOV_6F7465
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMAMOV
+  obligation: OBL_PL330_INSTRUCTION_DMAMOV_6F7465
+  contract: CONTRACT_PL330_INSTRUCTION_DMAMOV_6F7465
+  module: pl330_instr_frontend
+  intent: Prove DMAMOV against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMAMOV_6F7465
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMAMOV_6F7465
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMAMOV_6F7465
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMANOP_25126A
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMANOP
+  obligation: OBL_PL330_INSTRUCTION_DMANOP_25126A
+  contract: CONTRACT_PL330_INSTRUCTION_DMANOP_25126A
+  module: pl330_instr_frontend
+  intent: Prove DMANOP against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMANOP_25126A
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMANOP_25126A
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMANOP_25126A
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMARMB_7FFB20
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMARMB
+  obligation: OBL_PL330_INSTRUCTION_DMARMB_7FFB20
+  contract: CONTRACT_PL330_INSTRUCTION_DMARMB_7FFB20
+  module: pl330_instr_frontend
+  intent: Prove DMARMB against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMARMB_7FFB20
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMARMB_7FFB20
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMARMB_7FFB20
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMASEV_1BFDD3
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMASEV
+  obligation: OBL_PL330_INSTRUCTION_DMASEV_1BFDD3
+  contract: CONTRACT_PL330_INSTRUCTION_DMASEV_1BFDD3
+  module: pl330_instr_frontend
+  intent: Prove DMASEV against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMASEV_1BFDD3
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMASEV_1BFDD3
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMASEV_1BFDD3
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMAST_S_B_5C652C
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMAST_S_B
+  obligation: OBL_PL330_INSTRUCTION_DMAST_S_B_5C652C
+  contract: CONTRACT_PL330_INSTRUCTION_DMAST_S_B_5C652C
+  module: pl330_instr_frontend
+  intent: Prove DMAST[S|B] against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMAST_S_B_5C652C
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMAST_S_B_5C652C
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMAST_S_B_5C652C
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMASTP_S_B
+  obligation: OBL_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+  contract: CONTRACT_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+  module: pl330_instr_frontend
+  intent: Prove DMASTP<S|B> against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMASTZ_A8527D
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMASTZ
+  obligation: OBL_PL330_INSTRUCTION_DMASTZ_A8527D
+  contract: CONTRACT_PL330_INSTRUCTION_DMASTZ_A8527D
+  module: pl330_instr_frontend
+  intent: Prove DMASTZ against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMASTZ_A8527D
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMASTZ_A8527D
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMASTZ_A8527D
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMAWFE_8D599D
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMAWFE
+  obligation: OBL_PL330_INSTRUCTION_DMAWFE_8D599D
+  contract: CONTRACT_PL330_INSTRUCTION_DMAWFE_8D599D
+  module: pl330_instr_frontend
+  intent: Prove DMAWFE against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMAWFE_8D599D
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMAWFE_8D599D
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMAWFE_8D599D
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMAWFP_9D50C8
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMAWFP
+  obligation: OBL_PL330_INSTRUCTION_DMAWFP_9D50C8
+  contract: CONTRACT_PL330_INSTRUCTION_DMAWFP_9D50C8
+  module: pl330_instr_frontend
+  intent: Prove DMAWFP against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMAWFP_9D50C8
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMAWFP_9D50C8
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMAWFP_9D50C8
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_INSTRUCTION_DMAWMB_E3B3DA
+  status: planned
+  requirement: REQ_PL330_INSTRUCTION_DMAWMB
+  obligation: OBL_PL330_INSTRUCTION_DMAWMB_E3B3DA
+  contract: CONTRACT_PL330_INSTRUCTION_DMAWMB_E3B3DA
+  module: pl330_instr_frontend
+  intent: Prove DMAWMB against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_INSTRUCTION_DMAWMB_E3B3DA
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_INSTRUCTION_DMAWMB_E3B3DA
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_INSTRUCTION_DMAWMB_E3B3DA
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+  status: planned
+  requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DCD
+  obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+  contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+  module: pl330_instr_frontend
+  intent: Prove DCD against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+  status: planned
+  requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DCB
+  obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+  contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+  module: pl330_instr_frontend
+  intent: Prove DCB against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+  status: planned
+  requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALP
+  obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+  contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+  module: pl330_instr_frontend
+  intent: Prove DMALP against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+  status: planned
+  requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALPFE
+  obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+  contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+  module: pl330_instr_frontend
+  intent: Prove DMALPFE against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+  status: planned
+  requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR
+  obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+  contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+  module: pl330_instr_frontend
+  intent: Prove DMAMOV CCR against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - coverage
+  - directed_sim
+  - scoreboard
+  scenarios:
+  - SCN_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+  assertion_candidates: []
+  formal_candidates: []
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  status: planned
+  requirement: REQ_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  module: pl330_reset_boot
+  intent: Prove A.6 Tie-off signals ..........................................................................................................
+    A-9 signals against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  assertion_candidates:
+  - ASSERT_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  formal_candidates:
+  - FORMAL_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  status: planned
+  requirement: REQ_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  module: pl330_reset_boot
+  intent: Prove A.1 Clocks and resets .................................................................................................... A-2
+    signals against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  assertion_candidates:
+  - ASSERT_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  formal_candidates:
+  - FORMAL_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  status: planned
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  module: pl330_axi_master
+  intent: Prove A.2.1 Write address, AXI-AW, channel signals signals against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  assertion_candidates:
+  - ASSERT_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  formal_candidates:
+  - FORMAL_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  status: planned
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  module: pl330_axi_master
+  intent: Prove A.2.2 Write data, AXI-W, channel signals signals against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  assertion_candidates:
+  - ASSERT_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  formal_candidates:
+  - FORMAL_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  status: planned
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  module: pl330_axi_master
+  intent: Prove A.2.3 Write response, AXI-B, channel signals signals against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  assertion_candidates:
+  - ASSERT_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  formal_candidates:
+  - FORMAL_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  status: planned
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  module: pl330_axi_master
+  intent: Prove A.2.4 Read address, AXI-AR, channel signals signals against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  assertion_candidates:
+  - ASSERT_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  formal_candidates:
+  - FORMAL_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  status: planned
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  module: pl330_axi_master
+  intent: Prove A.2.5 Read data, AXI-R, channel signals signals against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  assertion_candidates:
+  - ASSERT_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  formal_candidates:
+  - FORMAL_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  status: planned
+  requirement: REQ_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  module: pl330_apb_regblock
+  intent: Prove A.3.1 Non-secure APB interface signals against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  assertion_candidates:
+  - ASSERT_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  formal_candidates:
+  - FORMAL_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  status: planned
+  requirement: REQ_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  module: pl330_apb_regblock
+  intent: Prove A.3.2 Secure APB interface signals against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  assertion_candidates:
+  - ASSERT_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  formal_candidates:
+  - FORMAL_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  status: planned
+  requirement: REQ_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  module: pl330_periph_req
+  intent: Prove A.4 Peripheral request interface ..................................................................................... A-7 signals
+    against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  assertion_candidates:
+  - ASSERT_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  formal_candidates:
+  - FORMAL_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+- id: VOBJ_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  status: planned
+  requirement: REQ_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  module: pl330_event_irq
+  intent: Prove A.5 Interrupt signals .......................................................................................................
+    A-8 signals against DDI0424D source refs with independent expected behavior.
+  proof_methods:
+  - assertion_sim
+  - coverage
+  - directed_sim
+  - protocol_checker
+  - scoreboard
+  scenarios:
+  - SCN_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  negative_scenarios: []
+  negative_rationale: Positive objective; illegal/fault/security cases are covered by dedicated negative objectives.
+  coverage_goals:
+  - COV_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  assertion_candidates:
+  - ASSERT_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  formal_candidates:
+  - FORMAL_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  fault_models: []
+  residual_risks:
+  - id: RISK_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+    risk: Proof plan is draft until scope lock and implementation-specific observability hooks are selected.
+    status: accepted
+  strong_proof_rationale: Assertions/protocol checks/formal candidates are identified where temporal or protocol semantics require stronger proof.
+open_strategy_blockers: []

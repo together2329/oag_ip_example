@@ -1,0 +1,2760 @@
+schema: ontology_requirements.v1
+ip: pl330
+requirements:
+- id: REQ_PL330_PRODUCT_DDI0424D_R1P2
+  title: DDI0424D r1p2 product target
+  status: locked
+  owner: codex
+  category: source_identity
+  requirement_type: behavioral
+  text: The IP shall implement the CoreLink DMA-330 DMA Controller behavior described by ARM DDI0424D r1p2, treating PL330
+    as the r0p0 designator and DMA-330 as the r1p0-or-later designator.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L243-L263
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  verification_method:
+  - source_trace_review
+  ambiguity_status: clear
+  tags:
+  - source_identity
+  - behavioral
+  extracted_from: Chapter 1
+  observable_phenomena:
+  - DDI0424D r1p2 product target
+- id: REQ_PL330_AMBA_AXI3_APB3_COMPLIANCE
+  title: AMBA AXI3/APB3 compliance
+  status: locked
+  owner: codex
+  category: compliance
+  requirement_type: interface_protocol
+  text: The IP shall comply with AMBA AXI3 on the DMA master interface and AMBA APB3 on the programming interfaces.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L50-L50
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - bus_protocol_assertions
+  - simulation
+  ambiguity_status: clear
+  tags:
+  - compliance
+  - interface_protocol
+  extracted_from: 1.2 Compliance ..............................................................................................................
+    1-4
+  observable_phenomena:
+  - AMBA AXI3/APB3 compliance
+- id: REQ_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE
+  title: Instruction-programmed DMA engine
+  status: locked
+  owner: codex
+  category: architecture
+  requirement_type: behavioral
+  text: The IP shall execute a compact variable-length DMA instruction stream to define transfer behavior instead of relying
+    on fixed linked-list descriptors.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L49-L49
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - directed_instruction_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - architecture
+  - behavioral
+  extracted_from: 1.1 About the DMAC ......................................................................................................
+    1-2
+  observable_phenomena:
+  - Instruction-programmed DMA engine
+- id: REQ_PL330_TRANSFER_CLASSES
+  title: DMA transfer classes
+  status: locked
+  owner: codex
+  category: transfer
+  requirement_type: behavioral
+  text: The IP shall support memory-to-memory, memory-to-peripheral, peripheral-to-memory, and scatter-gather style DMA programs.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L51-L51
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - directed_transfer_tests
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - transfer
+  - behavioral
+  extracted_from: 1.3 Features ...................................................................................................................
+    1-5
+  observable_phenomena:
+  - DMA transfer classes
+- id: REQ_PL330_TRUSTZONE_MODEL
+  title: TrustZone-aware operation
+  status: locked
+  owner: codex
+  category: security
+  requirement_type: security
+  text: The IP shall implement secure and non-secure APB access views and programmable security state for DMA channels and
+    event/peripheral resources as specified by the TRM.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L51-L51
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - security_negative_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - security
+  - security
+  extracted_from: 1.3 Features ...................................................................................................................
+    1-5
+  observable_phenomena:
+  - TrustZone-aware operation
+- id: REQ_PL330_CONFIGURABLE_RTL_OPTIONS
+  title: Configurable RTL options
+  status: locked
+  owner: codex
+  category: configuration
+  requirement_type: configurability
+  text: The IP shall expose configuration parameters for AXI data width, active read/write transactions, DMA channel count,
+    MFIFO depth, instruction cache geometry, instruction queues, peripheral request interfaces, request acceptance capability,
+    and interrupt output count.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L53-L53
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_CONFIGURATION
+  verification_method:
+  - configuration_matrix_tests
+  - lint_elaboration
+  ambiguity_status: clear
+  tags:
+  - configuration
+  - configurability
+  extracted_from: 1.5 Configurable options ................................................................................................
+    1-7
+  observable_phenomena:
+  - Configurable RTL options
+- id: REQ_PL330_EXTERNAL_INTERFACES
+  title: External interface families
+  status: locked
+  owner: codex
+  category: interface
+  requirement_type: interface_protocol
+  text: The IP shall provide the TRM-defined AXI master, secure APB slave, non-secure APB slave, peripheral request, interrupt/event,
+    reset initialization, clock/reset, and tie-off interfaces.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L52-L52
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - bus_protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - interface
+  - interface_protocol
+  extracted_from: 1.4 Interfaces .................................................................................................................
+    1-6
+  observable_phenomena:
+  - External interface families
+- id: REQ_PL330_TEST_FEATURES
+  title: TRM test features
+  status: locked
+  owner: codex
+  category: testability
+  requirement_type: behavioral
+  text: The IP shall preserve TRM-described test and product-identification observability needed by system firmware and verification.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L54-L54
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - register_tests
+  - source_trace_review
+  ambiguity_status: clear
+  tags:
+  - testability
+  - behavioral
+  extracted_from: 1.6 Test features ............................................................................................................
+    1-8
+  observable_phenomena:
+  - TRM test features
+- id: REQ_PL330_DMAC_BLOCK_OVERVIEW
+  title: DMAC block behavior
+  status: locked
+  owner: codex
+  category: architecture
+  requirement_type: behavioral
+  text: The IP shall implement the manager, channel, instruction fetch/decode, MFIFO/data path, bus interface, interrupt/event,
+    peripheral request, security, and debug/control responsibilities described in the functional overview.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L59-L59
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - scenario_tests
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - architecture
+  - behavioral
+  extracted_from: 2.1 Overview ..................................................................................................................
+    2-2
+  observable_phenomena:
+  - DMAC block behavior
+- id: REQ_PL330_APB_SECURE_NONSECURE_ACCESS
+  title: Secure and non-secure APB access
+  status: locked
+  owner: codex
+  category: csr
+  requirement_type: csr_semantics
+  text: The APB register interfaces shall apply the TRM secure and non-secure visibility rules, including RAZ behavior where
+    the non-secure view is not permitted to observe secure state.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L601-L623
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - register_access_tests
+  - security_negative_tests
+  ambiguity_status: clear
+  tags:
+  - csr
+  - csr_semantics
+  extracted_from: 2.2.1 APB slave interfaces
+  observable_phenomena:
+  - Secure and non-secure APB access
+- id: REQ_PL330_AXI_MASTER_TRANSFER_CONTROL
+  title: AXI master transfer control
+  status: locked
+  owner: codex
+  category: axi
+  requirement_type: interface_protocol
+  text: The AXI master interface shall issue instruction fetches and data transfers with TRM-defined address, burst, size,
+    cache, protection, ID, response, and ordering behavior.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L624-L695
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - axi_assertions
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - axi
+  - interface_protocol
+  extracted_from: 2.2.2 AXI master interface
+  observable_phenomena:
+  - AXI master transfer control
+- id: REQ_PL330_PERIPHERAL_REQUEST_INTERFACES
+  title: Peripheral request interfaces
+  status: locked
+  owner: codex
+  category: peripheral
+  requirement_type: protocol
+  text: Configured peripheral request interfaces shall implement request, acknowledge, flush, valid/ready, request-type, and
+    last-transfer behavior as defined by the TRM.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L727-L746
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - peripheral_bfm_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - peripheral
+  - protocol
+  extracted_from: 2.2.3 Peripheral request interfaces
+  observable_phenomena:
+  - Peripheral request interfaces
+- id: REQ_PL330_INTERRUPT_INTERFACE
+  title: Interrupt outputs
+  status: locked
+  owner: codex
+  category: interrupt
+  requirement_type: interrupt_event
+  text: Interrupt outputs shall assert and clear according to DMASEV, INTEN, INT_EVENT_RIS, INTMIS, INTCLR, abort, and security-state
+    rules.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L747-L754
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - interrupt_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - interrupt
+  - interrupt_event
+  extracted_from: 2.2.4 Interrupt interface
+  observable_phenomena:
+  - Interrupt outputs
+- id: REQ_PL330_RESET_INITIALIZATION_INTERFACE
+  title: Reset initialization
+  status: locked
+  owner: codex
+  category: reset
+  requirement_type: reset
+  text: On reset exit the IP shall use boot_from_pc, boot_addr, boot_manager_ns, boot_irq_ns, and boot_periph_ns tie-offs
+    to determine manager start behavior and resource security states.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L755-L769
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - reset_tests
+  - register_tests
+  ambiguity_status: clear
+  tags:
+  - reset
+  - reset
+  extracted_from: 2.2.5 Reset initialization interface
+  observable_phenomena:
+  - Reset initialization
+- id: REQ_PL330_MANAGER_CHANNEL_STATES
+  title: Manager and channel operating states
+  status: locked
+  owner: codex
+  category: state
+  requirement_type: behavioral_temporal
+  text: Manager and DMA channel threads shall enter, report, and transition among the TRM operating states including stopped,
+    executing, cache miss, updating PC, waiting states, barrier, killing, completing, and faulting states.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L61-L61
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - state_transition_tests
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - state
+  - behavioral_temporal
+  extracted_from: 2.3 Operating states ......................................................................................................
+    2-8
+  observable_phenomena:
+  - Manager and channel operating states
+- id: REQ_PL330_INITIALIZATION_SEQUENCE
+  title: Initialization sequence
+  status: locked
+  owner: codex
+  category: initialization
+  requirement_type: behavioral
+  text: Software-visible initialization shall support setting manager security, first instruction location, interrupt security,
+    and peripheral security using the TRM-defined tie-offs and APB/debug flow.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L62-L62
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - boot_sequence_tests
+  ambiguity_status: clear
+  tags:
+  - initialization
+  - behavioral
+  extracted_from: 2.4 Initializing the DMAC .............................................................................................
+    2-11
+  observable_phenomena:
+  - Initialization sequence
+- id: REQ_PL330_APB_DEBUG_INSTRUCTION_ISSUE
+  title: APB debug instruction issue
+  status: locked
+  owner: codex
+  category: debug
+  requirement_type: csr_semantics
+  text: The APB debug registers shall allow firmware to issue TRM-defined instructions to the manager or channel threads only
+    when debug status and security rules permit.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L63-L63
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - debug_register_tests
+  - security_negative_tests
+  ambiguity_status: clear
+  tags:
+  - debug
+  - csr_semantics
+  extracted_from: 2.5 Using the APB slave interfaces .............................................................................
+    2-13
+  observable_phenomena:
+  - APB debug instruction issue
+- id: REQ_PL330_PERIPHERAL_CHANNEL_MAPPING
+  title: Peripheral-to-channel mapping
+  status: locked
+  owner: codex
+  category: peripheral
+  requirement_type: protocol
+  text: Peripheral request servicing shall map requests to DMA channels according to the executing DMAWFP/DMALDP/DMASTP/DMAFLUSHP
+    instruction context and TRM security checks.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1066-L1069
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - peripheral_mapping_tests
+  ambiguity_status: clear
+  tags:
+  - peripheral
+  - protocol
+  extracted_from: 2.6.1 Mapping to a DMA channel
+  observable_phenomena:
+  - Peripheral-to-channel mapping
+- id: REQ_PL330_PERIPHERAL_HANDSHAKE_RULES
+  title: Peripheral handshake rules
+  status: locked
+  owner: codex
+  category: peripheral
+  requirement_type: protocol
+  text: The peripheral valid/ready handshakes shall obey the TRM request/acknowledge rules for single, burst, and flush transfers.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1070-L1073
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - peripheral_protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - peripheral
+  - protocol
+  extracted_from: 2.6.2 Handshake rules
+  observable_phenomena:
+  - Peripheral handshake rules
+- id: REQ_PL330_REQUEST_ACCEPTANCE_CAPABILITY
+  title: Request acceptance capability
+  status: locked
+  owner: codex
+  category: peripheral
+  requirement_type: backpressure
+  text: Each peripheral request interface shall observe the configured request acceptance capability and backpressure behavior.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1090-L1106
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - backpressure_tests
+  ambiguity_status: clear
+  tags:
+  - peripheral
+  - backpressure
+  extracted_from: 2.6.3 Request acceptance capability configuration
+  observable_phenomena:
+  - Request acceptance capability
+- id: REQ_PL330_PERIPHERAL_LENGTH_MANAGEMENT
+  title: Peripheral length management
+  status: locked
+  owner: codex
+  category: peripheral
+  requirement_type: behavioral
+  text: For peripheral length management, the IP shall respond to single/burst requests and drlast indication according to
+    the TRM loop and acknowledgement behavior.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1107-L1197
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - directed_peripheral_tests
+  ambiguity_status: clear
+  tags:
+  - peripheral
+  - behavioral
+  extracted_from: 2.6.4 Peripheral length management
+  observable_phenomena:
+  - Peripheral length management
+- id: REQ_PL330_DMAC_LENGTH_MANAGEMENT
+  title: DMAC length management
+  status: locked
+  owner: codex
+  category: peripheral
+  requirement_type: behavioral
+  text: For DMAC length management, the IP shall use DMA program structure and request handshakes to complete the programmed
+    transfer length and flush as required.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1198-L1285
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - directed_peripheral_tests
+  ambiguity_status: clear
+  tags:
+  - peripheral
+  - behavioral
+  extracted_from: 2.6.5 DMAC length management
+  observable_phenomena:
+  - DMAC length management
+- id: REQ_PL330_EVENT_RESTART
+  title: Events restart waiting channels
+  status: locked
+  owner: codex
+  category: event
+  requirement_type: interrupt_event
+  text: DMASEV and DMAWFE shall set, observe, clear, and consume events so waiting manager/channel threads restart exactly
+    as defined by the TRM.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1400-L1432
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - event_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - event
+  - interrupt_event
+  extracted_from: 2.7.1 Using an event to restart DMA channels
+  observable_phenomena:
+  - Events restart waiting channels
+- id: REQ_PL330_INTERRUPT_EVENT_SELECTION
+  title: Event versus interrupt selection
+  status: locked
+  owner: codex
+  category: interrupt
+  requirement_type: csr_semantics
+  text: INTEN shall select whether DMASEV produces an internal event or an irq output for each event-interrupt resource.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2397-L2419
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - register_interrupt_tests
+  ambiguity_status: clear
+  tags:
+  - interrupt
+  - csr_semantics
+  extracted_from: 3.3.3 Interrupt Enable Register
+  observable_phenomena:
+  - Event versus interrupt selection
+- id: REQ_PL330_ABORT_TYPES_SOURCES
+  title: Abort types and sources
+  status: locked
+  owner: codex
+  category: fault
+  requirement_type: error_negative
+  text: The IP shall classify and report manager/channel aborts from instruction fetch, data response, undefined instruction,
+    invalid operand, security violation, MFIFO/resource, watchdog, and debug causes as specified.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L66-L66
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - fault_injection_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - fault
+  - error_negative
+  extracted_from: 2.8 Aborts ....................................................................................................................
+    2-25
+  observable_phenomena:
+  - Abort types and sources
+- id: REQ_PL330_WATCHDOG_ABORT
+  title: Watchdog abort
+  status: locked
+  owner: codex
+  category: fault
+  requirement_type: error_negative
+  text: The watchdog mechanism shall detect TRM-defined lockup/resource starvation conditions and move affected threads into
+    the proper faulting state with visible fault status.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1511-L1529
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - watchdog_tests
+  ambiguity_status: clear
+  tags:
+  - fault
+  - error_negative
+  extracted_from: 2.8.3 Watchdog abort
+  observable_phenomena:
+  - Watchdog abort
+- id: REQ_PL330_ABORT_HANDLING
+  title: Abort handling
+  status: locked
+  owner: codex
+  category: fault
+  requirement_type: behavioral_temporal
+  text: Abort handling shall complete or drain TRM-required outstanding activity, invalidate relevant cache state, update
+    fault status/type registers, and drive irq_abort according to thread states.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1530-L1601
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - fault_recovery_tests
+  ambiguity_status: clear
+  tags:
+  - fault
+  - behavioral_temporal
+  extracted_from: 2.8.4 Abort handling
+  observable_phenomena:
+  - Abort handling
+- id: REQ_PL330_MANAGER_SECURITY_USAGE
+  title: Manager security usage
+  status: locked
+  owner: codex
+  category: security
+  requirement_type: security
+  text: Manager-thread secure and non-secure execution shall restrict access to secure event, interrupt, peripheral, and channel
+    creation operations as specified.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L67-L67
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - security_negative_tests
+  ambiguity_status: clear
+  tags:
+  - security
+  - security
+  extracted_from: 2.9 Security usage .......................................................................................................
+    2-29
+  observable_phenomena:
+  - Manager security usage
+- id: REQ_PL330_CHANNEL_SECURITY_USAGE
+  title: Channel security usage
+  status: locked
+  owner: codex
+  category: security
+  requirement_type: security
+  text: DMA channel secure and non-secure execution shall restrict secure data accesses, peripheral operations, and event/interrupt
+    operations as specified.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L67-L67
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - security_negative_tests
+  ambiguity_status: clear
+  tags:
+  - security
+  - security
+  extracted_from: 2.9 Security usage .......................................................................................................
+    2-29
+  observable_phenomena:
+  - Channel security usage
+- id: REQ_PL330_CHANNEL_ARBITRATION_PRIORITY
+  title: Channel arbitration and priority
+  status: locked
+  owner: codex
+  category: arbitration
+  requirement_type: ordering
+  text: Concurrent channel execution shall follow the TRM arbitration and prioritization constraints for shared instruction/data
+    resources.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L68-L68
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - multi_channel_tests
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - arbitration
+  - ordering
+  extracted_from: 2.10 Constraints and limitations of use ..........................................................................
+    2-33
+  observable_phenomena:
+  - Channel arbitration and priority
+- id: REQ_PL330_INSTRUCTION_CACHE_LATENCY
+  title: Instruction cache latency
+  status: locked
+  owner: codex
+  category: instruction_fetch
+  requirement_type: behavioral_temporal
+  text: Instruction fetch and cache miss behavior shall respect TRM latency/visibility constraints and state reporting.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1792-L1794
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - cache_miss_tests
+  ambiguity_status: clear
+  tags:
+  - instruction_fetch
+  - behavioral_temporal
+  extracted_from: 2.10.3 Instruction cache latency
+  observable_phenomena:
+  - Instruction cache latency
+- id: REQ_PL330_AXI_TRANSFER_SIZE_LIMITS
+  title: AXI data transfer sizing
+  status: locked
+  owner: codex
+  category: axi
+  requirement_type: interface_protocol
+  text: AXI data transfers shall obey TRM sizing limits, configured data width, burst size encodings, and MFIFO byte-lane
+    behavior.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1795-L1799
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - axi_size_tests
+  ambiguity_status: clear
+  tags:
+  - axi
+  - interface_protocol
+  extracted_from: 2.10.4 AXI data transfer size
+  observable_phenomena:
+  - AXI data transfer sizing
+- id: REQ_PL330_AXI_4K_BOUNDARY
+  title: AXI 4KB boundary rule
+  status: locked
+  owner: codex
+  category: axi
+  requirement_type: interface_protocol
+  text: AXI bursts shall not cross 4KB boundaries and shall split or sequence transfers according to the TRM constraints.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1800-L1806
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - axi_assertions
+  ambiguity_status: clear
+  tags:
+  - axi
+  - interface_protocol
+  extracted_from: 2.10.5 AXI bursts crossing 4Kbyte boundaries
+  observable_phenomena:
+  - AXI 4KB boundary rule
+- id: REQ_PL330_AXI_BURST_TYPES
+  title: AXI burst type support
+  status: locked
+  owner: codex
+  category: axi
+  requirement_type: interface_protocol
+  text: The AXI master shall generate only TRM-supported burst types and shall not generate locked, exclusive, or WRAP accesses.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1807-L1810
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - axi_assertions
+  ambiguity_status: clear
+  tags:
+  - axi
+  - interface_protocol
+  extracted_from: 2.10.6 AXI burst types
+  observable_phenomena:
+  - AXI burst type support
+- id: REQ_PL330_AXI_WRITE_ADDRESS_DATA_ORDER
+  title: AXI write address/data behavior
+  status: locked
+  owner: codex
+  category: axi
+  requirement_type: ordering
+  text: AXI write address and data channels shall follow TRM constraints, including write address behavior and write data
+    interleaving limitations.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1811-L1818
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - axi_ordering_tests
+  ambiguity_status: clear
+  tags:
+  - axi
+  - ordering
+  extracted_from: 2.10.7 AXI write addresses
+  observable_phenomena:
+  - AXI write address/data behavior
+- id: REQ_PL330_FIXED_UNALIGNED_RESTRICTIONS
+  title: Fixed unaligned burst restrictions
+  status: locked
+  owner: codex
+  category: programming_restriction
+  requirement_type: error_negative
+  text: Programs using fixed and unaligned transfers shall obey the TRM restrictions and produce the defined fault or data
+    behavior when violated.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1832-L1846
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - negative_transfer_tests
+  ambiguity_status: clear
+  tags:
+  - programming_restriction
+  - error_negative
+  extracted_from: 2.11.1 Fixed unaligned bursts
+  observable_phenomena:
+  - Fixed unaligned burst restrictions
+- id: REQ_PL330_ENDIAN_SWAP_RESTRICTIONS
+  title: Endian swap restrictions
+  status: locked
+  owner: codex
+  category: data_path
+  requirement_type: behavioral
+  text: Endian swap size settings shall obey the TRM restrictions and transform data only for supported natural widths.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1847-L1872
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - endian_tests
+  ambiguity_status: clear
+  tags:
+  - data_path
+  - behavioral
+  extracted_from: 2.11.2 Endian swap size restrictions
+  observable_phenomena:
+  - Endian swap restrictions
+- id: REQ_PL330_MID_CYCLE_REGISTER_UPDATE
+  title: Mid-cycle register update behavior
+  status: locked
+  owner: codex
+  category: programming_restriction
+  requirement_type: behavioral_temporal
+  text: DMAMOV updates to SARn, DARn, or CCRn during a DMA cycle shall preserve, drain, discard, or continue data exactly
+    as the TRM describes for changed fields.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1873-L1915
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - mid_cycle_update_tests
+  ambiguity_status: clear
+  tags:
+  - programming_restriction
+  - behavioral_temporal
+  extracted_from: 2.11.3 Updating DMA channel control registers during a DMA cycle
+  observable_phenomena:
+  - Mid-cycle register update behavior
+- id: REQ_PL330_MFIFO_RESOURCE_SHARING
+  title: MFIFO resource sharing
+  status: locked
+  owner: codex
+  category: mfifo
+  requirement_type: backpressure
+  text: The MFIFO and load-lock mechanism shall prevent illegal shared-resource use across channels and report watchdog/resource
+    failures for overcommit conditions.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1916-L1952
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - multi_channel_mfifo_tests
+  ambiguity_status: clear
+  tags:
+  - mfifo
+  - backpressure
+  extracted_from: 2.11.4 Resource sharing between DMA channels
+  observable_phenomena:
+  - MFIFO resource sharing
+- id: REQ_PL330_PROGRAMMER_MODEL_GENERAL
+  title: Programmer model general rules
+  status: locked
+  owner: codex
+  category: csr
+  requirement_type: csr_semantics
+  text: The APB programmer model shall implement a 4KB register map, fixed offsets, reserved/unused-location restrictions,
+    undefined-bit handling, and reset defaults as stated by the TRM.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L75-L75
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - register_model_tests
+  ambiguity_status: clear
+  tags:
+  - csr
+  - csr_semantics
+  extracted_from: 3.1 About this programmers model ................................................................................
+    3-2
+  observable_phenomena:
+  - Programmer model general rules
+- id: REQ_PL330_REGISTER_MAP_SECTIONS
+  title: Register map sections
+  status: locked
+  owner: codex
+  category: csr
+  requirement_type: csr_semantics
+  text: The register map shall partition control, channel status, AXI/loop status, debug, configuration, and identification
+    registers at the TRM-defined offsets.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1977-L2028
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - register_map_tests
+  ambiguity_status: clear
+  tags:
+  - csr
+  - csr_semantics
+  extracted_from: 3.1.1 Register map
+  observable_phenomena:
+  - Register map sections
+- id: REQ_PL330_MFIFO_ALIGNED_TRANSFERS
+  title: MFIFO aligned transfer examples
+  status: locked
+  owner: codex
+  category: mfifo
+  requirement_type: behavioral
+  text: The data path shall support the aligned MFIFO transfer patterns described by the TRM examples for simple and asymmetric
+    aligned programs.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L92-L92
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - mfifo_aligned_tests
+  ambiguity_status: clear
+  tags:
+  - mfifo
+  - behavioral
+  extracted_from: B.2 Aligned transfers ......................................................................................................
+    B-3
+  observable_phenomena:
+  - MFIFO aligned transfer examples
+- id: REQ_PL330_MFIFO_UNALIGNED_TRANSFERS
+  title: MFIFO unaligned transfer examples
+  status: locked
+  owner: codex
+  category: mfifo
+  requirement_type: behavioral
+  text: The data path shall support the unaligned MFIFO transfer patterns described by the TRM examples, including source/destination
+    alignment and excess initial load cases.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L93-L93
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - mfifo_unaligned_tests
+  ambiguity_status: clear
+  tags:
+  - mfifo
+  - behavioral
+  extracted_from: B.3 Unaligned transfers ..................................................................................................
+    B-5
+  observable_phenomena:
+  - MFIFO unaligned transfer examples
+- id: REQ_PL330_MFIFO_FIXED_TRANSFERS
+  title: MFIFO fixed destination examples
+  status: locked
+  owner: codex
+  category: mfifo
+  requirement_type: behavioral
+  text: The data path shall support the fixed-destination MFIFO transfer pattern with aligned address handling as described
+    by the TRM.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L94-L242
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_TRM_VERSION
+  - DEC_PL330_COMPLIANCE_SCOPE
+  verification_method:
+  - mfifo_fixed_tests
+  ambiguity_status: clear
+  tags:
+  - mfifo
+  - behavioral
+  extracted_from: B.4 Fixed transfers .........................................................................................................
+    B-9
+  observable_phenomena:
+  - MFIFO fixed destination examples
+- id: REQ_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER
+  title: DMA Manager Status Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible DMA Manager Status Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.1.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2334-L2346
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.1 DMA Manager Status Register
+  observable_phenomena:
+  - DMA Manager Status Register
+- id: REQ_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER
+  title: DMA Program Counter Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible DMA Program Counter Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.2.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2379-L2388
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.2 DMA Program Counter Register
+  observable_phenomena:
+  - DMA Program Counter Register
+- id: REQ_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER
+  title: Interrupt Enable Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Interrupt Enable Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.3.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2397-L2419
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.3 Interrupt Enable Register
+  observable_phenomena:
+  - Interrupt Enable Register
+- id: REQ_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER
+  title: Event-Interrupt Raw Status Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Event-Interrupt Raw Status Register shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.4.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2432-L2451
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.4 Event-Interrupt Raw Status Register
+  observable_phenomena:
+  - Event-Interrupt Raw Status Register
+- id: REQ_PL330_REGISTER_INTERRUPT_STATUS_REGISTER
+  title: Interrupt Status Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Interrupt Status Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.5.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2470-L2489
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.5 Interrupt Status Register
+  observable_phenomena:
+  - Interrupt Status Register
+- id: REQ_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER
+  title: Interrupt Clear Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Interrupt Clear Register shall implement the purpose, access permissions, reset behavior, address
+    mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.6.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2500-L2519
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.6 Interrupt Clear Register
+  observable_phenomena:
+  - Interrupt Clear Register
+- id: REQ_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER
+  title: Fault Status DMA Manager Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Fault Status DMA Manager Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.7.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2527-L2537
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.7 Fault Status DMA Manager Register
+  observable_phenomena:
+  - Fault Status DMA Manager Register
+- id: REQ_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER
+  title: Fault Status DMA Channel Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Fault Status DMA Channel Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.8.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2546-L2570
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.8 Fault Status DMA Channel Register
+  observable_phenomena:
+  - Fault Status DMA Channel Register
+- id: REQ_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER
+  title: Fault Type DMA Manager Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Fault Type DMA Manager Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.9.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2579-L2598
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.9 Fault Type DMA Manager Register
+  observable_phenomena:
+  - Fault Type DMA Manager Register
+- id: REQ_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS
+  title: Fault Type DMA Channel Registers
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Fault Type DMA Channel Registers shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.10.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2632-L2667
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.10 Fault Type DMA Channel Registers
+  observable_phenomena:
+  - Fault Type DMA Channel Registers
+- id: REQ_PL330_REGISTER_CHANNEL_STATUS_REGISTERS
+  title: Channel Status Registers
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Channel Status Registers shall implement the purpose, access permissions, reset behavior, address
+    mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.11.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2753-L2779
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.11 Channel Status Registers
+  observable_phenomena:
+  - Channel Status Registers
+- id: REQ_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS
+  title: Channel Program Counter Registers
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Channel Program Counter Registers shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.12.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2828-L2845
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.12 Channel Program Counter Registers
+  observable_phenomena:
+  - Channel Program Counter Registers
+- id: REQ_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS
+  title: Source Address Registers
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Source Address Registers shall implement the purpose, access permissions, reset behavior, address
+    mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.13.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2852-L2884
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.13 Source Address Registers
+  observable_phenomena:
+  - Source Address Registers
+- id: REQ_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS
+  title: Destination Address Registers
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Destination Address Registers shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.14.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2891-L2921
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.14 Destination Address Registers
+  observable_phenomena:
+  - Destination Address Registers
+- id: REQ_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS
+  title: Channel Control Registers
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Channel Control Registers shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.15.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2928-L2959
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.15 Channel Control Registers
+  observable_phenomena:
+  - Channel Control Registers
+- id: REQ_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS
+  title: Loop Counter 0 Registers
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Loop Counter 0 Registers shall implement the purpose, access permissions, reset behavior, address
+    mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.16.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3106-L3132
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.16 Loop Counter 0 Registers
+  observable_phenomena:
+  - Loop Counter 0 Registers
+- id: REQ_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS
+  title: Loop Counter 1 Registers
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Loop Counter 1 Registers shall implement the purpose, access permissions, reset behavior, address
+    mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.17.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3139-L3160
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.17 Loop Counter 1 Registers
+  observable_phenomena:
+  - Loop Counter 1 Registers
+- id: REQ_PL330_REGISTER_DEBUG_STATUS_REGISTER
+  title: Debug Status Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Debug Status Register shall implement the purpose, access permissions, reset behavior, address
+    mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.18.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3167-L3182
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.18 Debug Status Register
+  observable_phenomena:
+  - Debug Status Register
+- id: REQ_PL330_REGISTER_DEBUG_COMMAND_REGISTER
+  title: Debug Command Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Debug Command Register shall implement the purpose, access permissions, reset behavior, address
+    mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.19.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3190-L3201
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.19 Debug Command Register
+  observable_phenomena:
+  - Debug Command Register
+- id: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER
+  title: Debug Instruction-0 Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Debug Instruction-0 Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.20.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3215-L3232
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.20 Debug Instruction-0 Register
+  observable_phenomena:
+  - Debug Instruction-0 Register
+- id: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER
+  title: Debug Instruction-1 Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Debug Instruction-1 Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.21.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3259-L3272
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.21 Debug Instruction-1 Register
+  observable_phenomena:
+  - Debug Instruction-1 Register
+- id: REQ_PL330_REGISTER_DMA_CONFIGURATION_REGISTER
+  title: DMA Configuration Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible DMA Configuration Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.27.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3476-L3493
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.27 DMA Configuration Register
+  observable_phenomena:
+  - DMA Configuration Register
+- id: REQ_PL330_REGISTER_WATCHDOG_REGISTER
+  title: Watchdog Register
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Watchdog Register shall implement the purpose, access permissions, reset behavior, address
+    mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.28.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3549-L3560
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.28 Watchdog Register
+  observable_phenomena:
+  - Watchdog Register
+- id: REQ_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS
+  title: Peripheral Identification Registers
+  status: locked
+  owner: codex
+  category: csr_register
+  requirement_type: csr_semantics
+  text: The programmer-visible Peripheral Identification Registers shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.29.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3572-L3595
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - register_model_tests
+  - scoreboard
+  ambiguity_status: clear
+  tags:
+  - csr_register
+  - csr_semantics
+  extracted_from: 3.3.29 Peripheral Identification Registers
+  observable_phenomena:
+  - Peripheral Identification Registers
+- id: REQ_PL330_INSTRUCTION_DMAADDH
+  title: DMAADDH
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMAADDH as specified by DDI0424D section 4.3.1.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3785-L3805
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.1 DMAADDH
+  observable_phenomena:
+  - DMAADDH
+- id: REQ_PL330_INSTRUCTION_DMAADNH
+  title: DMAADNH
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMAADNH as specified by DDI0424D section 4.3.2.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3806-L3839
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.2 DMAADNH
+  observable_phenomena:
+  - DMAADNH
+- id: REQ_PL330_INSTRUCTION_DMAEND
+  title: DMAEND
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMAEND as specified by DDI0424D section 4.3.3.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3840-L3851
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.3 DMAEND
+  observable_phenomena:
+  - DMAEND
+- id: REQ_PL330_INSTRUCTION_DMAFLUSHP
+  title: DMAFLUSHP
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMAFLUSHP as specified by DDI0424D section 4.3.4.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3852-L3868
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.4 DMAFLUSHP
+  observable_phenomena:
+  - DMAFLUSHP
+- id: REQ_PL330_INSTRUCTION_DMAGO
+  title: DMAGO
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMAGO as specified by DDI0424D section 4.3.5.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3869-L3913
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.5 DMAGO
+  observable_phenomena:
+  - DMAGO
+- id: REQ_PL330_INSTRUCTION_DMAKILL
+  title: DMAKILL
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMAKILL as specified by DDI0424D section 4.3.6.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3914-L3943
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.6 DMAKILL
+  observable_phenomena:
+  - DMAKILL
+- id: REQ_PL330_INSTRUCTION_DMALD_S_B
+  title: DMALD[S|B]
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMALD[S|B] as specified by DDI0424D section 4.3.7.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3944-L3987
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.7 DMALD[S|B]
+  observable_phenomena:
+  - DMALD[S|B]
+- id: REQ_PL330_INSTRUCTION_DMALDP_S_B
+  title: DMALDP<S|B>
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMALDP<S|B> as specified by DDI0424D section 4.3.8.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3988-L4029
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.8 DMALDP<S|B>
+  observable_phenomena:
+  - DMALDP<S|B>
+- id: REQ_PL330_INSTRUCTION_DMALP
+  title: DMALP
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMALP as specified by DDI0424D section 4.3.9.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4030-L4060
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.9 DMALP
+  observable_phenomena:
+  - DMALP
+- id: REQ_PL330_INSTRUCTION_DMALPEND_S_B
+  title: DMALPEND[S|B]
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMALPEND[S|B] as specified by DDI0424D section 4.3.10.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4061-L4129
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.10 DMALPEND[S|B]
+  observable_phenomena:
+  - DMALPEND[S|B]
+- id: REQ_PL330_INSTRUCTION_DMALPFE
+  title: DMALPFE
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMALPFE as specified by DDI0424D section 4.3.11.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4130-L4142
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.11 DMALPFE
+  observable_phenomena:
+  - DMALPFE
+- id: REQ_PL330_INSTRUCTION_DMAMOV
+  title: DMAMOV
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMAMOV as specified by DDI0424D section 4.3.12.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4143-L4175
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.12 DMAMOV
+  observable_phenomena:
+  - DMAMOV
+- id: REQ_PL330_INSTRUCTION_DMANOP
+  title: DMANOP
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMANOP as specified by DDI0424D section 4.3.13.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4176-L4185
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.13 DMANOP
+  observable_phenomena:
+  - DMANOP
+- id: REQ_PL330_INSTRUCTION_DMARMB
+  title: DMARMB
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMARMB as specified by DDI0424D section 4.3.14.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4186-L4197
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.14 DMARMB
+  observable_phenomena:
+  - DMARMB
+- id: REQ_PL330_INSTRUCTION_DMASEV
+  title: DMASEV
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMASEV as specified by DDI0424D section 4.3.15.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4198-L4224
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.15 DMASEV
+  observable_phenomena:
+  - DMASEV
+- id: REQ_PL330_INSTRUCTION_DMAST_S_B
+  title: DMAST[S|B]
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMAST[S|B] as specified by DDI0424D section 4.3.16.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4225-L4269
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.16 DMAST[S|B]
+  observable_phenomena:
+  - DMAST[S|B]
+- id: REQ_PL330_INSTRUCTION_DMASTP_S_B
+  title: DMASTP<S|B>
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMASTP<S|B> as specified by DDI0424D section 4.3.17.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4270-L4307
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.17 DMASTP<S|B>
+  observable_phenomena:
+  - DMASTP<S|B>
+- id: REQ_PL330_INSTRUCTION_DMASTZ
+  title: DMASTZ
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMASTZ as specified by DDI0424D section 4.3.18.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4308-L4324
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.18 DMASTZ
+  observable_phenomena:
+  - DMASTZ
+- id: REQ_PL330_INSTRUCTION_DMAWFE
+  title: DMAWFE
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMAWFE as specified by DDI0424D section 4.3.19.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4325-L4347
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.19 DMAWFE
+  observable_phenomena:
+  - DMAWFE
+- id: REQ_PL330_INSTRUCTION_DMAWFP
+  title: DMAWFP
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMAWFP as specified by DDI0424D section 4.3.20.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4348-L4380
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.20 DMAWFP
+  observable_phenomena:
+  - DMAWFP
+- id: REQ_PL330_INSTRUCTION_DMAWMB
+  title: DMAWMB
+  status: locked
+  owner: codex
+  category: instruction
+  requirement_type: behavioral
+  text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding, state updates,
+    fault behavior, and side effects of DMAWMB as specified by DDI0424D section 4.3.21.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4381-L4400
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  - DEC_PL330_ERROR_SECURITY_POLICY
+  verification_method:
+  - instruction_directed_tests
+  - scoreboard
+  - coverage
+  ambiguity_status: clear
+  tags:
+  - instruction
+  - behavioral
+  extracted_from: 4.3.21 DMAWMB
+  observable_phenomena:
+  - DMAWMB
+- id: REQ_PL330_ASSEMBLER_DIRECTIVE_DCD
+  title: DCD
+  status: locked
+  owner: codex
+  category: assembler_directive
+  requirement_type: behavioral
+  text: The assembler/program generation support model shall interpret DCD directive syntax and defaults consistently with
+    DDI0424D section 4.4.1.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4408-L4411
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - assembler_vector_tests
+  - source_trace_review
+  ambiguity_status: clear
+  tags:
+  - assembler_directive
+  - behavioral
+  extracted_from: 4.4.1 DCD
+  observable_phenomena:
+  - DCD
+- id: REQ_PL330_ASSEMBLER_DIRECTIVE_DCB
+  title: DCB
+  status: locked
+  owner: codex
+  category: assembler_directive
+  requirement_type: behavioral
+  text: The assembler/program generation support model shall interpret DCB directive syntax and defaults consistently with
+    DDI0424D section 4.4.2.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4412-L4415
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - assembler_vector_tests
+  - source_trace_review
+  ambiguity_status: clear
+  tags:
+  - assembler_directive
+  - behavioral
+  extracted_from: 4.4.2 DCB
+  observable_phenomena:
+  - DCB
+- id: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALP
+  title: DMALP
+  status: locked
+  owner: codex
+  category: assembler_directive
+  requirement_type: behavioral
+  text: The assembler/program generation support model shall interpret DMALP directive syntax and defaults consistently with
+    DDI0424D section 4.4.3.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4416-L4436
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - assembler_vector_tests
+  - source_trace_review
+  ambiguity_status: clear
+  tags:
+  - assembler_directive
+  - behavioral
+  extracted_from: 4.4.3 DMALP
+  observable_phenomena:
+  - DMALP
+- id: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALPFE
+  title: DMALPFE
+  status: locked
+  owner: codex
+  category: assembler_directive
+  requirement_type: behavioral
+  text: The assembler/program generation support model shall interpret DMALPFE directive syntax and defaults consistently
+    with DDI0424D section 4.4.4.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4437-L4442
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - assembler_vector_tests
+  - source_trace_review
+  ambiguity_status: clear
+  tags:
+  - assembler_directive
+  - behavioral
+  extracted_from: 4.4.4 DMALPFE
+  observable_phenomena:
+  - DMALPFE
+- id: REQ_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR
+  title: DMAMOV CCR
+  status: locked
+  owner: codex
+  category: assembler_directive
+  requirement_type: behavioral
+  text: The assembler/program generation support model shall interpret DMAMOV CCR directive syntax and defaults consistently
+    with DDI0424D section 4.4.5.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4443-L4451
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_PROGRAMMER_MODEL
+  verification_method:
+  - assembler_vector_tests
+  - source_trace_review
+  ambiguity_status: clear
+  tags:
+  - assembler_directive
+  - behavioral
+  extracted_from: 4.4.5 DMAMOV CCR
+  observable_phenomena:
+  - DMAMOV CCR
+- id: REQ_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS
+  title: A.6 Tie-off signals ..........................................................................................................
+    A-9 signals
+  status: locked
+  owner: codex
+  category: signal_interface
+  requirement_type: interface_protocol
+  text: The top-level interface shall expose and implement the TRM signal group A.6 with signals boot_addr[31:0], boot_from_pc,
+    boot_irq_ns[x:0]a, boot_manager_ns, boot_periph_ns[x:0]a, channel, corresponding, r0p0.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L89-L90
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - signal_interface
+  - interface_protocol
+  extracted_from: A.6 Tie-off signals ..........................................................................................................
+    A-9
+  observable_phenomena:
+  - boot_addr[31:0]
+  - boot_from_pc
+  - boot_irq_ns[x:0]a
+  - boot_manager_ns
+  - boot_periph_ns[x:0]a
+  - channel
+  - corresponding
+  - r0p0
+- id: REQ_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS
+  title: A.1 Clocks and resets ....................................................................................................
+    A-2 signals
+  status: locked
+  owner: codex
+  category: signal_interface
+  requirement_type: interface_protocol
+  text: The top-level interface shall expose and implement the TRM signal group A.1 with signals aclk, aresetn, pclken.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L84-L84
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - signal_interface
+  - interface_protocol
+  extracted_from: A.1 Clocks and resets ....................................................................................................
+    A-2
+  observable_phenomena:
+  - aclk
+  - aresetn
+  - pclken
+- id: REQ_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_SIGNALS_SIGNALS
+  title: A.2.1 Write address, AXI-AW, channel signals signals
+  status: locked
+  owner: codex
+  category: signal_interface
+  requirement_type: interface_protocol
+  text: The top-level interface shall expose and implement the TRM signal group A.2.1 with signals awaddr[31:0], awburst[1:0],
+    awcache[3:0], awid[ID_MSB:0]b, awlen[3:0], awprot[2:0], awready, awsize[2:0], awvalid.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4514-L4514
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - signal_interface
+  - interface_protocol
+  extracted_from: A.2.1 Write address, AXI-AW, channel signals
+  observable_phenomena:
+  - awaddr[31:0]
+  - awburst[1:0]
+  - awcache[3:0]
+  - awid[ID_MSB:0]b
+  - awlen[3:0]
+  - awprot[2:0]
+  - awready
+  - awsize[2:0]
+  - awvalid
+- id: REQ_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGNALS_SIGNALS
+  title: A.2.2 Write data, AXI-W, channel signals signals
+  status: locked
+  owner: codex
+  category: signal_interface
+  requirement_type: interface_protocol
+  text: The top-level interface shall expose and implement the TRM signal group A.2.2 with signals wdata[DATA_MSB:0]b, wid[ID_MSB:0]b,
+    wlast, wready, wstrb[STRB_MSB:0]b, wvalid.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4532-L4532
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - signal_interface
+  - interface_protocol
+  extracted_from: A.2.2 Write data, AXI-W, channel signals
+  observable_phenomena:
+  - wdata[DATA_MSB:0]b
+  - wid[ID_MSB:0]b
+  - wlast
+  - wready
+  - wstrb[STRB_MSB:0]b
+  - wvalid
+- id: REQ_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_SIGNALS_SIGNALS
+  title: A.2.3 Write response, AXI-B, channel signals signals
+  status: locked
+  owner: codex
+  category: signal_interface
+  requirement_type: interface_protocol
+  text: The top-level interface shall expose and implement the TRM signal group A.2.3 with signals bid[ID_MSB:0]b, bready,
+    bresp[1:0], bvalid.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4550-L4550
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - signal_interface
+  - interface_protocol
+  extracted_from: A.2.3 Write response, AXI-B, channel signals
+  observable_phenomena:
+  - bid[ID_MSB:0]b
+  - bready
+  - bresp[1:0]
+  - bvalid
+- id: REQ_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_SIGNALS_SIGNALS
+  title: A.2.4 Read address, AXI-AR, channel signals signals
+  status: locked
+  owner: codex
+  category: signal_interface
+  requirement_type: interface_protocol
+  text: The top-level interface shall expose and implement the TRM signal group A.2.4 with signals araddr[31:0], arburst[1:0],
+    arcache[3:0], arid[ID_MSB:0]b, arlen[3:0], arprot[2:0], arready, arsize[2:0], arvalid.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4561-L4561
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - signal_interface
+  - interface_protocol
+  extracted_from: A.2.4 Read address, AXI-AR, channel signals
+  observable_phenomena:
+  - araddr[31:0]
+  - arburst[1:0]
+  - arcache[3:0]
+  - arid[ID_MSB:0]b
+  - arlen[3:0]
+  - arprot[2:0]
+  - arready
+  - arsize[2:0]
+  - arvalid
+- id: REQ_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNALS_SIGNALS
+  title: A.2.5 Read data, AXI-R, channel signals signals
+  status: locked
+  owner: codex
+  category: signal_interface
+  requirement_type: interface_protocol
+  text: The top-level interface shall expose and implement the TRM signal group A.2.5 with signals rdata[DATA_MSB:0]b, rid[ID_MSB:0]b,
+    rlast, rready, rresp[1:0], rvalid.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4583-L4583
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - signal_interface
+  - interface_protocol
+  extracted_from: A.2.5 Read data, AXI-R, channel signals
+  observable_phenomena:
+  - rdata[DATA_MSB:0]b
+  - rid[ID_MSB:0]b
+  - rlast
+  - rready
+  - rresp[1:0]
+  - rvalid
+- id: REQ_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGNALS
+  title: A.3.1 Non-secure APB interface signals
+  status: locked
+  owner: codex
+  category: signal_interface
+  requirement_type: interface_protocol
+  text: The top-level interface shall expose and implement the TRM signal group A.3.1 with signals paddr[31:0], penable, prdata[31:0],
+    pready, psel, pwdata[31:0], pwrite.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4604-L4604
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - signal_interface
+  - interface_protocol
+  extracted_from: A.3.1 Non-secure APB interface
+  observable_phenomena:
+  - paddr[31:0]
+  - penable
+  - prdata[31:0]
+  - pready
+  - psel
+  - pwdata[31:0]
+  - pwrite
+- id: REQ_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS
+  title: A.3.2 Secure APB interface signals
+  status: locked
+  owner: codex
+  category: signal_interface
+  requirement_type: interface_protocol
+  text: The top-level interface shall expose and implement the TRM signal group A.3.2 with signals spaddr[31:0], spenable,
+    sprdata[31:0], spready, spsel, spwdata[31:0], spwrite.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4616-L4616
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - signal_interface
+  - interface_protocol
+  extracted_from: A.3.2 Secure APB interface
+  observable_phenomena:
+  - spaddr[31:0]
+  - spenable
+  - sprdata[31:0]
+  - spready
+  - spsel
+  - spwdata[31:0]
+  - spwrite
+- id: REQ_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_SIGNALS
+  title: A.4 Peripheral request interface .....................................................................................
+    A-7 signals
+  status: locked
+  owner: codex
+  category: signal_interface
+  requirement_type: interface_protocol
+  text: The top-level interface shall expose and implement the TRM signal group A.4 with signals daready_<x>, datype_<x>[1:0],
+    davalid_<x>, drlast_<x>, drready_<x>, drtype_<x>[1:0], drvalid_<x>.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L87-L87
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - signal_interface
+  - interface_protocol
+  extracted_from: A.4 Peripheral request interface .....................................................................................
+    A-7
+  observable_phenomena:
+  - daready_<x>
+  - datype_<x>[1:0]
+  - davalid_<x>
+  - drlast_<x>
+  - drready_<x>
+  - drtype_<x>[1:0]
+  - drvalid_<x>
+- id: REQ_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS
+  title: A.5 Interrupt signals .......................................................................................................
+    A-8 signals
+  status: locked
+  owner: codex
+  category: signal_interface
+  requirement_type: interface_protocol
+  text: The top-level interface shall expose and implement the TRM signal group A.5 with signals irq[x:0]a, irq_abort.
+  source: req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L88-L88
+  source_claim_refs:
+  - CLAIM_PL330_DDI0424D_TRM
+  decision_refs:
+  - DEC_PL330_INTERFACE_PROFILE
+  verification_method:
+  - interface_elaboration
+  - protocol_assertions
+  ambiguity_status: clear
+  tags:
+  - signal_interface
+  - interface_protocol
+  extracted_from: A.5 Interrupt signals .......................................................................................................
+    A-8
+  observable_phenomena:
+  - irq[x:0]a
+  - irq_abort

@@ -1,0 +1,1269 @@
+schema_version: oag_tb_methodology.v1
+ip: pl330
+methodology_policy:
+  profile: full_axi_dma_controller
+  framework_required: false
+  full_uvm_required: false
+  default_depth: contract_driven_scoreboard_with_protocol_assertions
+  random_requires_constraints: true
+  random_requires_coverage_goals: true
+  failed_tests_count_for_coverage: false
+  special_domain_sim_only_closure_allowed: false
+architecture_roles:
+  sequence:
+    status: planned
+    responsibility: select DDI0424D legal and negative scenarios from verification_objectives
+  driver:
+    status: planned
+    responsibility: drive APB, AXI response, peripheral request, reset, tie-off, and DMA-program stimuli
+  monitor:
+    status: planned
+    responsibility: observe DUT-facing APB/AXI/peripheral/irq/reset transactions and architectural visible state
+  predictor:
+    status: planned
+    responsibility: compute expected behavior from ontology/modeling.yaml behavior and cycle rules
+  scoreboard:
+    status: planned
+    responsibility: emit scoreboard_rows.v1 compare rows for every contract-linked scenario
+  coverage:
+    status: planned
+    responsibility: record requirement/obligation/contract-linked coverage only for passing rows
+  assertion_hooks:
+    status: planned
+    responsibility: check local protocol, temporal, reset, security, and invariant rules where listed
+  result_writer:
+    status: planned
+    responsibility: emit sim/results.xml, sim/scenario_mapping.json, sim/scoreboard_events.jsonl, and cov/coverage.json
+stimulus_strategy:
+  directed_smoke: true
+  table_driven_register_tests: true
+  contract_directed_instruction_programs: true
+  protocol_negative_tests: true
+  constrained_random:
+    enabled: false
+    constraints: []
+    seed_strategy: TBD after lock
+coverage_goals:
+- id: COV_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+  requirement: REQ_PL330_PRODUCT_DDI0424D_R1P2
+  obligation: OBL_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+  contract: CONTRACT_PL330_PRODUCT_DDI0424D_R1P2_A4D5C9
+  module: pl330_top
+  description: Cover legal and required negative observations for DDI0424D r1p2 product target from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L243-L263
+- id: COV_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  requirement: REQ_PL330_AMBA_AXI3_APB3_COMPLIANCE
+  obligation: OBL_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  contract: CONTRACT_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  module: pl330_top
+  description: Cover legal and required negative observations for AMBA AXI3/APB3 compliance from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L50-L50
+- id: COV_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+  requirement: REQ_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE
+  obligation: OBL_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+  contract: CONTRACT_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE_329A4D
+  module: pl330_manager_thread
+  description: Cover legal and required negative observations for Instruction-programmed DMA engine from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L49-L49
+- id: COV_PL330_TRANSFER_CLASSES_754C0A
+  requirement: REQ_PL330_TRANSFER_CLASSES
+  obligation: OBL_PL330_TRANSFER_CLASSES_754C0A
+  contract: CONTRACT_PL330_TRANSFER_CLASSES_754C0A
+  module: pl330_manager_thread
+  description: Cover legal and required negative observations for DMA transfer classes from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L51-L51
+- id: COV_PL330_TRUSTZONE_MODEL_EBE87D
+  requirement: REQ_PL330_TRUSTZONE_MODEL
+  obligation: OBL_PL330_TRUSTZONE_MODEL_EBE87D
+  contract: CONTRACT_PL330_TRUSTZONE_MODEL_EBE87D
+  module: pl330_security
+  description: Cover legal and required negative observations for TrustZone-aware operation from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L51-L51
+- id: COV_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+  requirement: REQ_PL330_CONFIGURABLE_RTL_OPTIONS
+  obligation: OBL_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+  contract: CONTRACT_PL330_CONFIGURABLE_RTL_OPTIONS_8A8EAA
+  module: pl330_top
+  description: Cover legal and required negative observations for Configurable RTL options from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L53-L53
+- id: COV_PL330_EXTERNAL_INTERFACES_0E941A
+  requirement: REQ_PL330_EXTERNAL_INTERFACES
+  obligation: OBL_PL330_EXTERNAL_INTERFACES_0E941A
+  contract: CONTRACT_PL330_EXTERNAL_INTERFACES_0E941A
+  module: pl330_top
+  description: Cover legal and required negative observations for External interface families from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L52-L52
+- id: COV_PL330_TEST_FEATURES_5AC5E3
+  requirement: REQ_PL330_TEST_FEATURES
+  obligation: OBL_PL330_TEST_FEATURES_5AC5E3
+  contract: CONTRACT_PL330_TEST_FEATURES_5AC5E3
+  module: pl330_top
+  description: Cover legal and required negative observations for TRM test features from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L54-L54
+- id: COV_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+  requirement: REQ_PL330_DMAC_BLOCK_OVERVIEW
+  obligation: OBL_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+  contract: CONTRACT_PL330_DMAC_BLOCK_OVERVIEW_B14F56
+  module: pl330_manager_thread
+  description: Cover legal and required negative observations for DMAC block behavior from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L59-L59
+- id: COV_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+  requirement: REQ_PL330_APB_SECURE_NONSECURE_ACCESS
+  obligation: OBL_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+  contract: CONTRACT_PL330_APB_SECURE_NONSECURE_ACCESS_7F1914
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Secure and non-secure APB access from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L601-L623
+- id: COV_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  requirement: REQ_PL330_AXI_MASTER_TRANSFER_CONTROL
+  obligation: OBL_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  contract: CONTRACT_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  module: pl330_axi_master
+  description: Cover legal and required negative observations for AXI master transfer control from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L624-L695
+- id: COV_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  requirement: REQ_PL330_PERIPHERAL_REQUEST_INTERFACES
+  obligation: OBL_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  contract: CONTRACT_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  module: pl330_periph_req
+  description: Cover legal and required negative observations for Peripheral request interfaces from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L727-L746
+- id: COV_PL330_INTERRUPT_INTERFACE_366E85
+  requirement: REQ_PL330_INTERRUPT_INTERFACE
+  obligation: OBL_PL330_INTERRUPT_INTERFACE_366E85
+  contract: CONTRACT_PL330_INTERRUPT_INTERFACE_366E85
+  module: pl330_event_irq
+  description: Cover legal and required negative observations for Interrupt outputs from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L747-L754
+- id: COV_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  requirement: REQ_PL330_RESET_INITIALIZATION_INTERFACE
+  obligation: OBL_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  contract: CONTRACT_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  module: pl330_reset_boot
+  description: Cover legal and required negative observations for Reset initialization from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L755-L769
+- id: COV_PL330_MANAGER_CHANNEL_STATES_1E515F
+  requirement: REQ_PL330_MANAGER_CHANNEL_STATES
+  obligation: OBL_PL330_MANAGER_CHANNEL_STATES_1E515F
+  contract: CONTRACT_PL330_MANAGER_CHANNEL_STATES_1E515F
+  module: pl330_channel_thread
+  description: Cover legal and required negative observations for Manager and channel operating states from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L61-L61
+- id: COV_PL330_INITIALIZATION_SEQUENCE_716CFC
+  requirement: REQ_PL330_INITIALIZATION_SEQUENCE
+  obligation: OBL_PL330_INITIALIZATION_SEQUENCE_716CFC
+  contract: CONTRACT_PL330_INITIALIZATION_SEQUENCE_716CFC
+  module: pl330_reset_boot
+  description: Cover legal and required negative observations for Initialization sequence from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L62-L62
+- id: COV_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+  requirement: REQ_PL330_APB_DEBUG_INSTRUCTION_ISSUE
+  obligation: OBL_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+  contract: CONTRACT_PL330_APB_DEBUG_INSTRUCTION_ISSUE_64CE94
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for APB debug instruction issue from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L63-L63
+- id: COV_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  requirement: REQ_PL330_PERIPHERAL_CHANNEL_MAPPING
+  obligation: OBL_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  contract: CONTRACT_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  module: pl330_periph_req
+  description: Cover legal and required negative observations for Peripheral-to-channel mapping from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1066-L1069
+- id: COV_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  requirement: REQ_PL330_PERIPHERAL_HANDSHAKE_RULES
+  obligation: OBL_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  contract: CONTRACT_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  module: pl330_periph_req
+  description: Cover legal and required negative observations for Peripheral handshake rules from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1070-L1073
+- id: COV_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  requirement: REQ_PL330_REQUEST_ACCEPTANCE_CAPABILITY
+  obligation: OBL_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  contract: CONTRACT_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  module: pl330_periph_req
+  description: Cover legal and required negative observations for Request acceptance capability from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1090-L1106
+- id: COV_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+  requirement: REQ_PL330_PERIPHERAL_LENGTH_MANAGEMENT
+  obligation: OBL_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+  contract: CONTRACT_PL330_PERIPHERAL_LENGTH_MANAGEMENT_47AA47
+  module: pl330_periph_req
+  description: Cover legal and required negative observations for Peripheral length management from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1107-L1197
+- id: COV_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+  requirement: REQ_PL330_DMAC_LENGTH_MANAGEMENT
+  obligation: OBL_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+  contract: CONTRACT_PL330_DMAC_LENGTH_MANAGEMENT_E6D879
+  module: pl330_periph_req
+  description: Cover legal and required negative observations for DMAC length management from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1198-L1285
+- id: COV_PL330_EVENT_RESTART_0592AC
+  requirement: REQ_PL330_EVENT_RESTART
+  obligation: OBL_PL330_EVENT_RESTART_0592AC
+  contract: CONTRACT_PL330_EVENT_RESTART_0592AC
+  module: pl330_event_irq
+  description: Cover legal and required negative observations for Events restart waiting channels from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1400-L1432
+- id: COV_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+  requirement: REQ_PL330_INTERRUPT_EVENT_SELECTION
+  obligation: OBL_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+  contract: CONTRACT_PL330_INTERRUPT_EVENT_SELECTION_43DDF6
+  module: pl330_event_irq
+  description: Cover legal and required negative observations for Event versus interrupt selection from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2397-L2419
+- id: COV_PL330_ABORT_TYPES_SOURCES_25EB4C
+  requirement: REQ_PL330_ABORT_TYPES_SOURCES
+  obligation: OBL_PL330_ABORT_TYPES_SOURCES_25EB4C
+  contract: CONTRACT_PL330_ABORT_TYPES_SOURCES_25EB4C
+  module: pl330_fault_abort
+  description: Cover legal and required negative observations for Abort types and sources from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L66-L66
+- id: COV_PL330_WATCHDOG_ABORT_011C9B
+  requirement: REQ_PL330_WATCHDOG_ABORT
+  obligation: OBL_PL330_WATCHDOG_ABORT_011C9B
+  contract: CONTRACT_PL330_WATCHDOG_ABORT_011C9B
+  module: pl330_fault_abort
+  description: Cover legal and required negative observations for Watchdog abort from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1511-L1529
+- id: COV_PL330_ABORT_HANDLING_8B8D7F
+  requirement: REQ_PL330_ABORT_HANDLING
+  obligation: OBL_PL330_ABORT_HANDLING_8B8D7F
+  contract: CONTRACT_PL330_ABORT_HANDLING_8B8D7F
+  module: pl330_fault_abort
+  description: Cover legal and required negative observations for Abort handling from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1530-L1601
+- id: COV_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  requirement: REQ_PL330_MANAGER_SECURITY_USAGE
+  obligation: OBL_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  contract: CONTRACT_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  module: pl330_security
+  description: Cover legal and required negative observations for Manager security usage from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L67-L67
+- id: COV_PL330_CHANNEL_SECURITY_USAGE_A69731
+  requirement: REQ_PL330_CHANNEL_SECURITY_USAGE
+  obligation: OBL_PL330_CHANNEL_SECURITY_USAGE_A69731
+  contract: CONTRACT_PL330_CHANNEL_SECURITY_USAGE_A69731
+  module: pl330_security
+  description: Cover legal and required negative observations for Channel security usage from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L67-L67
+- id: COV_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  requirement: REQ_PL330_CHANNEL_ARBITRATION_PRIORITY
+  obligation: OBL_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  contract: CONTRACT_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  module: pl330_arbiter
+  description: Cover legal and required negative observations for Channel arbitration and priority from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L68-L68
+- id: COV_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  requirement: REQ_PL330_INSTRUCTION_CACHE_LATENCY
+  obligation: OBL_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  contract: CONTRACT_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for Instruction cache latency from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1792-L1794
+- id: COV_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  requirement: REQ_PL330_AXI_TRANSFER_SIZE_LIMITS
+  obligation: OBL_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  contract: CONTRACT_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  module: pl330_axi_master
+  description: Cover legal and required negative observations for AXI data transfer sizing from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1795-L1799
+- id: COV_PL330_AXI_4K_BOUNDARY_1C0985
+  requirement: REQ_PL330_AXI_4K_BOUNDARY
+  obligation: OBL_PL330_AXI_4K_BOUNDARY_1C0985
+  contract: CONTRACT_PL330_AXI_4K_BOUNDARY_1C0985
+  module: pl330_axi_master
+  description: Cover legal and required negative observations for AXI 4KB boundary rule from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1800-L1806
+- id: COV_PL330_AXI_BURST_TYPES_41605B
+  requirement: REQ_PL330_AXI_BURST_TYPES
+  obligation: OBL_PL330_AXI_BURST_TYPES_41605B
+  contract: CONTRACT_PL330_AXI_BURST_TYPES_41605B
+  module: pl330_axi_master
+  description: Cover legal and required negative observations for AXI burst type support from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1807-L1810
+- id: COV_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  requirement: REQ_PL330_AXI_WRITE_ADDRESS_DATA_ORDER
+  obligation: OBL_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  contract: CONTRACT_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  module: pl330_axi_master
+  description: Cover legal and required negative observations for AXI write address/data behavior from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1811-L1818
+- id: COV_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  requirement: REQ_PL330_FIXED_UNALIGNED_RESTRICTIONS
+  obligation: OBL_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  contract: CONTRACT_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  module: pl330_fault_abort
+  description: Cover legal and required negative observations for Fixed unaligned burst restrictions from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1832-L1846
+- id: COV_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+  requirement: REQ_PL330_ENDIAN_SWAP_RESTRICTIONS
+  obligation: OBL_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+  contract: CONTRACT_PL330_ENDIAN_SWAP_RESTRICTIONS_36843B
+  module: pl330_mfifo_datapath
+  description: Cover legal and required negative observations for Endian swap restrictions from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1847-L1872
+- id: COV_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  requirement: REQ_PL330_MID_CYCLE_REGISTER_UPDATE
+  obligation: OBL_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  contract: CONTRACT_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Mid-cycle register update behavior from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1873-L1915
+- id: COV_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  requirement: REQ_PL330_MFIFO_RESOURCE_SHARING
+  obligation: OBL_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  contract: CONTRACT_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  module: pl330_mfifo_datapath
+  description: Cover legal and required negative observations for MFIFO resource sharing from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1916-L1952
+- id: COV_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+  requirement: REQ_PL330_PROGRAMMER_MODEL_GENERAL
+  obligation: OBL_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+  contract: CONTRACT_PL330_PROGRAMMER_MODEL_GENERAL_BA0ABA
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Programmer model general rules from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L75-L75
+- id: COV_PL330_REGISTER_MAP_SECTIONS_DB7287
+  requirement: REQ_PL330_REGISTER_MAP_SECTIONS
+  obligation: OBL_PL330_REGISTER_MAP_SECTIONS_DB7287
+  contract: CONTRACT_PL330_REGISTER_MAP_SECTIONS_DB7287
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Register map sections from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L1977-L2028
+- id: COV_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+  requirement: REQ_PL330_MFIFO_ALIGNED_TRANSFERS
+  obligation: OBL_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+  contract: CONTRACT_PL330_MFIFO_ALIGNED_TRANSFERS_6C42C3
+  module: pl330_mfifo_datapath
+  description: Cover legal and required negative observations for MFIFO aligned transfer examples from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L92-L92
+- id: COV_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+  requirement: REQ_PL330_MFIFO_UNALIGNED_TRANSFERS
+  obligation: OBL_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+  contract: CONTRACT_PL330_MFIFO_UNALIGNED_TRANSFERS_9CADD2
+  module: pl330_mfifo_datapath
+  description: Cover legal and required negative observations for MFIFO unaligned transfer examples from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L93-L93
+- id: COV_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+  requirement: REQ_PL330_MFIFO_FIXED_TRANSFERS
+  obligation: OBL_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+  contract: CONTRACT_PL330_MFIFO_FIXED_TRANSFERS_CDE6F5
+  module: pl330_mfifo_datapath
+  description: Cover legal and required negative observations for MFIFO fixed destination examples from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L94-L242
+- id: COV_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+  requirement: REQ_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER
+  obligation: OBL_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+  contract: CONTRACT_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER_34297B
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for DMA Manager Status Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2334-L2346
+- id: COV_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+  requirement: REQ_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER
+  obligation: OBL_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+  contract: CONTRACT_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER_76A5B3
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for DMA Program Counter Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2379-L2388
+- id: COV_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+  requirement: REQ_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER
+  obligation: OBL_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+  contract: CONTRACT_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER_9485CA
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Interrupt Enable Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2397-L2419
+- id: COV_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+  requirement: REQ_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER
+  obligation: OBL_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+  contract: CONTRACT_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER_B505D1
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Event-Interrupt Raw Status Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2432-L2451
+- id: COV_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+  requirement: REQ_PL330_REGISTER_INTERRUPT_STATUS_REGISTER
+  obligation: OBL_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+  contract: CONTRACT_PL330_REGISTER_INTERRUPT_STATUS_REGISTER_7BCC15
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Interrupt Status Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2470-L2489
+- id: COV_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+  requirement: REQ_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER
+  obligation: OBL_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+  contract: CONTRACT_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER_C74593
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Interrupt Clear Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2500-L2519
+- id: COV_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+  requirement: REQ_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER
+  obligation: OBL_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+  contract: CONTRACT_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER_D15251
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Fault Status DMA Manager Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2527-L2537
+- id: COV_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+  requirement: REQ_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER
+  obligation: OBL_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+  contract: CONTRACT_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER_4E40B5
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Fault Status DMA Channel Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2546-L2570
+- id: COV_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+  requirement: REQ_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER
+  obligation: OBL_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+  contract: CONTRACT_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER_C9AE8A
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Fault Type DMA Manager Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2579-L2598
+- id: COV_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+  requirement: REQ_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS
+  obligation: OBL_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+  contract: CONTRACT_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS_29E199
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Fault Type DMA Channel Registers from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2632-L2667
+- id: COV_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+  requirement: REQ_PL330_REGISTER_CHANNEL_STATUS_REGISTERS
+  obligation: OBL_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+  contract: CONTRACT_PL330_REGISTER_CHANNEL_STATUS_REGISTERS_AD488B
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Channel Status Registers from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2753-L2779
+- id: COV_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+  requirement: REQ_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS
+  obligation: OBL_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+  contract: CONTRACT_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS_077487
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Channel Program Counter Registers from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2828-L2845
+- id: COV_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+  requirement: REQ_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS
+  obligation: OBL_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+  contract: CONTRACT_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS_F1C2C7
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Source Address Registers from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2852-L2884
+- id: COV_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+  requirement: REQ_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS
+  obligation: OBL_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+  contract: CONTRACT_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS_742675
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Destination Address Registers from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2891-L2921
+- id: COV_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+  requirement: REQ_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS
+  obligation: OBL_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+  contract: CONTRACT_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS_615B74
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Channel Control Registers from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L2928-L2959
+- id: COV_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+  requirement: REQ_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS
+  obligation: OBL_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+  contract: CONTRACT_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS_BE34BB
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Loop Counter 0 Registers from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3106-L3132
+- id: COV_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+  requirement: REQ_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS
+  obligation: OBL_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+  contract: CONTRACT_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS_2E15F5
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Loop Counter 1 Registers from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3139-L3160
+- id: COV_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+  requirement: REQ_PL330_REGISTER_DEBUG_STATUS_REGISTER
+  obligation: OBL_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+  contract: CONTRACT_PL330_REGISTER_DEBUG_STATUS_REGISTER_2C8492
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Debug Status Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3167-L3182
+- id: COV_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+  requirement: REQ_PL330_REGISTER_DEBUG_COMMAND_REGISTER
+  obligation: OBL_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+  contract: CONTRACT_PL330_REGISTER_DEBUG_COMMAND_REGISTER_5783CD
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Debug Command Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3190-L3201
+- id: COV_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+  requirement: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER
+  obligation: OBL_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+  contract: CONTRACT_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER_15E69F
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Debug Instruction-0 Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3215-L3232
+- id: COV_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+  requirement: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER
+  obligation: OBL_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+  contract: CONTRACT_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER_74B7B2
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Debug Instruction-1 Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3259-L3272
+- id: COV_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+  requirement: REQ_PL330_REGISTER_DMA_CONFIGURATION_REGISTER
+  obligation: OBL_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+  contract: CONTRACT_PL330_REGISTER_DMA_CONFIGURATION_REGISTER_86E525
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for DMA Configuration Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3476-L3493
+- id: COV_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+  requirement: REQ_PL330_REGISTER_WATCHDOG_REGISTER
+  obligation: OBL_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+  contract: CONTRACT_PL330_REGISTER_WATCHDOG_REGISTER_6B5B71
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Watchdog Register from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3549-L3560
+- id: COV_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+  requirement: REQ_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS
+  obligation: OBL_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+  contract: CONTRACT_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS_EB0960
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for Peripheral Identification Registers from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3572-L3595
+- id: COV_PL330_INSTRUCTION_DMAADDH_DE60F0
+  requirement: REQ_PL330_INSTRUCTION_DMAADDH
+  obligation: OBL_PL330_INSTRUCTION_DMAADDH_DE60F0
+  contract: CONTRACT_PL330_INSTRUCTION_DMAADDH_DE60F0
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAADDH from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3785-L3805
+- id: COV_PL330_INSTRUCTION_DMAADNH_0FA24A
+  requirement: REQ_PL330_INSTRUCTION_DMAADNH
+  obligation: OBL_PL330_INSTRUCTION_DMAADNH_0FA24A
+  contract: CONTRACT_PL330_INSTRUCTION_DMAADNH_0FA24A
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAADNH from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3806-L3839
+- id: COV_PL330_INSTRUCTION_DMAEND_AB1F8B
+  requirement: REQ_PL330_INSTRUCTION_DMAEND
+  obligation: OBL_PL330_INSTRUCTION_DMAEND_AB1F8B
+  contract: CONTRACT_PL330_INSTRUCTION_DMAEND_AB1F8B
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAEND from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3840-L3851
+- id: COV_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+  requirement: REQ_PL330_INSTRUCTION_DMAFLUSHP
+  obligation: OBL_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+  contract: CONTRACT_PL330_INSTRUCTION_DMAFLUSHP_CC569F
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAFLUSHP from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3852-L3868
+- id: COV_PL330_INSTRUCTION_DMAGO_C8BF71
+  requirement: REQ_PL330_INSTRUCTION_DMAGO
+  obligation: OBL_PL330_INSTRUCTION_DMAGO_C8BF71
+  contract: CONTRACT_PL330_INSTRUCTION_DMAGO_C8BF71
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAGO from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3869-L3913
+- id: COV_PL330_INSTRUCTION_DMAKILL_BC113A
+  requirement: REQ_PL330_INSTRUCTION_DMAKILL
+  obligation: OBL_PL330_INSTRUCTION_DMAKILL_BC113A
+  contract: CONTRACT_PL330_INSTRUCTION_DMAKILL_BC113A
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAKILL from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3914-L3943
+- id: COV_PL330_INSTRUCTION_DMALD_S_B_B1A653
+  requirement: REQ_PL330_INSTRUCTION_DMALD_S_B
+  obligation: OBL_PL330_INSTRUCTION_DMALD_S_B_B1A653
+  contract: CONTRACT_PL330_INSTRUCTION_DMALD_S_B_B1A653
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMALD[S|B] from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3944-L3987
+- id: COV_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+  requirement: REQ_PL330_INSTRUCTION_DMALDP_S_B
+  obligation: OBL_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+  contract: CONTRACT_PL330_INSTRUCTION_DMALDP_S_B_E7556F
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMALDP<S|B> from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L3988-L4029
+- id: COV_PL330_INSTRUCTION_DMALP_63C1AD
+  requirement: REQ_PL330_INSTRUCTION_DMALP
+  obligation: OBL_PL330_INSTRUCTION_DMALP_63C1AD
+  contract: CONTRACT_PL330_INSTRUCTION_DMALP_63C1AD
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMALP from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4030-L4060
+- id: COV_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+  requirement: REQ_PL330_INSTRUCTION_DMALPEND_S_B
+  obligation: OBL_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+  contract: CONTRACT_PL330_INSTRUCTION_DMALPEND_S_B_4E0950
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMALPEND[S|B] from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4061-L4129
+- id: COV_PL330_INSTRUCTION_DMALPFE_6D04B4
+  requirement: REQ_PL330_INSTRUCTION_DMALPFE
+  obligation: OBL_PL330_INSTRUCTION_DMALPFE_6D04B4
+  contract: CONTRACT_PL330_INSTRUCTION_DMALPFE_6D04B4
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMALPFE from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4130-L4142
+- id: COV_PL330_INSTRUCTION_DMAMOV_6F7465
+  requirement: REQ_PL330_INSTRUCTION_DMAMOV
+  obligation: OBL_PL330_INSTRUCTION_DMAMOV_6F7465
+  contract: CONTRACT_PL330_INSTRUCTION_DMAMOV_6F7465
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAMOV from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4143-L4175
+- id: COV_PL330_INSTRUCTION_DMANOP_25126A
+  requirement: REQ_PL330_INSTRUCTION_DMANOP
+  obligation: OBL_PL330_INSTRUCTION_DMANOP_25126A
+  contract: CONTRACT_PL330_INSTRUCTION_DMANOP_25126A
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMANOP from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4176-L4185
+- id: COV_PL330_INSTRUCTION_DMARMB_7FFB20
+  requirement: REQ_PL330_INSTRUCTION_DMARMB
+  obligation: OBL_PL330_INSTRUCTION_DMARMB_7FFB20
+  contract: CONTRACT_PL330_INSTRUCTION_DMARMB_7FFB20
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMARMB from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4186-L4197
+- id: COV_PL330_INSTRUCTION_DMASEV_1BFDD3
+  requirement: REQ_PL330_INSTRUCTION_DMASEV
+  obligation: OBL_PL330_INSTRUCTION_DMASEV_1BFDD3
+  contract: CONTRACT_PL330_INSTRUCTION_DMASEV_1BFDD3
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMASEV from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4198-L4224
+- id: COV_PL330_INSTRUCTION_DMAST_S_B_5C652C
+  requirement: REQ_PL330_INSTRUCTION_DMAST_S_B
+  obligation: OBL_PL330_INSTRUCTION_DMAST_S_B_5C652C
+  contract: CONTRACT_PL330_INSTRUCTION_DMAST_S_B_5C652C
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAST[S|B] from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4225-L4269
+- id: COV_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+  requirement: REQ_PL330_INSTRUCTION_DMASTP_S_B
+  obligation: OBL_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+  contract: CONTRACT_PL330_INSTRUCTION_DMASTP_S_B_A3B784
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMASTP<S|B> from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4270-L4307
+- id: COV_PL330_INSTRUCTION_DMASTZ_A8527D
+  requirement: REQ_PL330_INSTRUCTION_DMASTZ
+  obligation: OBL_PL330_INSTRUCTION_DMASTZ_A8527D
+  contract: CONTRACT_PL330_INSTRUCTION_DMASTZ_A8527D
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMASTZ from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4308-L4324
+- id: COV_PL330_INSTRUCTION_DMAWFE_8D599D
+  requirement: REQ_PL330_INSTRUCTION_DMAWFE
+  obligation: OBL_PL330_INSTRUCTION_DMAWFE_8D599D
+  contract: CONTRACT_PL330_INSTRUCTION_DMAWFE_8D599D
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAWFE from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4325-L4347
+- id: COV_PL330_INSTRUCTION_DMAWFP_9D50C8
+  requirement: REQ_PL330_INSTRUCTION_DMAWFP
+  obligation: OBL_PL330_INSTRUCTION_DMAWFP_9D50C8
+  contract: CONTRACT_PL330_INSTRUCTION_DMAWFP_9D50C8
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAWFP from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4348-L4380
+- id: COV_PL330_INSTRUCTION_DMAWMB_E3B3DA
+  requirement: REQ_PL330_INSTRUCTION_DMAWMB
+  obligation: OBL_PL330_INSTRUCTION_DMAWMB_E3B3DA
+  contract: CONTRACT_PL330_INSTRUCTION_DMAWMB_E3B3DA
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAWMB from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4381-L4400
+- id: COV_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+  requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DCD
+  obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+  contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DCD_206D95
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DCD from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4408-L4411
+- id: COV_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+  requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DCB
+  obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+  contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DCB_28E85D
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DCB from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4412-L4415
+- id: COV_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+  requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALP
+  obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+  contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMALP_512A72
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMALP from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4416-L4436
+- id: COV_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+  requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALPFE
+  obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+  contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMALPFE_B40584
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMALPFE from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4437-L4442
+- id: COV_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+  requirement: REQ_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR
+  obligation: OBL_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+  contract: CONTRACT_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR_4E281F
+  module: pl330_instr_frontend
+  description: Cover legal and required negative observations for DMAMOV CCR from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4443-L4451
+- id: COV_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  requirement: REQ_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  module: pl330_reset_boot
+  description: Cover legal and required negative observations for A.6 Tie-off signals ..........................................................................................................
+    A-9 signals from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L89-L90
+- id: COV_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  requirement: REQ_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  module: pl330_reset_boot
+  description: Cover legal and required negative observations for A.1 Clocks and resets ....................................................................................................
+    A-2 signals from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L84-L84
+- id: COV_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  module: pl330_axi_master
+  description: Cover legal and required negative observations for A.2.1 Write address, AXI-AW, channel signals signals from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4514-L4514
+- id: COV_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  module: pl330_axi_master
+  description: Cover legal and required negative observations for A.2.2 Write data, AXI-W, channel signals signals from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4532-L4532
+- id: COV_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  module: pl330_axi_master
+  description: Cover legal and required negative observations for A.2.3 Write response, AXI-B, channel signals signals from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4550-L4550
+- id: COV_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  module: pl330_axi_master
+  description: Cover legal and required negative observations for A.2.4 Read address, AXI-AR, channel signals signals from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4561-L4561
+- id: COV_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  module: pl330_axi_master
+  description: Cover legal and required negative observations for A.2.5 Read data, AXI-R, channel signals signals from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4583-L4583
+- id: COV_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  requirement: REQ_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for A.3.1 Non-secure APB interface signals from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4604-L4604
+- id: COV_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  requirement: REQ_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  module: pl330_apb_regblock
+  description: Cover legal and required negative observations for A.3.2 Secure APB interface signals from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L4616-L4616
+- id: COV_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  requirement: REQ_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  module: pl330_periph_req
+  description: Cover legal and required negative observations for A.4 Peripheral request interface .....................................................................................
+    A-7 signals from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L87-L87
+- id: COV_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  requirement: REQ_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  module: pl330_event_irq
+  description: Cover legal and required negative observations for A.5 Interrupt signals .......................................................................................................
+    A-8 signals from DDI0424D source refs.
+  source_refs:
+  - req/extraction/DDI0424D_dma330_r1p2_trm.markitdown.md:L88-L88
+assertion_candidates:
+- id: ASSERT_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  requirement: REQ_PL330_AMBA_AXI3_APB3_COMPLIANCE
+  obligation: OBL_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  contract: CONTRACT_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  module: pl330_top
+  intent: Check protocol, temporal, side-effect, or security invariant for AMBA AXI3/APB3 compliance.
+- id: ASSERT_PL330_TRUSTZONE_MODEL_EBE87D
+  requirement: REQ_PL330_TRUSTZONE_MODEL
+  obligation: OBL_PL330_TRUSTZONE_MODEL_EBE87D
+  contract: CONTRACT_PL330_TRUSTZONE_MODEL_EBE87D
+  module: pl330_security
+  intent: Check protocol, temporal, side-effect, or security invariant for TrustZone-aware operation.
+- id: ASSERT_PL330_EXTERNAL_INTERFACES_0E941A
+  requirement: REQ_PL330_EXTERNAL_INTERFACES
+  obligation: OBL_PL330_EXTERNAL_INTERFACES_0E941A
+  contract: CONTRACT_PL330_EXTERNAL_INTERFACES_0E941A
+  module: pl330_top
+  intent: Check protocol, temporal, side-effect, or security invariant for External interface families.
+- id: ASSERT_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  requirement: REQ_PL330_AXI_MASTER_TRANSFER_CONTROL
+  obligation: OBL_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  contract: CONTRACT_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  module: pl330_axi_master
+  intent: Check protocol, temporal, side-effect, or security invariant for AXI master transfer control.
+- id: ASSERT_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  requirement: REQ_PL330_PERIPHERAL_REQUEST_INTERFACES
+  obligation: OBL_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  contract: CONTRACT_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  module: pl330_periph_req
+  intent: Check protocol, temporal, side-effect, or security invariant for Peripheral request interfaces.
+- id: ASSERT_PL330_INTERRUPT_INTERFACE_366E85
+  requirement: REQ_PL330_INTERRUPT_INTERFACE
+  obligation: OBL_PL330_INTERRUPT_INTERFACE_366E85
+  contract: CONTRACT_PL330_INTERRUPT_INTERFACE_366E85
+  module: pl330_event_irq
+  intent: Check protocol, temporal, side-effect, or security invariant for Interrupt outputs.
+- id: ASSERT_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  requirement: REQ_PL330_RESET_INITIALIZATION_INTERFACE
+  obligation: OBL_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  contract: CONTRACT_PL330_RESET_INITIALIZATION_INTERFACE_5182C3
+  module: pl330_reset_boot
+  intent: Check protocol, temporal, side-effect, or security invariant for Reset initialization.
+- id: ASSERT_PL330_MANAGER_CHANNEL_STATES_1E515F
+  requirement: REQ_PL330_MANAGER_CHANNEL_STATES
+  obligation: OBL_PL330_MANAGER_CHANNEL_STATES_1E515F
+  contract: CONTRACT_PL330_MANAGER_CHANNEL_STATES_1E515F
+  module: pl330_channel_thread
+  intent: Check protocol, temporal, side-effect, or security invariant for Manager and channel operating states.
+- id: ASSERT_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  requirement: REQ_PL330_PERIPHERAL_CHANNEL_MAPPING
+  obligation: OBL_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  contract: CONTRACT_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  module: pl330_periph_req
+  intent: Check protocol, temporal, side-effect, or security invariant for Peripheral-to-channel mapping.
+- id: ASSERT_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  requirement: REQ_PL330_PERIPHERAL_HANDSHAKE_RULES
+  obligation: OBL_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  contract: CONTRACT_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  module: pl330_periph_req
+  intent: Check protocol, temporal, side-effect, or security invariant for Peripheral handshake rules.
+- id: ASSERT_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  requirement: REQ_PL330_REQUEST_ACCEPTANCE_CAPABILITY
+  obligation: OBL_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  contract: CONTRACT_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  module: pl330_periph_req
+  intent: Check protocol, temporal, side-effect, or security invariant for Request acceptance capability.
+- id: ASSERT_PL330_EVENT_RESTART_0592AC
+  requirement: REQ_PL330_EVENT_RESTART
+  obligation: OBL_PL330_EVENT_RESTART_0592AC
+  contract: CONTRACT_PL330_EVENT_RESTART_0592AC
+  module: pl330_event_irq
+  intent: Check protocol, temporal, side-effect, or security invariant for Events restart waiting channels.
+- id: ASSERT_PL330_ABORT_TYPES_SOURCES_25EB4C
+  requirement: REQ_PL330_ABORT_TYPES_SOURCES
+  obligation: OBL_PL330_ABORT_TYPES_SOURCES_25EB4C
+  contract: CONTRACT_PL330_ABORT_TYPES_SOURCES_25EB4C
+  module: pl330_fault_abort
+  intent: Check protocol, temporal, side-effect, or security invariant for Abort types and sources.
+- id: ASSERT_PL330_WATCHDOG_ABORT_011C9B
+  requirement: REQ_PL330_WATCHDOG_ABORT
+  obligation: OBL_PL330_WATCHDOG_ABORT_011C9B
+  contract: CONTRACT_PL330_WATCHDOG_ABORT_011C9B
+  module: pl330_fault_abort
+  intent: Check protocol, temporal, side-effect, or security invariant for Watchdog abort.
+- id: ASSERT_PL330_ABORT_HANDLING_8B8D7F
+  requirement: REQ_PL330_ABORT_HANDLING
+  obligation: OBL_PL330_ABORT_HANDLING_8B8D7F
+  contract: CONTRACT_PL330_ABORT_HANDLING_8B8D7F
+  module: pl330_fault_abort
+  intent: Check protocol, temporal, side-effect, or security invariant for Abort handling.
+- id: ASSERT_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  requirement: REQ_PL330_MANAGER_SECURITY_USAGE
+  obligation: OBL_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  contract: CONTRACT_PL330_MANAGER_SECURITY_USAGE_7D5DAD
+  module: pl330_security
+  intent: Check protocol, temporal, side-effect, or security invariant for Manager security usage.
+- id: ASSERT_PL330_CHANNEL_SECURITY_USAGE_A69731
+  requirement: REQ_PL330_CHANNEL_SECURITY_USAGE
+  obligation: OBL_PL330_CHANNEL_SECURITY_USAGE_A69731
+  contract: CONTRACT_PL330_CHANNEL_SECURITY_USAGE_A69731
+  module: pl330_security
+  intent: Check protocol, temporal, side-effect, or security invariant for Channel security usage.
+- id: ASSERT_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  requirement: REQ_PL330_CHANNEL_ARBITRATION_PRIORITY
+  obligation: OBL_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  contract: CONTRACT_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  module: pl330_arbiter
+  intent: Check protocol, temporal, side-effect, or security invariant for Channel arbitration and priority.
+- id: ASSERT_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  requirement: REQ_PL330_INSTRUCTION_CACHE_LATENCY
+  obligation: OBL_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  contract: CONTRACT_PL330_INSTRUCTION_CACHE_LATENCY_5E8D2A
+  module: pl330_instr_frontend
+  intent: Check protocol, temporal, side-effect, or security invariant for Instruction cache latency.
+- id: ASSERT_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  requirement: REQ_PL330_AXI_TRANSFER_SIZE_LIMITS
+  obligation: OBL_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  contract: CONTRACT_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  module: pl330_axi_master
+  intent: Check protocol, temporal, side-effect, or security invariant for AXI data transfer sizing.
+- id: ASSERT_PL330_AXI_4K_BOUNDARY_1C0985
+  requirement: REQ_PL330_AXI_4K_BOUNDARY
+  obligation: OBL_PL330_AXI_4K_BOUNDARY_1C0985
+  contract: CONTRACT_PL330_AXI_4K_BOUNDARY_1C0985
+  module: pl330_axi_master
+  intent: Check protocol, temporal, side-effect, or security invariant for AXI 4KB boundary rule.
+- id: ASSERT_PL330_AXI_BURST_TYPES_41605B
+  requirement: REQ_PL330_AXI_BURST_TYPES
+  obligation: OBL_PL330_AXI_BURST_TYPES_41605B
+  contract: CONTRACT_PL330_AXI_BURST_TYPES_41605B
+  module: pl330_axi_master
+  intent: Check protocol, temporal, side-effect, or security invariant for AXI burst type support.
+- id: ASSERT_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  requirement: REQ_PL330_AXI_WRITE_ADDRESS_DATA_ORDER
+  obligation: OBL_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  contract: CONTRACT_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  module: pl330_axi_master
+  intent: Check protocol, temporal, side-effect, or security invariant for AXI write address/data behavior.
+- id: ASSERT_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  requirement: REQ_PL330_FIXED_UNALIGNED_RESTRICTIONS
+  obligation: OBL_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  contract: CONTRACT_PL330_FIXED_UNALIGNED_RESTRICTIONS_41ED98
+  module: pl330_fault_abort
+  intent: Check protocol, temporal, side-effect, or security invariant for Fixed unaligned burst restrictions.
+- id: ASSERT_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  requirement: REQ_PL330_MID_CYCLE_REGISTER_UPDATE
+  obligation: OBL_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  contract: CONTRACT_PL330_MID_CYCLE_REGISTER_UPDATE_C98848
+  module: pl330_apb_regblock
+  intent: Check protocol, temporal, side-effect, or security invariant for Mid-cycle register update behavior.
+- id: ASSERT_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  requirement: REQ_PL330_MFIFO_RESOURCE_SHARING
+  obligation: OBL_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  contract: CONTRACT_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  module: pl330_mfifo_datapath
+  intent: Check protocol, temporal, side-effect, or security invariant for MFIFO resource sharing.
+- id: ASSERT_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  requirement: REQ_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  module: pl330_reset_boot
+  intent: Check protocol, temporal, side-effect, or security invariant for A.6 Tie-off signals ..........................................................................................................
+    A-9 signals.
+- id: ASSERT_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  requirement: REQ_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  module: pl330_reset_boot
+  intent: Check protocol, temporal, side-effect, or security invariant for A.1 Clocks and resets ....................................................................................................
+    A-2 signals.
+- id: ASSERT_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  module: pl330_axi_master
+  intent: Check protocol, temporal, side-effect, or security invariant for A.2.1 Write address, AXI-AW, channel signals signals.
+- id: ASSERT_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  module: pl330_axi_master
+  intent: Check protocol, temporal, side-effect, or security invariant for A.2.2 Write data, AXI-W, channel signals signals.
+- id: ASSERT_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  module: pl330_axi_master
+  intent: Check protocol, temporal, side-effect, or security invariant for A.2.3 Write response, AXI-B, channel signals signals.
+- id: ASSERT_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  module: pl330_axi_master
+  intent: Check protocol, temporal, side-effect, or security invariant for A.2.4 Read address, AXI-AR, channel signals signals.
+- id: ASSERT_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  module: pl330_axi_master
+  intent: Check protocol, temporal, side-effect, or security invariant for A.2.5 Read data, AXI-R, channel signals signals.
+- id: ASSERT_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  requirement: REQ_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  module: pl330_apb_regblock
+  intent: Check protocol, temporal, side-effect, or security invariant for A.3.1 Non-secure APB interface signals.
+- id: ASSERT_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  requirement: REQ_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  module: pl330_apb_regblock
+  intent: Check protocol, temporal, side-effect, or security invariant for A.3.2 Secure APB interface signals.
+- id: ASSERT_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  requirement: REQ_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  module: pl330_periph_req
+  intent: Check protocol, temporal, side-effect, or security invariant for A.4 Peripheral request interface .....................................................................................
+    A-7 signals.
+- id: ASSERT_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  requirement: REQ_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  module: pl330_event_irq
+  intent: Check protocol, temporal, side-effect, or security invariant for A.5 Interrupt signals .......................................................................................................
+    A-8 signals.
+formal_candidates:
+- id: FORMAL_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  requirement: REQ_PL330_AMBA_AXI3_APB3_COMPLIANCE
+  obligation: OBL_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  contract: CONTRACT_PL330_AMBA_AXI3_APB3_COMPLIANCE_5A7490
+  module: pl330_top
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in AMBA AXI3/APB3 compliance.
+- id: FORMAL_PL330_EXTERNAL_INTERFACES_0E941A
+  requirement: REQ_PL330_EXTERNAL_INTERFACES
+  obligation: OBL_PL330_EXTERNAL_INTERFACES_0E941A
+  contract: CONTRACT_PL330_EXTERNAL_INTERFACES_0E941A
+  module: pl330_top
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in External interface families.
+- id: FORMAL_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  requirement: REQ_PL330_AXI_MASTER_TRANSFER_CONTROL
+  obligation: OBL_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  contract: CONTRACT_PL330_AXI_MASTER_TRANSFER_CONTROL_6073CD
+  module: pl330_axi_master
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in AXI master transfer control.
+- id: FORMAL_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  requirement: REQ_PL330_PERIPHERAL_REQUEST_INTERFACES
+  obligation: OBL_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  contract: CONTRACT_PL330_PERIPHERAL_REQUEST_INTERFACES_26C4AC
+  module: pl330_periph_req
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in Peripheral request interfaces.
+- id: FORMAL_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  requirement: REQ_PL330_PERIPHERAL_CHANNEL_MAPPING
+  obligation: OBL_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  contract: CONTRACT_PL330_PERIPHERAL_CHANNEL_MAPPING_C9476F
+  module: pl330_periph_req
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in Peripheral-to-channel mapping.
+- id: FORMAL_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  requirement: REQ_PL330_PERIPHERAL_HANDSHAKE_RULES
+  obligation: OBL_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  contract: CONTRACT_PL330_PERIPHERAL_HANDSHAKE_RULES_F8F5D6
+  module: pl330_periph_req
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in Peripheral handshake rules.
+- id: FORMAL_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  requirement: REQ_PL330_REQUEST_ACCEPTANCE_CAPABILITY
+  obligation: OBL_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  contract: CONTRACT_PL330_REQUEST_ACCEPTANCE_CAPABILITY_3265E3
+  module: pl330_periph_req
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in Request acceptance capability.
+- id: FORMAL_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  requirement: REQ_PL330_CHANNEL_ARBITRATION_PRIORITY
+  obligation: OBL_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  contract: CONTRACT_PL330_CHANNEL_ARBITRATION_PRIORITY_DD82B2
+  module: pl330_arbiter
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in Channel arbitration and priority.
+- id: FORMAL_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  requirement: REQ_PL330_AXI_TRANSFER_SIZE_LIMITS
+  obligation: OBL_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  contract: CONTRACT_PL330_AXI_TRANSFER_SIZE_LIMITS_DEE51C
+  module: pl330_axi_master
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in AXI data transfer sizing.
+- id: FORMAL_PL330_AXI_4K_BOUNDARY_1C0985
+  requirement: REQ_PL330_AXI_4K_BOUNDARY
+  obligation: OBL_PL330_AXI_4K_BOUNDARY_1C0985
+  contract: CONTRACT_PL330_AXI_4K_BOUNDARY_1C0985
+  module: pl330_axi_master
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in AXI 4KB boundary rule.
+- id: FORMAL_PL330_AXI_BURST_TYPES_41605B
+  requirement: REQ_PL330_AXI_BURST_TYPES
+  obligation: OBL_PL330_AXI_BURST_TYPES_41605B
+  contract: CONTRACT_PL330_AXI_BURST_TYPES_41605B
+  module: pl330_axi_master
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in AXI burst type support.
+- id: FORMAL_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  requirement: REQ_PL330_AXI_WRITE_ADDRESS_DATA_ORDER
+  obligation: OBL_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  contract: CONTRACT_PL330_AXI_WRITE_ADDRESS_DATA_ORDER_FE0712
+  module: pl330_axi_master
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in AXI write address/data behavior.
+- id: FORMAL_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  requirement: REQ_PL330_MFIFO_RESOURCE_SHARING
+  obligation: OBL_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  contract: CONTRACT_PL330_MFIFO_RESOURCE_SHARING_AE83E1
+  module: pl330_mfifo_datapath
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in MFIFO resource sharing.
+- id: FORMAL_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  requirement: REQ_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS_8EB0AA
+  module: pl330_reset_boot
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in A.6 Tie-off signals ..........................................................................................................
+    A-9 signals.
+- id: FORMAL_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  requirement: REQ_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS_CE5D3A
+  module: pl330_reset_boot
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in A.1 Clocks and resets ....................................................................................................
+    A-2 signals.
+- id: FORMAL_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_5CD463
+  module: pl330_axi_master
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in A.2.1 Write address, AXI-AW, channel signals signals.
+- id: FORMAL_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGN_D9FDF3
+  module: pl330_axi_master
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in A.2.2 Write data, AXI-W, channel signals signals.
+- id: FORMAL_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_23B026
+  module: pl330_axi_master
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in A.2.3 Write response, AXI-B, channel signals signals.
+- id: FORMAL_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_S_81B4BA
+  module: pl330_axi_master
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in A.2.4 Read address, AXI-AR, channel signals signals.
+- id: FORMAL_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  requirement: REQ_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNALS_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNA_800635
+  module: pl330_axi_master
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in A.2.5 Read data, AXI-R, channel signals signals.
+- id: FORMAL_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  requirement: REQ_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGN_4E333F
+  module: pl330_apb_regblock
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in A.3.1 Non-secure APB interface signals.
+- id: FORMAL_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  requirement: REQ_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS_1BF506
+  module: pl330_apb_regblock
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in A.3.2 Secure APB interface signals.
+- id: FORMAL_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  requirement: REQ_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_E7AB40
+  module: pl330_periph_req
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in A.4 Peripheral request interface .....................................................................................
+    A-7 signals.
+- id: FORMAL_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  requirement: REQ_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS
+  obligation: OBL_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  contract: CONTRACT_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS_3E5D41
+  module: pl330_event_irq
+  intent: Bounded proof candidate for ordering/backpressure/protocol constraints in A.5 Interrupt signals .......................................................................................................
+    A-8 signals.
+notes:
+- TB methodology is framework-neutral; UVM, cocotb, SV, Verilog, OSVVM, UVVM, or simulator adapters remain implementation choices.
+- Failed tests and failed scoreboard rows must not contribute to closure coverage.

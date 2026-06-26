@@ -1,0 +1,113 @@
+{
+  "schema_version": "oag_rtl_compile.v1",
+  "ip": "pl330",
+  "stage": "rtl_compile",
+  "generated_at": "2026-06-23T19:11:47Z",
+  "status": "pass",
+  "may_claim_complete": false,
+  "rtl_dialect": "oag_sv_lite_v1",
+  "tool": {
+    "name": "verilator",
+    "mode": "lint_only",
+    "version_report": "V e r i l a t i o n   R e p o r t: Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228"
+  },
+  "command": "verilator --lint-only -sv -Wno-fatal -f list/rtl.f",
+  "working_directory": "pl330",
+  "filelist": {
+    "path": "pl330/list/rtl.f",
+    "include_dirs": [
+      "rtl"
+    ],
+    "source_file_count": 13,
+    "source_files": [
+      "pl330/rtl/pl330_reset_boot.sv",
+      "pl330/rtl/pl330_security.sv",
+      "pl330/rtl/pl330_event_irq.sv",
+      "pl330/rtl/pl330_fault_abort.sv",
+      "pl330/rtl/pl330_axi_master.sv",
+      "pl330/rtl/pl330_periph_req.sv",
+      "pl330/rtl/pl330_arbiter.sv",
+      "pl330/rtl/pl330_mfifo_datapath.sv",
+      "pl330/rtl/pl330_instr_frontend.sv",
+      "pl330/rtl/pl330_manager_thread.sv",
+      "pl330/rtl/pl330_channel_thread.sv",
+      "pl330/rtl/pl330_apb_regblock.sv",
+      "pl330/rtl/pl330_top.sv"
+    ],
+    "missing_source_files": [],
+    "modified_slice_files": [
+      "pl330/rtl/pl330_top.sv",
+      "pl330/rtl/pl330_reset_boot.sv",
+      "pl330/rtl/pl330_apb_regblock.sv",
+      "pl330/rtl/pl330_instr_frontend.sv",
+      "pl330/rtl/pl330_event_irq.sv",
+      "pl330/rtl/pl330_fault_abort.sv"
+    ]
+  },
+  "elaboration": {
+    "exit_code": 0,
+    "reported_modules": 14,
+    "stdout_lines": 3,
+    "stderr_lines": 0
+  },
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 0,
+    "fatal": 0,
+    "infos": 0,
+    "raw_stderr_empty": true
+  },
+  "output_artifacts": {
+    "stdout": "pl330/rtl/compile_verilator_stdout.txt",
+    "stderr": "pl330/rtl/compile_verilator_stderr.txt"
+  },
+  "complementary_static_evidence": {
+    "oag_compile": {
+      "command": "python3 .codex/scripts/oag_cli.py call --json {\"tool\":\"oag.compile\",\"arguments\":{\"ip_dir\":\"/Users/brian/Desktop/Project/new_ip_dev2/pl330\"}}",
+      "status": "pass",
+      "issues": 0,
+      "requirements": 105,
+      "obligations": 105,
+      "contracts": 105,
+      "design_facts": {
+        "rtl_source_files": 13,
+        "modules": 13,
+        "instances": 12
+      }
+    },
+    "ppa_check": {
+      "command": "python3 .codex/scripts/oag_ppa_check.py pl330/rtl/pl330_top.sv pl330/rtl/pl330_reset_boot.sv pl330/rtl/pl330_apb_regblock.sv pl330/rtl/pl330_instr_frontend.sv pl330/rtl/pl330_event_irq.sv pl330/rtl/pl330_fault_abort.sv --json",
+      "status": "pass",
+      "issues": 0,
+      "warnings": 0,
+      "failures": 0,
+      "dialect": "oag_sv_lite_v1"
+    },
+    "domain_crossing_check": {
+      "command": "python3 .codex/scripts/oag_domain_crossing_check.py --ip-dir pl330 --rtl-file <modified slice file> --require-domain-intent --json",
+      "status": "pass",
+      "issues": 0,
+      "rtl_files": 6,
+      "limitations": [
+        "lightweight structural screen only",
+        "does not replace static CDC/RDC, formal, or signoff tools"
+      ]
+    },
+    "marker_audit": {
+      "status": "pass",
+      "owner_marked": 14,
+      "total": 14,
+      "missing": []
+    },
+    "source_construct_scan": {
+      "status": "pass",
+      "issues": 0,
+      "comment_aware": true
+    }
+  },
+  "limitations": [
+    "This is Verilator lint-only elaboration, not full simulator build, waveform simulation, formal proof, or behavioral validation.",
+    "Static checks do not prove PL330 functional behavior or close any ROCEV obligation.",
+    "Generated RTL is implementation evidence only; canonical requirements, obligations, contracts, and validations remain the source of truth."
+  ]
+}

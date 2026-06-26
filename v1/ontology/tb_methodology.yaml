@@ -1,0 +1,279 @@
+schema_version: oag_tb_methodology.v1
+ip: pl330_mem2mem_channel
+methodology_policy:
+  profile: complex_controller_iss_oracle
+  framework_required: false
+  full_uvm_required: false
+  default_depth: directed_plus_constrained_random_with_reference_model
+  random_requires_constraints: true
+  random_requires_coverage_goals: true
+  failed_tests_count_for_coverage: false
+  special_domain_sim_only_closure_allowed: false
+coverage_goals:
+- id: COV_PL330_FS_001
+  contract: CONTRACT_PL330_FS_001
+  obligation: OBL_PL330_FS_001
+- id: COV_PL330_FS_002
+  contract: CONTRACT_PL330_FS_002
+  obligation: OBL_PL330_FS_002
+- id: COV_PL330_FS_003
+  contract: CONTRACT_PL330_FS_003
+  obligation: OBL_PL330_FS_003
+- id: COV_PL330_FS_004
+  contract: CONTRACT_PL330_FS_004
+  obligation: OBL_PL330_FS_004
+- id: COV_PL330_FS_005
+  contract: CONTRACT_PL330_FS_005
+  obligation: OBL_PL330_FS_005
+- id: COV_PL330_FS_006
+  contract: CONTRACT_PL330_FS_006
+  obligation: OBL_PL330_FS_006
+- id: COV_PL330_FS_007
+  contract: CONTRACT_PL330_FS_007
+  obligation: OBL_PL330_FS_007
+- id: COV_PL330_ISA_DECODE
+  contract: CONTRACT_PL330_ISA_DECODE
+  obligation: OBL_PL330_ISA_DECODE
+- id: COV_PL330_ISA_REGMOVE
+  contract: CONTRACT_PL330_ISA_REGMOVE
+  obligation: OBL_PL330_ISA_REGMOVE
+- id: COV_PL330_ISA_XFER
+  contract: CONTRACT_PL330_ISA_XFER
+  obligation: OBL_PL330_ISA_XFER
+- id: COV_PL330_ISA_LOOP
+  contract: CONTRACT_PL330_ISA_LOOP
+  obligation: OBL_PL330_ISA_LOOP
+- id: COV_PL330_ISA_THREADCTRL
+  contract: CONTRACT_PL330_ISA_THREADCTRL
+  obligation: OBL_PL330_ISA_THREADCTRL
+- id: COV_PL330_ISA_BARRIER
+  contract: CONTRACT_PL330_ISA_BARRIER
+  obligation: OBL_PL330_ISA_BARRIER
+- id: COV_PL330_ISA_PERIPH
+  contract: CONTRACT_PL330_ISA_PERIPH
+  obligation: OBL_PL330_ISA_PERIPH
+- id: COV_PL330_ISA_EVENT
+  contract: CONTRACT_PL330_ISA_EVENT
+  obligation: OBL_PL330_ISA_EVENT
+- id: COV_PL330_ISA_MEM2MEM
+  contract: CONTRACT_PL330_ISA_MEM2MEM
+  obligation: OBL_PL330_ISA_MEM2MEM
+- id: COV_PL330_ISA_ILLEGAL
+  contract: CONTRACT_PL330_ISA_ILLEGAL
+  obligation: OBL_PL330_ISA_ILLEGAL
+- id: COV_PL330_FLOW_DR_CHANNEL
+  contract: CONTRACT_PL330_FLOW_DR_CHANNEL
+  obligation: OBL_PL330_FLOW_DR_CHANNEL
+- id: COV_PL330_FLOW_DR_PROTOCOL
+  contract: CONTRACT_PL330_FLOW_DR_PROTOCOL
+  obligation: OBL_PL330_FLOW_DR_PROTOCOL
+- id: COV_PL330_FLOW_DA_CHANNEL
+  contract: CONTRACT_PL330_FLOW_DA_CHANNEL
+  obligation: OBL_PL330_FLOW_DA_CHANNEL
+- id: COV_PL330_FLOW_WFP
+  contract: CONTRACT_PL330_FLOW_WFP
+  obligation: OBL_PL330_FLOW_WFP
+- id: COV_PL330_FLOW_LDP_STP
+  contract: CONTRACT_PL330_FLOW_LDP_STP
+  obligation: OBL_PL330_FLOW_LDP_STP
+- id: COV_PL330_FLOW_FLUSH
+  contract: CONTRACT_PL330_FLOW_FLUSH
+  obligation: OBL_PL330_FLOW_FLUSH
+- id: COV_PL330_FLOW_BINDING
+  contract: CONTRACT_PL330_FLOW_BINDING
+  obligation: OBL_PL330_FLOW_BINDING
+- id: COV_PL330_FLOW_SECURITY
+  contract: CONTRACT_PL330_FLOW_SECURITY
+  obligation: OBL_PL330_FLOW_SECURITY
+- id: COV_PL330_FLOW_NEGATIVE
+  contract: CONTRACT_PL330_FLOW_NEGATIVE
+  obligation: OBL_PL330_FLOW_NEGATIVE
+- id: COV_PL330_FSM_STRUCTURE
+  contract: CONTRACT_PL330_FSM_STRUCTURE
+  obligation: OBL_PL330_FSM_STRUCTURE
+- id: COV_PL330_FSM_ENCODING
+  contract: CONTRACT_PL330_FSM_ENCODING
+  obligation: OBL_PL330_FSM_ENCODING
+- id: COV_PL330_FSM_RESET
+  contract: CONTRACT_PL330_FSM_RESET
+  obligation: OBL_PL330_FSM_RESET
+- id: COV_PL330_FSM_EXECHUB
+  contract: CONTRACT_PL330_FSM_EXECHUB
+  obligation: OBL_PL330_FSM_EXECHUB
+- id: COV_PL330_FSM_TRANSIENT
+  contract: CONTRACT_PL330_FSM_TRANSIENT
+  obligation: OBL_PL330_FSM_TRANSIENT
+- id: COV_PL330_FSM_GO
+  contract: CONTRACT_PL330_FSM_GO
+  obligation: OBL_PL330_FSM_GO
+- id: COV_PL330_FSM_DRAIN
+  contract: CONTRACT_PL330_FSM_DRAIN
+  obligation: OBL_PL330_FSM_DRAIN
+- id: COV_PL330_FSM_FAULT
+  contract: CONTRACT_PL330_FSM_FAULT
+  obligation: OBL_PL330_FSM_FAULT
+- id: COV_PL330_FSM_ARB
+  contract: CONTRACT_PL330_FSM_ARB
+  obligation: OBL_PL330_FSM_ARB
+- id: COV_PL330_FSM_DEBUG
+  contract: CONTRACT_PL330_FSM_DEBUG
+  obligation: OBL_PL330_FSM_DEBUG
+- id: COV_PL330_AXI_PORT
+  contract: CONTRACT_PL330_AXI_PORT
+  obligation: OBL_PL330_AXI_PORT
+- id: COV_PL330_AXI_TIEOFFS
+  contract: CONTRACT_PL330_AXI_TIEOFFS
+  obligation: OBL_PL330_AXI_TIEOFFS
+- id: COV_PL330_AXI_ADDR_REGS
+  contract: CONTRACT_PL330_AXI_ADDR_REGS
+  obligation: OBL_PL330_AXI_ADDR_REGS
+- id: COV_PL330_AXI_CCR_SHAPING
+  contract: CONTRACT_PL330_AXI_CCR_SHAPING
+  obligation: OBL_PL330_AXI_CCR_SHAPING
+- id: COV_PL330_AXI_ID_IFETCH
+  contract: CONTRACT_PL330_AXI_ID_IFETCH
+  obligation: OBL_PL330_AXI_ID_IFETCH
+- id: COV_PL330_AXI_WSTRB_4KB
+  contract: CONTRACT_PL330_AXI_WSTRB_4KB
+  obligation: OBL_PL330_AXI_WSTRB_4KB
+- id: COV_PL330_AXI_OUTSTANDING_BUFFERS
+  contract: CONTRACT_PL330_AXI_OUTSTANDING_BUFFERS
+  obligation: OBL_PL330_AXI_OUTSTANDING_BUFFERS
+- id: COV_PL330_AXI_ARBITRATION
+  contract: CONTRACT_PL330_AXI_ARBITRATION
+  obligation: OBL_PL330_AXI_ARBITRATION
+- id: COV_PL330_AXI_ORDERING
+  contract: CONTRACT_PL330_AXI_ORDERING
+  obligation: OBL_PL330_AXI_ORDERING
+- id: COV_PL330_AXI_BARRIERS
+  contract: CONTRACT_PL330_AXI_BARRIERS
+  obligation: OBL_PL330_AXI_BARRIERS
+- id: COV_PL330_AXI_ERROR_RESPONSE
+  contract: CONTRACT_PL330_AXI_ERROR_RESPONSE
+  obligation: OBL_PL330_AXI_ERROR_RESPONSE
+- id: COV_PL330_AXI_ENDIAN_SWAP
+  contract: CONTRACT_PL330_AXI_ENDIAN_SWAP
+  obligation: OBL_PL330_AXI_ENDIAN_SWAP
+- id: COV_PL330_AXI_FIXED_ALIGN
+  contract: CONTRACT_PL330_AXI_FIXED_ALIGN
+  obligation: OBL_PL330_AXI_FIXED_ALIGN
+- id: COV_PL330_AXI_CACHE_GUARD
+  contract: CONTRACT_PL330_AXI_CACHE_GUARD
+  obligation: OBL_PL330_AXI_CACHE_GUARD
+- id: COV_PL330_AXI_LENGTH_CONSERVATION
+  contract: CONTRACT_PL330_AXI_LENGTH_CONSERVATION
+  obligation: OBL_PL330_AXI_LENGTH_CONSERVATION
+- id: COV_PL330_AXI_CONFIG_REGS
+  contract: CONTRACT_PL330_AXI_CONFIG_REGS
+  obligation: OBL_PL330_AXI_CONFIG_REGS
+- id: COV_PL330_AXI_CCR_RESET
+  contract: CONTRACT_PL330_AXI_CCR_RESET
+  obligation: OBL_PL330_AXI_CCR_RESET
+- id: COV_PL330_IRQ_SUBSYS_CONFIG
+  contract: CONTRACT_PL330_IRQ_SUBSYS_CONFIG
+  obligation: OBL_PL330_IRQ_SUBSYS_CONFIG
+- id: COV_PL330_IRQ_SEV_MODE
+  contract: CONTRACT_PL330_IRQ_SEV_MODE
+  obligation: OBL_PL330_IRQ_SEV_MODE
+- id: COV_PL330_IRQ_EVENT_WAIT
+  contract: CONTRACT_PL330_IRQ_EVENT_WAIT
+  obligation: OBL_PL330_IRQ_EVENT_WAIT
+- id: COV_PL330_IRQ_EVENT_RANGE
+  contract: CONTRACT_PL330_IRQ_EVENT_RANGE
+  obligation: OBL_PL330_IRQ_EVENT_RANGE
+- id: COV_PL330_IRQ_REGS
+  contract: CONTRACT_PL330_IRQ_REGS
+  obligation: OBL_PL330_IRQ_REGS
+- id: COV_PL330_IRQ_STATUS_CLEAR
+  contract: CONTRACT_PL330_IRQ_STATUS_CLEAR
+  obligation: OBL_PL330_IRQ_STATUS_CLEAR
+- id: COV_PL330_IRQ_OUTPUT_LEVEL
+  contract: CONTRACT_PL330_IRQ_OUTPUT_LEVEL
+  obligation: OBL_PL330_IRQ_OUTPUT_LEVEL
+- id: COV_PL330_IRQ_ABORT
+  contract: CONTRACT_PL330_IRQ_ABORT
+  obligation: OBL_PL330_IRQ_ABORT
+- id: COV_PL330_IRQ_FAULT_REGS
+  contract: CONTRACT_PL330_IRQ_FAULT_REGS
+  obligation: OBL_PL330_IRQ_FAULT_REGS
+- id: COV_PL330_IRQ_EVENT_SECURITY
+  contract: CONTRACT_PL330_IRQ_EVENT_SECURITY
+  obligation: OBL_PL330_IRQ_EVENT_SECURITY
+- id: COV_PL330_REG_MGR_STATUS
+  contract: CONTRACT_PL330_REG_MGR_STATUS
+  obligation: OBL_PL330_REG_DSR_STATUS
+- id: COV_PL330_REG_INT
+  contract: CONTRACT_PL330_REG_INT
+  obligation: OBL_PL330_REG_INT
+- id: COV_PL330_REG_FAULT
+  contract: CONTRACT_PL330_REG_FAULT
+  obligation: OBL_PL330_REG_FAULT
+- id: COV_PL330_REG_CHAN_CTX
+  contract: CONTRACT_PL330_REG_CHAN_CTX
+  obligation: OBL_PL330_REG_CHAN_CTX
+- id: COV_PL330_REG_APB_PROTOCOL
+  contract: CONTRACT_PL330_REG_APB_PROTOCOL
+  obligation: OBL_PL330_REG_APB_PROTOCOL
+- id: COV_PL330_REG_DEBUG
+  contract: CONTRACT_PL330_REG_DEBUG
+  obligation: OBL_PL330_REG_DEBUG
+- id: COV_PL330_REG_DEBUG_SECURITY
+  contract: CONTRACT_PL330_REG_DEBUG_SECURITY
+  obligation: OBL_PL330_REG_DEBUG_SECURITY
+- id: COV_PL330_REG_CONFIG
+  contract: CONTRACT_PL330_REG_CONFIG
+  obligation: OBL_PL330_REG_CONFIG
+- id: COV_PL330_REG_SECURITY_PERM
+  contract: CONTRACT_PL330_REG_SECURITY_PERM
+  obligation: OBL_PL330_REG_SECURITY_PERM
+- id: COV_PL330_REG_RESET_BOOT
+  contract: CONTRACT_PL330_REG_RESET_BOOT
+  obligation: OBL_PL330_REG_RESET_BOOT
+stimulus_strategy:
+  constrained_random:
+    enabled: true
+    constraints:
+    - 'CONSTRAINT_PL330_PROGRAM: random valid microcode programs over the full ISA'
+    - 'CONSTRAINT_PL330_BYTECOUNT: transfer byte counts and burst size/len within config'
+    - 'CONSTRAINT_PL330_CHANNELS: random channel subset 0..7 concurrently active'
+    - 'CONSTRAINT_PL330_PERIPH: random peripheral request sequences'
+    - 'CONSTRAINT_PL330_OUTSTANDING: random AXI slave latency to exercise multi-outstanding'
+    coverage_goals:
+    - COV_PL330_FS_001
+    - COV_PL330_FS_002
+    - COV_PL330_FS_003
+    - COV_PL330_FS_004
+    - COV_PL330_FS_005
+    - COV_PL330_FS_006
+    - COV_PL330_FS_007
+    - COV_PL330_ISA_DECODE
+    - COV_PL330_ISA_REGMOVE
+    - COV_PL330_ISA_XFER
+architecture_roles:
+  driver:
+    status: planned
+    responsibility: assemble + load microcode programs, DMAGO/DBG launch, APB accesses, peripheral requests, clock/reset
+  monitor:
+    status: planned
+    responsibility: observe AXI bursts, dest memory, context/status regs, irq[]/irq_abort, channel states
+  predictor:
+    status: planned
+    responsibility: independent ISS-lite full-PL330 interpreter (behavior_model.pl330.*/cycle_rules.pl330.*)
+  scoreboard:
+    status: planned
+    responsibility: scoreboard_rows.v1 compare rows
+  coverage:
+    status: planned
+    responsibility: contract-linked coverage for passing checks
+  axi_slave_model:
+    status: planned
+    responsibility: multi-outstanding AXI slave SRAM model
+  peripheral_model:
+    status: planned
+    responsibility: DMA peripheral request/flow-control responder
+  assertion_hooks:
+    status: optional
+    responsibility: AXI legality, barrier ordering, irq, fault-stops-issue
+  evidence_writer:
+    status: planned
+    responsibility: sim/scoreboard_events.jsonl + sim/scenario_mapping.json

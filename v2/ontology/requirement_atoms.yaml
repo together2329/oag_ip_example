@@ -1,0 +1,3870 @@
+schema_version: oag_requirement_atoms.v1
+ip: pl330
+policy:
+  status: draft
+  purpose: Semantic decomposition layer between requirement statements and obligations.
+  lock_gate: complete requirement atoms before post-lock RTL, TB, or closure claims.
+requirement_atoms:
+- id: ATOM_PL330_PRODUCT_DDI0424D_R1P2
+  source_requirement_id: REQ_PL330_PRODUCT_DDI0424D_R1P2
+  status: draft
+  normalized_text: The IP shall implement the CoreLink DMA-330 DMA Controller behavior described by ARM DDI0424D r1p2, treating
+    PL330 as the r0p0 designator and DMA-330 as the r1p0-or-later designator.
+  pattern:
+    trigger: DDI0424D r1p2 product target behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DDI0424D r1p2 product target behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_PRODUCT_DDI0424D_R1P2
+    controlled_variables: &id001
+    - DDI0424D r1p2 product target
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id001
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_AMBA_AXI3_APB3_COMPLIANCE
+  source_requirement_id: REQ_PL330_AMBA_AXI3_APB3_COMPLIANCE
+  status: draft
+  normalized_text: The IP shall comply with AMBA AXI3 on the DMA master interface and AMBA APB3 on the programming interfaces.
+  pattern:
+    trigger: AMBA AXI3/APB3 compliance behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined AMBA AXI3/APB3 compliance behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_AMBA_AXI3_APB3_COMPLIANCE
+    controlled_variables: &id002
+    - AMBA AXI3/APB3 compliance
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id002
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE
+  source_requirement_id: REQ_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE
+  status: draft
+  normalized_text: The IP shall execute a compact variable-length DMA instruction stream to define transfer behavior instead
+    of relying on fixed linked-list descriptors.
+  pattern:
+    trigger: Instruction-programmed DMA engine behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Instruction-programmed DMA engine behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_PROGRAMMED_DMA_ENGINE
+    controlled_variables: &id003
+    - Instruction-programmed DMA engine
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id003
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_TRANSFER_CLASSES
+  source_requirement_id: REQ_PL330_TRANSFER_CLASSES
+  status: draft
+  normalized_text: The IP shall support memory-to-memory, memory-to-peripheral, peripheral-to-memory, and scatter-gather style
+    DMA programs.
+  pattern:
+    trigger: DMA transfer classes behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMA transfer classes behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_TRANSFER_CLASSES
+    controlled_variables: &id004
+    - DMA transfer classes
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id004
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_TRUSTZONE_MODEL
+  source_requirement_id: REQ_PL330_TRUSTZONE_MODEL
+  status: draft
+  normalized_text: The IP shall implement secure and non-secure APB access views and programmable security state for DMA channels
+    and event/peripheral resources as specified by the TRM.
+  pattern:
+    trigger: TrustZone-aware operation behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined TrustZone-aware operation behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_TRUSTZONE_MODEL
+    controlled_variables: &id005
+    - TrustZone-aware operation
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id005
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_CONFIGURABLE_RTL_OPTIONS
+  source_requirement_id: REQ_PL330_CONFIGURABLE_RTL_OPTIONS
+  status: draft
+  normalized_text: The IP shall expose configuration parameters for AXI data width, active read/write transactions, DMA channel
+    count, MFIFO depth, instruction cache geometry, instruction queues, peripheral request interfaces, request acceptance
+    capability, and interrupt output count.
+  pattern:
+    trigger: Configurable RTL options behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Configurable RTL options behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_CONFIGURABLE_RTL_OPTIONS
+    controlled_variables: &id006
+    - Configurable RTL options
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id006
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_EXTERNAL_INTERFACES
+  source_requirement_id: REQ_PL330_EXTERNAL_INTERFACES
+  status: draft
+  normalized_text: The IP shall provide the TRM-defined AXI master, secure APB slave, non-secure APB slave, peripheral request,
+    interrupt/event, reset initialization, clock/reset, and tie-off interfaces.
+  pattern:
+    trigger: External interface families behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined External interface families behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_EXTERNAL_INTERFACES
+    controlled_variables: &id007
+    - External interface families
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id007
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_TEST_FEATURES
+  source_requirement_id: REQ_PL330_TEST_FEATURES
+  status: draft
+  normalized_text: The IP shall preserve TRM-described test and product-identification observability needed by system firmware
+    and verification.
+  pattern:
+    trigger: TRM test features behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined TRM test features behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_TEST_FEATURES
+    controlled_variables: &id008
+    - TRM test features
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id008
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_DMAC_BLOCK_OVERVIEW
+  source_requirement_id: REQ_PL330_DMAC_BLOCK_OVERVIEW
+  status: draft
+  normalized_text: The IP shall implement the manager, channel, instruction fetch/decode, MFIFO/data path, bus interface,
+    interrupt/event, peripheral request, security, and debug/control responsibilities described in the functional overview.
+  pattern:
+    trigger: DMAC block behavior behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAC block behavior behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_DMAC_BLOCK_OVERVIEW
+    controlled_variables: &id009
+    - DMAC block behavior
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id009
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_APB_SECURE_NONSECURE_ACCESS
+  source_requirement_id: REQ_PL330_APB_SECURE_NONSECURE_ACCESS
+  status: draft
+  normalized_text: The APB register interfaces shall apply the TRM secure and non-secure visibility rules, including RAZ behavior
+    where the non-secure view is not permitted to observe secure state.
+  pattern:
+    trigger: Secure and non-secure APB access behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Secure and non-secure APB access behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_APB_SECURE_NONSECURE_ACCESS
+    controlled_variables: &id010
+    - Secure and non-secure APB access
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id010
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_AXI_MASTER_TRANSFER_CONTROL
+  source_requirement_id: REQ_PL330_AXI_MASTER_TRANSFER_CONTROL
+  status: draft
+  normalized_text: The AXI master interface shall issue instruction fetches and data transfers with TRM-defined address, burst,
+    size, cache, protection, ID, response, and ordering behavior.
+  pattern:
+    trigger: AXI master transfer control behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined AXI master transfer control behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_AXI_MASTER_TRANSFER_CONTROL
+    controlled_variables: &id011
+    - AXI master transfer control
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id011
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_PERIPHERAL_REQUEST_INTERFACES
+  source_requirement_id: REQ_PL330_PERIPHERAL_REQUEST_INTERFACES
+  status: draft
+  normalized_text: Configured peripheral request interfaces shall implement request, acknowledge, flush, valid/ready, request-type,
+    and last-transfer behavior as defined by the TRM.
+  pattern:
+    trigger: Peripheral request interfaces behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Peripheral request interfaces behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_PERIPHERAL_REQUEST_INTERFACES
+    controlled_variables: &id012
+    - Peripheral request interfaces
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id012
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INTERRUPT_INTERFACE
+  source_requirement_id: REQ_PL330_INTERRUPT_INTERFACE
+  status: draft
+  normalized_text: Interrupt outputs shall assert and clear according to DMASEV, INTEN, INT_EVENT_RIS, INTMIS, INTCLR, abort,
+    and security-state rules.
+  pattern:
+    trigger: Interrupt outputs behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Interrupt outputs behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INTERRUPT_INTERFACE
+    controlled_variables: &id013
+    - Interrupt outputs
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id013
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_RESET_INITIALIZATION_INTERFACE
+  source_requirement_id: REQ_PL330_RESET_INITIALIZATION_INTERFACE
+  status: draft
+  normalized_text: On reset exit the IP shall use boot_from_pc, boot_addr, boot_manager_ns, boot_irq_ns, and boot_periph_ns
+    tie-offs to determine manager start behavior and resource security states.
+  pattern:
+    trigger: Reset initialization behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Reset initialization behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_RESET_INITIALIZATION_INTERFACE
+    controlled_variables: &id014
+    - Reset initialization
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id014
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_MANAGER_CHANNEL_STATES
+  source_requirement_id: REQ_PL330_MANAGER_CHANNEL_STATES
+  status: draft
+  normalized_text: Manager and DMA channel threads shall enter, report, and transition among the TRM operating states including
+    stopped, executing, cache miss, updating PC, waiting states, barrier, killing, completing, and faulting states.
+  pattern:
+    trigger: Manager and channel operating states behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Manager and channel operating states behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_MANAGER_CHANNEL_STATES
+    controlled_variables: &id015
+    - Manager and channel operating states
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id015
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INITIALIZATION_SEQUENCE
+  source_requirement_id: REQ_PL330_INITIALIZATION_SEQUENCE
+  status: draft
+  normalized_text: Software-visible initialization shall support setting manager security, first instruction location, interrupt
+    security, and peripheral security using the TRM-defined tie-offs and APB/debug flow.
+  pattern:
+    trigger: Initialization sequence behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Initialization sequence behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INITIALIZATION_SEQUENCE
+    controlled_variables: &id016
+    - Initialization sequence
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id016
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_APB_DEBUG_INSTRUCTION_ISSUE
+  source_requirement_id: REQ_PL330_APB_DEBUG_INSTRUCTION_ISSUE
+  status: draft
+  normalized_text: The APB debug registers shall allow firmware to issue TRM-defined instructions to the manager or channel
+    threads only when debug status and security rules permit.
+  pattern:
+    trigger: APB debug instruction issue behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined APB debug instruction issue behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_APB_DEBUG_INSTRUCTION_ISSUE
+    controlled_variables: &id017
+    - APB debug instruction issue
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id017
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_PERIPHERAL_CHANNEL_MAPPING
+  source_requirement_id: REQ_PL330_PERIPHERAL_CHANNEL_MAPPING
+  status: draft
+  normalized_text: Peripheral request servicing shall map requests to DMA channels according to the executing DMAWFP/DMALDP/DMASTP/DMAFLUSHP
+    instruction context and TRM security checks.
+  pattern:
+    trigger: Peripheral-to-channel mapping behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Peripheral-to-channel mapping behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_PERIPHERAL_CHANNEL_MAPPING
+    controlled_variables: &id018
+    - Peripheral-to-channel mapping
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id018
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_PERIPHERAL_HANDSHAKE_RULES
+  source_requirement_id: REQ_PL330_PERIPHERAL_HANDSHAKE_RULES
+  status: draft
+  normalized_text: The peripheral valid/ready handshakes shall obey the TRM request/acknowledge rules for single, burst, and
+    flush transfers.
+  pattern:
+    trigger: Peripheral handshake rules behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Peripheral handshake rules behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_PERIPHERAL_HANDSHAKE_RULES
+    controlled_variables: &id019
+    - Peripheral handshake rules
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id019
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REQUEST_ACCEPTANCE_CAPABILITY
+  source_requirement_id: REQ_PL330_REQUEST_ACCEPTANCE_CAPABILITY
+  status: draft
+  normalized_text: Each peripheral request interface shall observe the configured request acceptance capability and backpressure
+    behavior.
+  pattern:
+    trigger: Request acceptance capability behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Request acceptance capability behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REQUEST_ACCEPTANCE_CAPABILITY
+    controlled_variables: &id020
+    - Request acceptance capability
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id020
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_PERIPHERAL_LENGTH_MANAGEMENT
+  source_requirement_id: REQ_PL330_PERIPHERAL_LENGTH_MANAGEMENT
+  status: draft
+  normalized_text: For peripheral length management, the IP shall respond to single/burst requests and drlast indication according
+    to the TRM loop and acknowledgement behavior.
+  pattern:
+    trigger: Peripheral length management behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Peripheral length management behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_PERIPHERAL_LENGTH_MANAGEMENT
+    controlled_variables: &id021
+    - Peripheral length management
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id021
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_DMAC_LENGTH_MANAGEMENT
+  source_requirement_id: REQ_PL330_DMAC_LENGTH_MANAGEMENT
+  status: draft
+  normalized_text: For DMAC length management, the IP shall use DMA program structure and request handshakes to complete the
+    programmed transfer length and flush as required.
+  pattern:
+    trigger: DMAC length management behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAC length management behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_DMAC_LENGTH_MANAGEMENT
+    controlled_variables: &id022
+    - DMAC length management
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id022
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_EVENT_RESTART
+  source_requirement_id: REQ_PL330_EVENT_RESTART
+  status: draft
+  normalized_text: DMASEV and DMAWFE shall set, observe, clear, and consume events so waiting manager/channel threads restart
+    exactly as defined by the TRM.
+  pattern:
+    trigger: Events restart waiting channels behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Events restart waiting channels behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_EVENT_RESTART
+    controlled_variables: &id023
+    - Events restart waiting channels
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id023
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INTERRUPT_EVENT_SELECTION
+  source_requirement_id: REQ_PL330_INTERRUPT_EVENT_SELECTION
+  status: draft
+  normalized_text: INTEN shall select whether DMASEV produces an internal event or an irq output for each event-interrupt
+    resource.
+  pattern:
+    trigger: Event versus interrupt selection behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Event versus interrupt selection behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INTERRUPT_EVENT_SELECTION
+    controlled_variables: &id024
+    - Event versus interrupt selection
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id024
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_ABORT_TYPES_SOURCES
+  source_requirement_id: REQ_PL330_ABORT_TYPES_SOURCES
+  status: draft
+  normalized_text: The IP shall classify and report manager/channel aborts from instruction fetch, data response, undefined
+    instruction, invalid operand, security violation, MFIFO/resource, watchdog, and debug causes as specified.
+  pattern:
+    trigger: Abort types and sources behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Abort types and sources behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_ABORT_TYPES_SOURCES
+    controlled_variables: &id025
+    - Abort types and sources
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id025
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_WATCHDOG_ABORT
+  source_requirement_id: REQ_PL330_WATCHDOG_ABORT
+  status: draft
+  normalized_text: The watchdog mechanism shall detect TRM-defined lockup/resource starvation conditions and move affected
+    threads into the proper faulting state with visible fault status.
+  pattern:
+    trigger: Watchdog abort behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Watchdog abort behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_WATCHDOG_ABORT
+    controlled_variables: &id026
+    - Watchdog abort
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id026
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_ABORT_HANDLING
+  source_requirement_id: REQ_PL330_ABORT_HANDLING
+  status: draft
+  normalized_text: Abort handling shall complete or drain TRM-required outstanding activity, invalidate relevant cache state,
+    update fault status/type registers, and drive irq_abort according to thread states.
+  pattern:
+    trigger: Abort handling behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Abort handling behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_ABORT_HANDLING
+    controlled_variables: &id027
+    - Abort handling
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id027
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_MANAGER_SECURITY_USAGE
+  source_requirement_id: REQ_PL330_MANAGER_SECURITY_USAGE
+  status: draft
+  normalized_text: Manager-thread secure and non-secure execution shall restrict access to secure event, interrupt, peripheral,
+    and channel creation operations as specified.
+  pattern:
+    trigger: Manager security usage behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Manager security usage behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_MANAGER_SECURITY_USAGE
+    controlled_variables: &id028
+    - Manager security usage
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id028
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_CHANNEL_SECURITY_USAGE
+  source_requirement_id: REQ_PL330_CHANNEL_SECURITY_USAGE
+  status: draft
+  normalized_text: DMA channel secure and non-secure execution shall restrict secure data accesses, peripheral operations,
+    and event/interrupt operations as specified.
+  pattern:
+    trigger: Channel security usage behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Channel security usage behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_CHANNEL_SECURITY_USAGE
+    controlled_variables: &id029
+    - Channel security usage
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id029
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_CHANNEL_ARBITRATION_PRIORITY
+  source_requirement_id: REQ_PL330_CHANNEL_ARBITRATION_PRIORITY
+  status: draft
+  normalized_text: Concurrent channel execution shall follow the TRM arbitration and prioritization constraints for shared
+    instruction/data resources.
+  pattern:
+    trigger: Channel arbitration and priority behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Channel arbitration and priority behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_CHANNEL_ARBITRATION_PRIORITY
+    controlled_variables: &id030
+    - Channel arbitration and priority
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id030
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_CACHE_LATENCY
+  source_requirement_id: REQ_PL330_INSTRUCTION_CACHE_LATENCY
+  status: draft
+  normalized_text: Instruction fetch and cache miss behavior shall respect TRM latency/visibility constraints and state reporting.
+  pattern:
+    trigger: Instruction cache latency behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Instruction cache latency behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_CACHE_LATENCY
+    controlled_variables: &id031
+    - Instruction cache latency
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id031
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_AXI_TRANSFER_SIZE_LIMITS
+  source_requirement_id: REQ_PL330_AXI_TRANSFER_SIZE_LIMITS
+  status: draft
+  normalized_text: AXI data transfers shall obey TRM sizing limits, configured data width, burst size encodings, and MFIFO
+    byte-lane behavior.
+  pattern:
+    trigger: AXI data transfer sizing behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined AXI data transfer sizing behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_AXI_TRANSFER_SIZE_LIMITS
+    controlled_variables: &id032
+    - AXI data transfer sizing
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id032
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_AXI_4K_BOUNDARY
+  source_requirement_id: REQ_PL330_AXI_4K_BOUNDARY
+  status: draft
+  normalized_text: AXI bursts shall not cross 4KB boundaries and shall split or sequence transfers according to the TRM constraints.
+  pattern:
+    trigger: AXI 4KB boundary rule behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined AXI 4KB boundary rule behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_AXI_4K_BOUNDARY
+    controlled_variables: &id033
+    - AXI 4KB boundary rule
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id033
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_AXI_BURST_TYPES
+  source_requirement_id: REQ_PL330_AXI_BURST_TYPES
+  status: draft
+  normalized_text: The AXI master shall generate only TRM-supported burst types and shall not generate locked, exclusive,
+    or WRAP accesses.
+  pattern:
+    trigger: AXI burst type support behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined AXI burst type support behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_AXI_BURST_TYPES
+    controlled_variables: &id034
+    - AXI burst type support
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id034
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_AXI_WRITE_ADDRESS_DATA_ORDER
+  source_requirement_id: REQ_PL330_AXI_WRITE_ADDRESS_DATA_ORDER
+  status: draft
+  normalized_text: AXI write address and data channels shall follow TRM constraints, including write address behavior and
+    write data interleaving limitations.
+  pattern:
+    trigger: AXI write address/data behavior behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined AXI write address/data behavior behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_AXI_WRITE_ADDRESS_DATA_ORDER
+    controlled_variables: &id035
+    - AXI write address/data behavior
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id035
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_FIXED_UNALIGNED_RESTRICTIONS
+  source_requirement_id: REQ_PL330_FIXED_UNALIGNED_RESTRICTIONS
+  status: draft
+  normalized_text: Programs using fixed and unaligned transfers shall obey the TRM restrictions and produce the defined fault
+    or data behavior when violated.
+  pattern:
+    trigger: Fixed unaligned burst restrictions behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Fixed unaligned burst restrictions behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_FIXED_UNALIGNED_RESTRICTIONS
+    controlled_variables: &id036
+    - Fixed unaligned burst restrictions
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id036
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_ENDIAN_SWAP_RESTRICTIONS
+  source_requirement_id: REQ_PL330_ENDIAN_SWAP_RESTRICTIONS
+  status: draft
+  normalized_text: Endian swap size settings shall obey the TRM restrictions and transform data only for supported natural
+    widths.
+  pattern:
+    trigger: Endian swap restrictions behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Endian swap restrictions behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_ENDIAN_SWAP_RESTRICTIONS
+    controlled_variables: &id037
+    - Endian swap restrictions
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id037
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_MID_CYCLE_REGISTER_UPDATE
+  source_requirement_id: REQ_PL330_MID_CYCLE_REGISTER_UPDATE
+  status: draft
+  normalized_text: DMAMOV updates to SARn, DARn, or CCRn during a DMA cycle shall preserve, drain, discard, or continue data
+    exactly as the TRM describes for changed fields.
+  pattern:
+    trigger: Mid-cycle register update behavior behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Mid-cycle register update behavior behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_MID_CYCLE_REGISTER_UPDATE
+    controlled_variables: &id038
+    - Mid-cycle register update behavior
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id038
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_MFIFO_RESOURCE_SHARING
+  source_requirement_id: REQ_PL330_MFIFO_RESOURCE_SHARING
+  status: draft
+  normalized_text: The MFIFO and load-lock mechanism shall prevent illegal shared-resource use across channels and report
+    watchdog/resource failures for overcommit conditions.
+  pattern:
+    trigger: MFIFO resource sharing behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined MFIFO resource sharing behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_MFIFO_RESOURCE_SHARING
+    controlled_variables: &id039
+    - MFIFO resource sharing
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id039
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_PROGRAMMER_MODEL_GENERAL
+  source_requirement_id: REQ_PL330_PROGRAMMER_MODEL_GENERAL
+  status: draft
+  normalized_text: The APB programmer model shall implement a 4KB register map, fixed offsets, reserved/unused-location restrictions,
+    undefined-bit handling, and reset defaults as stated by the TRM.
+  pattern:
+    trigger: Programmer model general rules behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Programmer model general rules behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_PROGRAMMER_MODEL_GENERAL
+    controlled_variables: &id040
+    - Programmer model general rules
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id040
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_MAP_SECTIONS
+  source_requirement_id: REQ_PL330_REGISTER_MAP_SECTIONS
+  status: draft
+  normalized_text: The register map shall partition control, channel status, AXI/loop status, debug, configuration, and identification
+    registers at the TRM-defined offsets.
+  pattern:
+    trigger: Register map sections behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Register map sections behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_MAP_SECTIONS
+    controlled_variables: &id041
+    - Register map sections
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id041
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_MFIFO_ALIGNED_TRANSFERS
+  source_requirement_id: REQ_PL330_MFIFO_ALIGNED_TRANSFERS
+  status: draft
+  normalized_text: The data path shall support the aligned MFIFO transfer patterns described by the TRM examples for simple
+    and asymmetric aligned programs.
+  pattern:
+    trigger: MFIFO aligned transfer examples behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined MFIFO aligned transfer examples behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_MFIFO_ALIGNED_TRANSFERS
+    controlled_variables: &id042
+    - MFIFO aligned transfer examples
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id042
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_MFIFO_UNALIGNED_TRANSFERS
+  source_requirement_id: REQ_PL330_MFIFO_UNALIGNED_TRANSFERS
+  status: draft
+  normalized_text: The data path shall support the unaligned MFIFO transfer patterns described by the TRM examples, including
+    source/destination alignment and excess initial load cases.
+  pattern:
+    trigger: MFIFO unaligned transfer examples behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined MFIFO unaligned transfer examples behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_MFIFO_UNALIGNED_TRANSFERS
+    controlled_variables: &id043
+    - MFIFO unaligned transfer examples
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id043
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_MFIFO_FIXED_TRANSFERS
+  source_requirement_id: REQ_PL330_MFIFO_FIXED_TRANSFERS
+  status: draft
+  normalized_text: The data path shall support the fixed-destination MFIFO transfer pattern with aligned address handling
+    as described by the TRM.
+  pattern:
+    trigger: MFIFO fixed destination examples behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined MFIFO fixed destination examples behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_MFIFO_FIXED_TRANSFERS
+    controlled_variables: &id044
+    - MFIFO fixed destination examples
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id044
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER
+  status: draft
+  normalized_text: The programmer-visible DMA Manager Status Register shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.1.
+  pattern:
+    trigger: DMA Manager Status Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMA Manager Status Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_DMA_MANAGER_STATUS_REGISTER
+    controlled_variables: &id045
+    - DMA Manager Status Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id045
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER
+  status: draft
+  normalized_text: The programmer-visible DMA Program Counter Register shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.2.
+  pattern:
+    trigger: DMA Program Counter Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMA Program Counter Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_DMA_PROGRAM_COUNTER_REGISTER
+    controlled_variables: &id046
+    - DMA Program Counter Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id046
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Interrupt Enable Register shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.3.
+  pattern:
+    trigger: Interrupt Enable Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Interrupt Enable Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_INTERRUPT_ENABLE_REGISTER
+    controlled_variables: &id047
+    - Interrupt Enable Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id047
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Event-Interrupt Raw Status Register shall implement the purpose, access permissions,
+    reset behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D
+    section 3.3.4.
+  pattern:
+    trigger: Event-Interrupt Raw Status Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Event-Interrupt Raw Status Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_EVENT_INTERRUPT_RAW_STATUS_REGISTER
+    controlled_variables: &id048
+    - Event-Interrupt Raw Status Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id048
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_INTERRUPT_STATUS_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_INTERRUPT_STATUS_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Interrupt Status Register shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.5.
+  pattern:
+    trigger: Interrupt Status Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Interrupt Status Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_INTERRUPT_STATUS_REGISTER
+    controlled_variables: &id049
+    - Interrupt Status Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id049
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Interrupt Clear Register shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.6.
+  pattern:
+    trigger: Interrupt Clear Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Interrupt Clear Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_INTERRUPT_CLEAR_REGISTER
+    controlled_variables: &id050
+    - Interrupt Clear Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id050
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Fault Status DMA Manager Register shall implement the purpose, access permissions,
+    reset behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D
+    section 3.3.7.
+  pattern:
+    trigger: Fault Status DMA Manager Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Fault Status DMA Manager Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_FAULT_STATUS_DMA_MANAGER_REGISTER
+    controlled_variables: &id051
+    - Fault Status DMA Manager Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id051
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Fault Status DMA Channel Register shall implement the purpose, access permissions,
+    reset behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D
+    section 3.3.8.
+  pattern:
+    trigger: Fault Status DMA Channel Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Fault Status DMA Channel Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_FAULT_STATUS_DMA_CHANNEL_REGISTER
+    controlled_variables: &id052
+    - Fault Status DMA Channel Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id052
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Fault Type DMA Manager Register shall implement the purpose, access permissions,
+    reset behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D
+    section 3.3.9.
+  pattern:
+    trigger: Fault Type DMA Manager Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Fault Type DMA Manager Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_FAULT_TYPE_DMA_MANAGER_REGISTER
+    controlled_variables: &id053
+    - Fault Type DMA Manager Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id053
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS
+  source_requirement_id: REQ_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS
+  status: draft
+  normalized_text: The programmer-visible Fault Type DMA Channel Registers shall implement the purpose, access permissions,
+    reset behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D
+    section 3.3.10.
+  pattern:
+    trigger: Fault Type DMA Channel Registers behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Fault Type DMA Channel Registers behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_FAULT_TYPE_DMA_CHANNEL_REGISTERS
+    controlled_variables: &id054
+    - Fault Type DMA Channel Registers
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id054
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_CHANNEL_STATUS_REGISTERS
+  source_requirement_id: REQ_PL330_REGISTER_CHANNEL_STATUS_REGISTERS
+  status: draft
+  normalized_text: The programmer-visible Channel Status Registers shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.11.
+  pattern:
+    trigger: Channel Status Registers behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Channel Status Registers behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_CHANNEL_STATUS_REGISTERS
+    controlled_variables: &id055
+    - Channel Status Registers
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id055
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS
+  source_requirement_id: REQ_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS
+  status: draft
+  normalized_text: The programmer-visible Channel Program Counter Registers shall implement the purpose, access permissions,
+    reset behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D
+    section 3.3.12.
+  pattern:
+    trigger: Channel Program Counter Registers behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Channel Program Counter Registers behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_CHANNEL_PROGRAM_COUNTER_REGISTERS
+    controlled_variables: &id056
+    - Channel Program Counter Registers
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id056
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS
+  source_requirement_id: REQ_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS
+  status: draft
+  normalized_text: The programmer-visible Source Address Registers shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.13.
+  pattern:
+    trigger: Source Address Registers behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Source Address Registers behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_SOURCE_ADDRESS_REGISTERS
+    controlled_variables: &id057
+    - Source Address Registers
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id057
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS
+  source_requirement_id: REQ_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS
+  status: draft
+  normalized_text: The programmer-visible Destination Address Registers shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.14.
+  pattern:
+    trigger: Destination Address Registers behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Destination Address Registers behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_DESTINATION_ADDRESS_REGISTERS
+    controlled_variables: &id058
+    - Destination Address Registers
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id058
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS
+  source_requirement_id: REQ_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS
+  status: draft
+  normalized_text: The programmer-visible Channel Control Registers shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.15.
+  pattern:
+    trigger: Channel Control Registers behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Channel Control Registers behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_CHANNEL_CONTROL_REGISTERS
+    controlled_variables: &id059
+    - Channel Control Registers
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id059
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS
+  source_requirement_id: REQ_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS
+  status: draft
+  normalized_text: The programmer-visible Loop Counter 0 Registers shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.16.
+  pattern:
+    trigger: Loop Counter 0 Registers behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Loop Counter 0 Registers behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_LOOP_COUNTER_0_REGISTERS
+    controlled_variables: &id060
+    - Loop Counter 0 Registers
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id060
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS
+  source_requirement_id: REQ_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS
+  status: draft
+  normalized_text: The programmer-visible Loop Counter 1 Registers shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.17.
+  pattern:
+    trigger: Loop Counter 1 Registers behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Loop Counter 1 Registers behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_LOOP_COUNTER_1_REGISTERS
+    controlled_variables: &id061
+    - Loop Counter 1 Registers
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id061
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_DEBUG_STATUS_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_DEBUG_STATUS_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Debug Status Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.18.
+  pattern:
+    trigger: Debug Status Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Debug Status Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_DEBUG_STATUS_REGISTER
+    controlled_variables: &id062
+    - Debug Status Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id062
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_DEBUG_COMMAND_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_DEBUG_COMMAND_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Debug Command Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.19.
+  pattern:
+    trigger: Debug Command Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Debug Command Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_DEBUG_COMMAND_REGISTER
+    controlled_variables: &id063
+    - Debug Command Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id063
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Debug Instruction-0 Register shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.20.
+  pattern:
+    trigger: Debug Instruction-0 Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Debug Instruction-0 Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_DEBUG_INSTRUCTION_0_REGISTER
+    controlled_variables: &id064
+    - Debug Instruction-0 Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id064
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Debug Instruction-1 Register shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.21.
+  pattern:
+    trigger: Debug Instruction-1 Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Debug Instruction-1 Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_DEBUG_INSTRUCTION_1_REGISTER
+    controlled_variables: &id065
+    - Debug Instruction-1 Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id065
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_DMA_CONFIGURATION_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_DMA_CONFIGURATION_REGISTER
+  status: draft
+  normalized_text: The programmer-visible DMA Configuration Register shall implement the purpose, access permissions, reset
+    behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section
+    3.3.27.
+  pattern:
+    trigger: DMA Configuration Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMA Configuration Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_DMA_CONFIGURATION_REGISTER
+    controlled_variables: &id066
+    - DMA Configuration Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id066
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_WATCHDOG_REGISTER
+  source_requirement_id: REQ_PL330_REGISTER_WATCHDOG_REGISTER
+  status: draft
+  normalized_text: The programmer-visible Watchdog Register shall implement the purpose, access permissions, reset behavior,
+    address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D section 3.3.28.
+  pattern:
+    trigger: Watchdog Register behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Watchdog Register behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_WATCHDOG_REGISTER
+    controlled_variables: &id067
+    - Watchdog Register
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id067
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS
+  source_requirement_id: REQ_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS
+  status: draft
+  normalized_text: The programmer-visible Peripheral Identification Registers shall implement the purpose, access permissions,
+    reset behavior, address mapping, bit assignments, reserved/undefined-bit behavior, and side effects specified by DDI0424D
+    section 3.3.29.
+  pattern:
+    trigger: Peripheral Identification Registers behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined Peripheral Identification Registers behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_REGISTER_PERIPHERAL_IDENTIFICATION_REGISTERS
+    controlled_variables: &id068
+    - Peripheral Identification Registers
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id068
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMAADDH
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMAADDH
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMAADDH as specified by DDI0424D section 4.3.1.
+  pattern:
+    trigger: DMAADDH behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAADDH behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMAADDH
+    controlled_variables: &id069
+    - DMAADDH
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id069
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMAADNH
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMAADNH
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMAADNH as specified by DDI0424D section 4.3.2.
+  pattern:
+    trigger: DMAADNH behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAADNH behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMAADNH
+    controlled_variables: &id070
+    - DMAADNH
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id070
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMAEND
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMAEND
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMAEND as specified by DDI0424D section 4.3.3.
+  pattern:
+    trigger: DMAEND behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAEND behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMAEND
+    controlled_variables: &id071
+    - DMAEND
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id071
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMAFLUSHP
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMAFLUSHP
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMAFLUSHP as specified by DDI0424D section 4.3.4.
+  pattern:
+    trigger: DMAFLUSHP behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAFLUSHP behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMAFLUSHP
+    controlled_variables: &id072
+    - DMAFLUSHP
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id072
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMAGO
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMAGO
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMAGO as specified by DDI0424D section 4.3.5.
+  pattern:
+    trigger: DMAGO behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAGO behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMAGO
+    controlled_variables: &id073
+    - DMAGO
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id073
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMAKILL
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMAKILL
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMAKILL as specified by DDI0424D section 4.3.6.
+  pattern:
+    trigger: DMAKILL behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAKILL behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMAKILL
+    controlled_variables: &id074
+    - DMAKILL
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id074
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMALD_S_B
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMALD_S_B
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMALD[S|B] as specified by DDI0424D section 4.3.7.
+  pattern:
+    trigger: DMALD[S|B] behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMALD[S|B] behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMALD_S_B
+    controlled_variables: &id075
+    - DMALD[S|B]
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id075
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMALDP_S_B
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMALDP_S_B
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMALDP<S|B> as specified by DDI0424D section 4.3.8.
+  pattern:
+    trigger: DMALDP<S|B> behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMALDP<S|B> behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMALDP_S_B
+    controlled_variables: &id076
+    - DMALDP<S|B>
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id076
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMALP
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMALP
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMALP as specified by DDI0424D section 4.3.9.
+  pattern:
+    trigger: DMALP behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMALP behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMALP
+    controlled_variables: &id077
+    - DMALP
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id077
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMALPEND_S_B
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMALPEND_S_B
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMALPEND[S|B] as specified by DDI0424D section 4.3.10.
+  pattern:
+    trigger: DMALPEND[S|B] behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMALPEND[S|B] behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMALPEND_S_B
+    controlled_variables: &id078
+    - DMALPEND[S|B]
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id078
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMALPFE
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMALPFE
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMALPFE as specified by DDI0424D section 4.3.11.
+  pattern:
+    trigger: DMALPFE behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMALPFE behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMALPFE
+    controlled_variables: &id079
+    - DMALPFE
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id079
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMAMOV
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMAMOV
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMAMOV as specified by DDI0424D section 4.3.12.
+  pattern:
+    trigger: DMAMOV behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAMOV behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMAMOV
+    controlled_variables: &id080
+    - DMAMOV
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id080
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMANOP
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMANOP
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMANOP as specified by DDI0424D section 4.3.13.
+  pattern:
+    trigger: DMANOP behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMANOP behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMANOP
+    controlled_variables: &id081
+    - DMANOP
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id081
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMARMB
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMARMB
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMARMB as specified by DDI0424D section 4.3.14.
+  pattern:
+    trigger: DMARMB behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMARMB behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMARMB
+    controlled_variables: &id082
+    - DMARMB
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id082
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMASEV
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMASEV
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMASEV as specified by DDI0424D section 4.3.15.
+  pattern:
+    trigger: DMASEV behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMASEV behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMASEV
+    controlled_variables: &id083
+    - DMASEV
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id083
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMAST_S_B
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMAST_S_B
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMAST[S|B] as specified by DDI0424D section 4.3.16.
+  pattern:
+    trigger: DMAST[S|B] behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAST[S|B] behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMAST_S_B
+    controlled_variables: &id084
+    - DMAST[S|B]
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id084
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMASTP_S_B
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMASTP_S_B
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMASTP<S|B> as specified by DDI0424D section 4.3.17.
+  pattern:
+    trigger: DMASTP<S|B> behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMASTP<S|B> behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMASTP_S_B
+    controlled_variables: &id085
+    - DMASTP<S|B>
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id085
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMASTZ
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMASTZ
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMASTZ as specified by DDI0424D section 4.3.18.
+  pattern:
+    trigger: DMASTZ behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMASTZ behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMASTZ
+    controlled_variables: &id086
+    - DMASTZ
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id086
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMAWFE
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMAWFE
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMAWFE as specified by DDI0424D section 4.3.19.
+  pattern:
+    trigger: DMAWFE behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAWFE behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMAWFE
+    controlled_variables: &id087
+    - DMAWFE
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id087
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMAWFP
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMAWFP
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMAWFP as specified by DDI0424D section 4.3.20.
+  pattern:
+    trigger: DMAWFP behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAWFP behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMAWFP
+    controlled_variables: &id088
+    - DMAWFP
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id088
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_INSTRUCTION_DMAWMB
+  source_requirement_id: REQ_PL330_INSTRUCTION_DMAWMB
+  status: draft
+  normalized_text: The instruction decoder and executor shall implement the syntax, legal thread usage, operand encoding,
+    state updates, fault behavior, and side effects of DMAWMB as specified by DDI0424D section 4.3.21.
+  pattern:
+    trigger: DMAWMB behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAWMB behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_INSTRUCTION_DMAWMB
+    controlled_variables: &id089
+    - DMAWMB
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id089
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_ASSEMBLER_DIRECTIVE_DCD
+  source_requirement_id: REQ_PL330_ASSEMBLER_DIRECTIVE_DCD
+  status: draft
+  normalized_text: The assembler/program generation support model shall interpret DCD directive syntax and defaults consistently
+    with DDI0424D section 4.4.1.
+  pattern:
+    trigger: DCD behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DCD behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_ASSEMBLER_DIRECTIVE_DCD
+    controlled_variables: &id090
+    - DCD
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id090
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_ASSEMBLER_DIRECTIVE_DCB
+  source_requirement_id: REQ_PL330_ASSEMBLER_DIRECTIVE_DCB
+  status: draft
+  normalized_text: The assembler/program generation support model shall interpret DCB directive syntax and defaults consistently
+    with DDI0424D section 4.4.2.
+  pattern:
+    trigger: DCB behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DCB behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_ASSEMBLER_DIRECTIVE_DCB
+    controlled_variables: &id091
+    - DCB
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id091
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_ASSEMBLER_DIRECTIVE_DMALP
+  source_requirement_id: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALP
+  status: draft
+  normalized_text: The assembler/program generation support model shall interpret DMALP directive syntax and defaults consistently
+    with DDI0424D section 4.4.3.
+  pattern:
+    trigger: DMALP behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMALP behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_ASSEMBLER_DIRECTIVE_DMALP
+    controlled_variables: &id092
+    - DMALP
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id092
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_ASSEMBLER_DIRECTIVE_DMALPFE
+  source_requirement_id: REQ_PL330_ASSEMBLER_DIRECTIVE_DMALPFE
+  status: draft
+  normalized_text: The assembler/program generation support model shall interpret DMALPFE directive syntax and defaults consistently
+    with DDI0424D section 4.4.4.
+  pattern:
+    trigger: DMALPFE behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMALPFE behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_ASSEMBLER_DIRECTIVE_DMALPFE
+    controlled_variables: &id093
+    - DMALPFE
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id093
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR
+  source_requirement_id: REQ_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR
+  status: draft
+  normalized_text: The assembler/program generation support model shall interpret DMAMOV CCR directive syntax and defaults
+    consistently with DDI0424D section 4.4.5.
+  pattern:
+    trigger: DMAMOV CCR behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined DMAMOV CCR behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_ASSEMBLER_DIRECTIVE_DMAMOV_CCR
+    controlled_variables: &id094
+    - DMAMOV CCR
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id094
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS
+  source_requirement_id: REQ_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS
+  status: draft
+  normalized_text: The top-level interface shall expose and implement the TRM signal group A.6 with signals boot_addr[31:0],
+    boot_from_pc, boot_irq_ns[x:0]a, boot_manager_ns, boot_periph_ns[x:0]a, channel, corresponding, r0p0.
+  pattern:
+    trigger: A.6 Tie-off signals ..........................................................................................................
+      A-9 signals behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined A.6 Tie-off signals ..........................................................................................................
+      A-9 signals behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_SIGNAL_GROUP_A_6_A_6_TIE_OFF_SIGNALS_A_9_SIGNALS
+    controlled_variables: &id095
+    - boot_addr[31:0]
+    - boot_from_pc
+    - boot_irq_ns[x:0]a
+    - boot_manager_ns
+    - boot_periph_ns[x:0]a
+    - channel
+    - corresponding
+    - r0p0
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id095
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS
+  source_requirement_id: REQ_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS
+  status: draft
+  normalized_text: The top-level interface shall expose and implement the TRM signal group A.1 with signals aclk, aresetn,
+    pclken.
+  pattern:
+    trigger: A.1 Clocks and resets ....................................................................................................
+      A-2 signals behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined A.1 Clocks and resets ....................................................................................................
+      A-2 signals behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_SIGNAL_GROUP_A_1_A_1_CLOCKS_AND_RESETS_A_2_SIGNALS
+    controlled_variables: &id096
+    - aclk
+    - aresetn
+    - pclken
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id096
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_SIGNALS_SIGNALS
+  source_requirement_id: REQ_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_SIGNALS_SIGNALS
+  status: draft
+  normalized_text: The top-level interface shall expose and implement the TRM signal group A.2.1 with signals awaddr[31:0],
+    awburst[1:0], awcache[3:0], awid[ID_MSB:0]b, awlen[3:0], awprot[2:0], awready, awsize[2:0], awvalid.
+  pattern:
+    trigger: A.2.1 Write address, AXI-AW, channel signals signals behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined A.2.1 Write address, AXI-AW, channel signals signals behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_SIGNAL_GROUP_A_2_1_A_2_1_WRITE_ADDRESS_AXI_AW_CHANNEL_SIGNALS_SIGNALS
+    controlled_variables: &id097
+    - awaddr[31:0]
+    - awburst[1:0]
+    - awcache[3:0]
+    - awid[ID_MSB:0]b
+    - awlen[3:0]
+    - awprot[2:0]
+    - awready
+    - awsize[2:0]
+    - awvalid
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id097
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGNALS_SIGNALS
+  source_requirement_id: REQ_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGNALS_SIGNALS
+  status: draft
+  normalized_text: The top-level interface shall expose and implement the TRM signal group A.2.2 with signals wdata[DATA_MSB:0]b,
+    wid[ID_MSB:0]b, wlast, wready, wstrb[STRB_MSB:0]b, wvalid.
+  pattern:
+    trigger: A.2.2 Write data, AXI-W, channel signals signals behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined A.2.2 Write data, AXI-W, channel signals signals behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_SIGNAL_GROUP_A_2_2_A_2_2_WRITE_DATA_AXI_W_CHANNEL_SIGNALS_SIGNALS
+    controlled_variables: &id098
+    - wdata[DATA_MSB:0]b
+    - wid[ID_MSB:0]b
+    - wlast
+    - wready
+    - wstrb[STRB_MSB:0]b
+    - wvalid
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id098
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_SIGNALS_SIGNALS
+  source_requirement_id: REQ_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_SIGNALS_SIGNALS
+  status: draft
+  normalized_text: The top-level interface shall expose and implement the TRM signal group A.2.3 with signals bid[ID_MSB:0]b,
+    bready, bresp[1:0], bvalid.
+  pattern:
+    trigger: A.2.3 Write response, AXI-B, channel signals signals behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined A.2.3 Write response, AXI-B, channel signals signals behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_SIGNAL_GROUP_A_2_3_A_2_3_WRITE_RESPONSE_AXI_B_CHANNEL_SIGNALS_SIGNALS
+    controlled_variables: &id099
+    - bid[ID_MSB:0]b
+    - bready
+    - bresp[1:0]
+    - bvalid
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id099
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_SIGNALS_SIGNALS
+  source_requirement_id: REQ_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_SIGNALS_SIGNALS
+  status: draft
+  normalized_text: The top-level interface shall expose and implement the TRM signal group A.2.4 with signals araddr[31:0],
+    arburst[1:0], arcache[3:0], arid[ID_MSB:0]b, arlen[3:0], arprot[2:0], arready, arsize[2:0], arvalid.
+  pattern:
+    trigger: A.2.4 Read address, AXI-AR, channel signals signals behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined A.2.4 Read address, AXI-AR, channel signals signals behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_SIGNAL_GROUP_A_2_4_A_2_4_READ_ADDRESS_AXI_AR_CHANNEL_SIGNALS_SIGNALS
+    controlled_variables: &id100
+    - araddr[31:0]
+    - arburst[1:0]
+    - arcache[3:0]
+    - arid[ID_MSB:0]b
+    - arlen[3:0]
+    - arprot[2:0]
+    - arready
+    - arsize[2:0]
+    - arvalid
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id100
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNALS_SIGNALS
+  source_requirement_id: REQ_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNALS_SIGNALS
+  status: draft
+  normalized_text: The top-level interface shall expose and implement the TRM signal group A.2.5 with signals rdata[DATA_MSB:0]b,
+    rid[ID_MSB:0]b, rlast, rready, rresp[1:0], rvalid.
+  pattern:
+    trigger: A.2.5 Read data, AXI-R, channel signals signals behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined A.2.5 Read data, AXI-R, channel signals signals behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_SIGNAL_GROUP_A_2_5_A_2_5_READ_DATA_AXI_R_CHANNEL_SIGNALS_SIGNALS
+    controlled_variables: &id101
+    - rdata[DATA_MSB:0]b
+    - rid[ID_MSB:0]b
+    - rlast
+    - rready
+    - rresp[1:0]
+    - rvalid
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id101
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGNALS
+  source_requirement_id: REQ_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGNALS
+  status: draft
+  normalized_text: The top-level interface shall expose and implement the TRM signal group A.3.1 with signals paddr[31:0],
+    penable, prdata[31:0], pready, psel, pwdata[31:0], pwrite.
+  pattern:
+    trigger: A.3.1 Non-secure APB interface signals behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined A.3.1 Non-secure APB interface signals behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_SIGNAL_GROUP_A_3_1_A_3_1_NON_SECURE_APB_INTERFACE_SIGNALS
+    controlled_variables: &id102
+    - paddr[31:0]
+    - penable
+    - prdata[31:0]
+    - pready
+    - psel
+    - pwdata[31:0]
+    - pwrite
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id102
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS
+  source_requirement_id: REQ_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS
+  status: draft
+  normalized_text: The top-level interface shall expose and implement the TRM signal group A.3.2 with signals spaddr[31:0],
+    spenable, sprdata[31:0], spready, spsel, spwdata[31:0], spwrite.
+  pattern:
+    trigger: A.3.2 Secure APB interface signals behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined A.3.2 Secure APB interface signals behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_SIGNAL_GROUP_A_3_2_A_3_2_SECURE_APB_INTERFACE_SIGNALS
+    controlled_variables: &id103
+    - spaddr[31:0]
+    - spenable
+    - sprdata[31:0]
+    - spready
+    - spsel
+    - spwdata[31:0]
+    - spwrite
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id103
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_SIGNALS
+  source_requirement_id: REQ_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_SIGNALS
+  status: draft
+  normalized_text: The top-level interface shall expose and implement the TRM signal group A.4 with signals daready_<x>, datype_<x>[1:0],
+    davalid_<x>, drlast_<x>, drready_<x>, drtype_<x>[1:0], drvalid_<x>.
+  pattern:
+    trigger: A.4 Peripheral request interface .....................................................................................
+      A-7 signals behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined A.4 Peripheral request interface .....................................................................................
+      A-7 signals behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_SIGNAL_GROUP_A_4_A_4_PERIPHERAL_REQUEST_INTERFACE_A_7_SIGNALS
+    controlled_variables: &id104
+    - daready_<x>
+    - datype_<x>[1:0]
+    - davalid_<x>
+    - drlast_<x>
+    - drready_<x>
+    - drtype_<x>[1:0]
+    - drvalid_<x>
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id104
+  ambiguity:
+    missing_terms: []
+    open_questions: []
+- id: ATOM_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS
+  source_requirement_id: REQ_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS
+  status: draft
+  normalized_text: The top-level interface shall expose and implement the TRM signal group A.5 with signals irq[x:0]a, irq_abort.
+  pattern:
+    trigger: A.5 Interrupt signals .......................................................................................................
+      A-8 signals behavior is stimulated or observed
+    condition: TRM-defined preconditions for the referenced section hold
+    response: DUT exhibits TRM-defined A.5 Interrupt signals .......................................................................................................
+      A-8 signals behavior
+    timing: Per DDI0424D section timing/protocol rules; sharpen during contract projection
+    exception: TRM-defined reserved, fault, security, or configuration exceptions apply
+  boundary:
+    responsible_agent: dut
+    environment_agents:
+    - software
+    - axi_subordinate
+    - apb_master
+    - peripheral
+    - reset_controller
+  assumptions:
+    environment:
+    - Environment obeys AMBA AXI3/APB3 and legal TRM stimulus for the referenced requirement.
+    dut:
+    - DUT implements the configured DDI0424D DMA-330 r1p2 behavior.
+  phenomena:
+    monitored_variables:
+    - TRM stimulus for REQ_PL330_SIGNAL_GROUP_A_5_A_5_INTERRUPT_SIGNALS_A_8_SIGNALS
+    controlled_variables: &id105
+    - irq[x:0]a
+    - irq_abort
+    dut_inputs: []
+    dut_outputs: []
+    controlled_state: []
+    observable_outputs: *id105
+  ambiguity:
+    missing_terms: []
+    open_questions: []

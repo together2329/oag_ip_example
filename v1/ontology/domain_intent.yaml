@@ -1,0 +1,33 @@
+schema_version: oag_domain_intent.v1
+ip: pl330_mem2mem_channel
+policy:
+  profile: complex_controller_single_clock_impl
+  development_static_check_required: true
+  release_requires_static_or_formal_cdc_rdc: true
+clock_domains:
+- id: CLK_ACLK
+  name: aclk
+  clock: aclk
+  description: Single synchronous clock for AXI master, APB slave ports, manager + channel threads in this implementation.
+reset_domains:
+- id: RST_ARESETN
+  name: aresetn
+  reset: aresetn
+  polarity: active_low
+  assertion: synchronous
+  deassertion: synchronous
+  deassertion_policy: Synchronous active-low reset on aclk; single reset domain.
+async_inputs: []
+cdc_crossings: []
+rdc_crossings:
+- id: RDC_SINGLE_RESET
+  classification: no_known_rdc
+  basis:
+  - Single reset domain aresetn drives all sequential logic.
+  caveat:
+  - A multi-clock integration (async APB pclk / peripheral clocks) would add CDC crossings handled in a follow-on;
+    this implementation is single-clock.
+sync_structures: []
+notes:
+- Full-feature PL330 implemented single-clock (one aclk) for v-full; multi-clock CDC is an integration follow-on.
+- RDC acknowledged (not waived by single-clock).
